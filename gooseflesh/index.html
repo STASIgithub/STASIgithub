@@ -289,7 +289,7 @@ body.voice #touch #tb-yell{display:none}
 #tb-taunt{width:calc(52px * var(--tb,1));height:calc(52px * var(--tb,1));right:calc(38px * var(--tb,1) + env(safe-area-inset-right,0px));bottom:calc(214px * var(--tb,1) + env(safe-area-inset-bottom,0px));font-size:calc(9px * var(--tb,1))}
 body.voice #touch .tb{border-color:rgba(232,69,46,.5)}
 body.voice #tb-use{background:rgba(110,18,12,.5)}
-body.voice #hud-batt,body.voice #hud-temp,body.voice #hud-stam,body.voice #hud-status,body.voice #hud-tr,body.voice #blind,body.voice #tape,body.voice #cross,body.voice #hud-team{display:none!important}
+body.voice #hud-batt,body.voice #hud-temp,body.voice #hud-stam,body.voice #hud-status,body.voice #hud-inv,body.voice #hud-fx,body.voice #blind,body.voice #tape,body.voice #cross,body.voice #hud-team{display:none!important}
 #vhud{position:absolute;inset:0;pointer-events:none}
 #hud-task{position:absolute;top:calc(54px + env(safe-area-inset-top,0px));left:max(20px,env(safe-area-inset-left,0px));font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#bfffd2;text-shadow:0 0 6px #000;display:flex;flex-direction:column;gap:3px}
 #hud-task b{font-weight:400;color:#6dff9a;letter-spacing:.2em}
@@ -343,6 +343,11 @@ body.m #vh-surv{top:calc(172px + env(safe-area-inset-top,0px));left:max(14px,env
 .side-tabs{display:flex;gap:6px;margin:18px 0 0}
 .side-tabs button.side{padding:10px 20px;font-size:13px;background:rgba(221,214,198,.08);color:var(--dim)}
 .side-tabs button.side.on{background:var(--ink);color:var(--void)}
+#scr-perks .side-tabs{justify-content:center;margin:4px 0 10px}
+.vlo-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center;margin:2px 0 6px}
+.vlo-row>span{font-size:12px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.vlo-row #vlo-sum{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.vlo-row button{padding:6px 12px;font-size:12px}
 .side-tabs button.side#side-voice.on{background:#c7321f;color:#fff}
 .seg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .seg{display:flex;gap:4px}
@@ -674,6 +679,7 @@ body.safe h1{animation:none}
     </div>
     <div class="diff-list" id="list-voice" hidden>
       <div class="seg-row"><span>AI survivors</span><div class="seg" id="bots-seg"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div></div>
+      <div class="vlo-row"><span>Your perks</span><div id="vlo-sum"></div><button id="vlo-edit" class="ghost" type="button">Change</button></div>
       <button id="vdiff-normal" class="diff" type="button"><b>Normal</b><span>Survivors who panic, wander and make mistakes.</span></button>
       <button id="vdiff-nightmare" class="diff nm" type="button"><b>Nightmare</b><span>Survivors who know where the tapes are, hide well, blind you and throw muffins.</span></button>
     </div>
@@ -784,7 +790,11 @@ body.safe h1{animation:none}
 <section class="screen center" id="scr-perks" hidden>
   <div class="inner loadout">
     <h2>Perks</h2>
-    <p class="fine">Bring exactly 3 perks and 1 item into each run.</p>
+    <div class="side-tabs" role="tablist" aria-label="Perks for">
+      <button id="pk-side-surv" class="side on" type="button" role="tab" aria-selected="true">Survivor</button>
+      <button id="pk-side-voice" class="side" type="button" role="tab" aria-selected="false">The Voice</button>
+    </div>
+    <p class="fine" id="pk-fine">Bring exactly 3 perks and 1 item into each run.</p>
     <div class="pk-slots" id="pk-slots" aria-label="Equipped perks"></div>
     <div class="pk-tools">
       <input id="pk-search" class="txt" type="search" placeholder="Search perks" aria-label="Search perks" autocomplete="off" spellcheck="false">
@@ -799,7 +809,7 @@ body.safe h1{animation:none}
       <div class="pk-sheet-in"><div class="pk-sheet-head"><span id="pk-sheet-ico"></span><b id="pk-sheet-name"></b></div><p class="pk-tags" id="pk-sheet-tags"></p><p id="pk-sheet-desc"></p>
         <div class="actions"><button id="pk-equip" type="button">Equip</button><button id="pk-close" class="ghost" type="button">Close</button></div></div>
     </div>
-    <h3 class="sub">Item <span id="item-n">0 / 1</span></h3>
+    <h3 class="sub" id="item-h">Item <span id="item-n">0 / 1</span></h3>
     <div class="cards" id="item-cards"></div>
     <button id="perks-done" type="button">Done</button>
   </div>
@@ -991,9 +1001,13 @@ const CFG = {
   // knobs Nightmare turns (these are the Normal values)
   FLASH_DRAIN: 1, FLASH_BRIGHT: 1, FLY_MAX_ATTACK: 28, SEARCH_LUCK: 1, PLAYER_SPEED: 1, EXHAUST_REGEN: 1, HEAT_RATE: 1,
   EVADE_SPEED: 2, LB_DRAIN: 0, SCAV_SURE: 1, NM_SMELL_R: 8,
-  // Hot Shot: heat's penalties gone, 120% faster heating, 30 s longer at 104. Per 0.1 degree above 100: run +2%, stamina use -3%,
-  // recovery +4%. Per 0.1 below 100: all three 0.5% worse.
-  HOT_NEGATE: 1, HOT_RATE: 2.2, HOT_STROKE: 30, HOT_RUN: 0.02, HOT_DRAIN: 0.03, HOT_REGEN: 0.04, HOT_COLD: 0.005,
+  // Hot Shot: heat's penalties gone, 50% faster heating. Per 0.1 degree above 100: run +0.9%, stamina use -0.9%,
+  // recovery +0.9%. Per 0.1 below 100: all three 0.4% worse.
+  HOT_NEGATE: 1, HOT_RATE: 1.5, HOT_RUN: 0.009, HOT_DRAIN: 0.009, HOT_REGEN: 0.009, HOT_COLD: 0.004,
+  // Lippy: Hard Life (2% faster per food, 10 at most; nearest tape for 10 s; hold 0.45 s to eat a muffin), Hardened
+  // (punch range, 6 s of seeing The Voice and Undetectable), In The Background (75% faster heating, +25% recovery,
+  // 10% less stamina used, tapes within 10 m)
+  HL_SPEED: 0.02, HL_MAX: 10, HL_REVEAL: 10, HL_HOLD: 0.45, HARD_R: 3.2, HARD_T: 6, BG_HEAT: 1.75, BG_REGEN: 1.25, BG_DRAIN: 0.9, BG_TAPE_R: 10,
 };
 
 // difficulty grows with the number of players in a room (1 = single player, the base values)
@@ -1011,10 +1025,10 @@ const NM_SET = {
   FLY_MIN_ATTACK: 2.5, FLY_MAX_ATTACK: 8,
 };
 // every perk at half strength in Nightmare (their downsides stay as they are)
-const PERK_HALF = ['HOT_NEGATE', 'HOT_STROKE', 'HOT_RUN', 'HOT_DRAIN', 'HOT_REGEN', 'LB_TEAM', 'LB_REVEAL', 'ENDURANCE_EFF', 'ENDURANCE_EFF_MAX', 'ASE_TIME', 'SCOTO_ASE', 'SCOTO_LC', 'SCOTO_THIRD', 'YELL_UD', 'EVADE_HIDE_T', 'SCAV_BUFF_T',
+const PERK_HALF = ['HOT_NEGATE', 'HOT_RUN', 'HOT_DRAIN', 'HOT_REGEN', 'LB_TEAM', 'LB_REVEAL', 'ENDURANCE_EFF', 'ENDURANCE_EFF_MAX', 'ASE_TIME', 'SCOTO_ASE', 'SCOTO_LC', 'SCOTO_THIRD', 'YELL_UD', 'EVADE_HIDE_T', 'SCAV_BUFF_T',
   'HEAD_REVEAL', 'CRESCENDO_BASE', 'CRESCENDO', 'FRIGID_TIME', 'LP_LINGER', 'LC_SPEED_T', 'LC_VITAL_T', 'LC_TAPES_T', 'RAPPORT_LINGER', 'RAPPORT_HEAT', 'MUFFIN_BONUS',
-  'BRAWLER_BONUS', 'ICE_PATROL_T', 'CLEANSE_EXTRA', 'CLEANSE_LINGER', 'STRIKE_STUN', 'STRIKE_VITAL'];
-const PERK_HALF_MUL = ['ENDURANCE_WALK', 'HYPO_FRIDGE', 'SCAV_SPEED', 'HEAD_SPEED', 'CRIT_COOL', 'FRIGID_COOL', 'LC_SPEED', 'EVADE_SPEED'];
+  'BRAWLER_BONUS', 'ICE_PATROL_T', 'CLEANSE_EXTRA', 'CLEANSE_LINGER', 'STRIKE_STUN', 'STRIKE_VITAL', 'HL_SPEED', 'HL_REVEAL', 'HARD_T', 'BG_TAPE_R'];
+const PERK_HALF_MUL = ['ENDURANCE_WALK', 'HYPO_FRIDGE', 'SCAV_SPEED', 'HEAD_SPEED', 'CRIT_COOL', 'FRIGID_COOL', 'LC_SPEED', 'EVADE_SPEED', 'BG_REGEN', 'BG_DRAIN'];
 function setRunMode(nm) {
   NM.on = !!nm; document.body.classList.toggle('nightmare', NM.on);
   for (const k of [...Object.keys(NM_SET), ...PERK_HALF, ...PERK_HALF_MUL, 'HYPO_FLOOR', 'SCAV_SURE', 'LB_DRAIN', 'SG_SPEED']) CFG[k] = BASE_CFG[k];
@@ -1145,6 +1159,15 @@ const ICON = {
   hotshot: '<path d="M12 2.8c.6 3-1.5 4.6-3 6.6-1.5 2-2.3 3.6-2.3 5.6a5.3 5.3 0 0 0 10.6 0c0-2.4-1.2-4.2-2.4-5.6-.2 1.4-.9 2.4-1.9 2.9.6-3.3-.2-6.8-1-9.5z"/><path d="M12.6 12.6l-2 3.4h2.6l-1.8 3"/>',
   thebox: '<path d="M3.5 9.5l8.5-4 8.5 4v9l-8.5 4-8.5-4z"/><path d="M3.5 9.5l8.5 4 8.5-4M12 13.5v9"/><path d="M15.5 4.5c1.4-1.6 3.4-1.8 4.6-.6M18.4 2.6l1.8 1.3-1.3 1.8"/>',
   portnport: '<circle cx="12" cy="12" r="8.5"/><path d="M12 6.2a5.8 5.8 0 0 1 5.8 5.8 4 4 0 0 1-4 4 2.6 2.6 0 0 1-2.6-2.6 1.6 1.6 0 0 1 1.6-1.6"/>',
+  hardlife: '<path d="M4 3v5.5a2 2 0 0 0 4 0V3M6 3v18"/><path d="M11 6.5c4.6.4 7.5 3.2 7.5 7.3 0 2.7-1.3 4.6-3.4 5.7"/><path d="M11 21c1.6 0 3-.3 4.1-.9"/><circle cx="14.5" cy="13.5" r=".9" fill="currentColor"/>',
+  hardened: '<path d="M3 14.5v-3a1.4 1.4 0 0 1 2.8 0v-1a1.4 1.4 0 0 1 2.8 0v.4a1.4 1.4 0 0 1 2.8 0v1a1.4 1.4 0 0 1 2.8 0v3.4a5 5 0 0 1-5 5H7.6A4.6 4.6 0 0 1 3 15.7z"/><path d="M5.8 11.5v2M8.6 10.9v2.4M11.4 11.3v2"/><path d="M16.5 6.5l2-2.5M18.6 9.5h3M17 3.5l.3-2"/>',
+  background: '<circle cx="8.5" cy="6.5" r="2.6" stroke-dasharray="2 1.5"/><path d="M3.5 20c0-3.6 2.2-6.2 5-6.2s5 2.6 5 6.2" stroke-dasharray="2 1.5"/><rect x="14.5" y="12.5" width="7.5" height="5.2" rx=".8"/><circle cx="16.9" cy="15.1" r=".8"/><circle cx="19.6" cy="15.1" r=".8"/>',
+  supersurv: '<path d="M3 19.5c0-2.6 2.4-4 5.4-4H12c1.6 0 2.6-1 2.6-2.6V9"/><path d="M3 19.5h11.5c1.4 0 2.5-1.1 2.5-2.5"/><circle cx="16" cy="7.3" r="2.2"/><path d="M18.1 6.8l3 .8-3 .8"/><circle cx="15.7" cy="6.9" r=".7" fill="currentColor"/><path d="M5.5 3v5M3 5.5h5"/>',
+  fighterjet: '<ellipse cx="10" cy="12" rx="4.6" ry="1.9"/><path d="M14.6 12h1.4"/><circle cx="17.8" cy="12" r="1.8"/><path d="M19.6 11.5l2.6.5-2.6.5"/><path d="M8.5 10.4L5 4.5l6.5 6M8.5 13.6L5 19.5l6.5-6"/><path d="M1 10.5h2.6M1 13.5h2.6"/>',
+  boobytrap: '<path d="M3 13.5h11v7H3z"/><path d="M3 13.5l1.8-3.6h7.4l1.8 3.6"/><path d="M9.8 13.5V8.2a2.6 2.6 0 0 1 5.2 0"/><circle cx="12.4" cy="6.4" r=".7" fill="currentColor"/><path d="M15 7.6l2.6.6-2.6.6"/><path d="M20.5 3v5M20.5 10.6v.4"/>',
+  hunt: '<circle cx="16" cy="8.5" r="4.8"/><path d="M16 2v2.6M16 12.4V15M9.6 8.5h2.6M19.8 8.5h2.6"/><path d="M3 21.5c0-3.8 1.8-5.6 1.8-8.5a2.6 2.6 0 0 1 5.2 0"/><circle cx="7.4" cy="12.4" r=".7" fill="currentColor"/><path d="M10 12.6l2.7.6-2.7.6"/>',
+  nowhere: '<rect x="2.5" y="3" width="7.5" height="18" rx="1"/><path d="M4.5 6.2h3.5M4.5 8.4h3.5"/><path d="M10 3l3.5 2v14L10 21"/><path d="M21.5 21.5v-6.4"/><circle cx="19.4" cy="13.4" r="2.1"/><path d="M17.4 13l-2.7.4 2.7.4"/><circle cx="19.5" cy="12.9" r=".6" fill="currentColor"/>',
+  heat: '<path d="M4.5 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z"/><circle cx="6.5" cy="16.9" r="1.6" fill="currentColor"/><path d="M6.5 15V8.5"/><path d="M20 21.5c0-4-1.6-6-1.6-9.5"/><circle cx="17.2" cy="10" r="2.1"/><path d="M15.2 9.6l-2.7.4 2.7.4"/><path d="M13 3.5c-.8.9-.8 1.9 0 2.8M16 3c-.8.9-.8 1.9 0 2.8"/>',
   critical: '<path d="M7 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z"/><path d="M9 15V8.5"/><circle cx="9" cy="16.9" r="1.6" fill="currentColor"/><path d="M17.5 4v8.5M17.5 16v.6"/>',
   muffin: '<path d="M6 13h12l-1.6 7.5H7.6z"/><path d="M4.8 13c0-4.2 3.2-7.4 7.2-7.4s7.2 3.2 7.2 7.4"/><path d="M9 15.5l.5 3M12 15.5v3M15 15.5l-.5 3"/><circle cx="9.4" cy="10.2" r="1" fill="currentColor"/><circle cx="13.2" cy="8.8" r="1" fill="currentColor"/><circle cx="15.2" cy="11.4" r="1" fill="currentColor"/>',
   ice: '<path d="M10 2.5h4v3.2h-4z"/><path d="M9.2 5.7h5.6c3 2 4.2 5.2 4.2 8.3 0 4.2-3.1 7.5-7 7.5S5 18.2 5 14c0-3.1 1.2-6.3 4.2-8.3z"/><path d="M9.4 12.6L12 11l2.6 1.6v3.2L12 17.4l-2.6-1.6zM9.4 12.6L12 14.2l2.6-1.6M12 14.2v3.2"/>',
@@ -1175,11 +1198,23 @@ const PERKS = {
   thirdeye: { name: 'Third Eye', desc: "You see in the dark (Scotopia) for the first 45 seconds, and again for 45 seconds every time your team finds a tape." },
   cagm: { name: 'Come And Get Me!', desc: "Once per game, stand still and press Mouse 4 (the side button on your mouse) to scream. The Voice runs to where you screamed, even if it's chasing someone else, and nobody else can be tracked for 10 seconds. Doesn't work from a hiding spot.",
     mob: "Once per game, stand still and tap the scream button (above Run) to scream. The Voice runs to where you screamed, even if it's chasing someone else, and nobody else can be tracked for 10 seconds. Doesn't work from a hiding spot." },
-  hotshot: { name: 'Hot Shot', desc: "Heat never slows you down, drains your stamina or blurs your vision, but you heat up 120% faster. You still pass out at 104°F, just 30 seconds later. Above 100°F you get stronger: every 0.1° means 2% faster running, 3% less stamina used and 4% faster stamina recovery (at 102°F that's +40%, -60%, +80%). Below 100°F, every 0.1° makes those 0.5% worse." },
+  hotshot: { name: 'Hot Shot', desc: "Heat never slows you down, drains your stamina or blurs your vision, but you heat up 50% faster and still pass out at 104°F. Above 100°F you get stronger: every 0.1° means 0.9% faster running, 0.9% less stamina used and 0.9% faster stamina recovery (at 102°F that's +18% on all three). Below 100°F, every 0.1° makes those 0.4% worse." },
   thebox: { name: 'The Box', owner: 'rick', desc: "Only while The Voice is chasing you: press R. A wind-up helper pops out and runs, and The Voice has to chase it. After 5 seconds it bursts and stuns The Voice for 2 seconds. You get 1 use, plus 1 more when your team finds 4 tapes (2 at most).",
     mob: "Only while The Voice is chasing you: tap Box. A wind-up helper pops out and runs, and The Voice has to chase it. After 5 seconds it bursts and stuns The Voice for 2 seconds. You get 1 use, plus 1 more when your team finds 4 tapes (2 at most)." },
   portnport: { name: "Port 'n' Port", owner: 'rick', desc: "Port 'n' Port means Portal 'n' Teleport. Find the 3 portal gun parts and the battery hidden in the maze (your checklist is top left). Press E to build the gun and hit 5 quick skill checks (miss one and you can try again in 30 seconds). Click to fire its 1 shot. Hit The Voice and it's sent through a portal to the spot farthest from all of you, stunned for 8 seconds, and everyone sees it through walls for 5 seconds.",
     mob: "Port 'n' Port means Portal 'n' Teleport. Find the 3 portal gun parts and the battery hidden in the maze (your checklist is top left). Tap Use to build the gun and hit 5 quick skill checks (miss one and you can try again in 30 seconds). Tap Fire to shoot its 1 shot. Hit The Voice and it's sent through a portal to the spot farthest from all of you, stunned for 8 seconds, and everyone sees it through walls for 5 seconds." },
+  hardlife: { name: 'Hard Life', owner: 'lippy', desc: "Every time you eat, your belly gets a little bigger and you're 2% faster for the rest of the run (up to 20%), and the nearest tape shows through walls for 10 seconds. Drinking a Blueberry Propel counts, and you can hold Q to eat a muffin instead of throwing it.",
+    mob: "Every time you eat, your belly gets a little bigger and you're 2% faster for the rest of the run (up to 20%), and the nearest tape shows through walls for 10 seconds. Drinking a Blueberry Propel counts, and you can press and hold the muffin to eat it instead of throwing it." },
+  hardened: { name: 'Hardened', owner: 'lippy', desc: "You're hardened from all your high school bullies. Once per game, when a surveillance goose is honking at you or anyone else, get close and press Crouch (C or Ctrl) to punch it: it's destroyed for good. And any time a surveillance goose gets switched off, even for a while, you see The Voice through walls and can't be tracked (Undetectable) for 6 seconds.",
+    mob: "You're hardened from all your high school bullies. Once per game, when a surveillance goose is honking at you or anyone else, get close and tap Destroy (the Crouch button): it's destroyed for good. And any time a surveillance goose gets switched off, even for a while, you see The Voice through walls and can't be tracked (Undetectable) for 6 seconds." },
+  background: { name: 'In The Background', owner: 'lippy', desc: "From the start, until The Voice chases you or a surveillance goose spots you: your stamina comes back 25% faster, running uses 10% less of it, and tapes within 10 meters show through walls. But you heat up 75% faster. The first chase or goose ends it for the run." },
+  supersurv: { name: 'Super Surveillance', voice: true, desc: "One more surveillance goose walks the maze. Survivors need 15% longer to blind a surveillance goose with their flashlight. While any surveillance goose is honking at someone, you're 10% faster." },
+  fighterjet: { name: 'Fighter Jet', voice: true, desc: "You fly 35% faster. The sound that warns survivors you've taken off plays 3 seconds late (and not at all if you're already coming down)." },
+  boobytrap: { name: 'Booby Trap', voice: true, desc: "Every time a survivor searches a cabinet or refrigerator, there's a 10% chance a surveillance goose is hiding inside. It latches onto their arm and honks so you hear where they are, and they can't move until they mash Q 22 times (no time limit).",
+    mob: "Every time a survivor searches a cabinet or refrigerator, there's a 10% chance a surveillance goose is hiding inside. It latches onto their arm and honks so you hear where they are, and they can't move until they tap 22 times (no time limit)." },
+  hunt: { name: "Hunt Em' Down", voice: true, desc: "The moment you can move at the start, you see every survivor through walls for 10 seconds, and for 12.5 seconds you're 10% faster and Charge never runs out (Vitality). Every time you see a survivor through walls, it lasts 2.5 seconds longer." },
+  nowhere: { name: 'Nowhere To Hide', voice: true, desc: "Whenever you tear open a hiding spot, you see every survivor within 24 meters of you for 4 seconds. Anyone hiding nearby gets a mark on their hiding spot." },
+  heat: { name: "Heat's Gettin' To Ya?", voice: true, desc: "Whenever a survivor's temperature reaches 100.5°F, you see them through walls for 6 seconds (or a mark on their hiding spot if they're hiding)." },
   critical: { name: 'Critical Condition', desc: "At 102°F or hotter, fridges cool you twice as fast, and you see The Voice through walls while you cool down." },
 };
 const LOADOUT_ITEMS = {
@@ -1188,17 +1223,23 @@ const LOADOUT_ITEMS = {
   propel: { name: 'Blueberry Propel', desc: 'Drink it: full stamina, then 5 seconds of no stamina loss and 60% more speed.' },
 };
 const LOADOUT_KEY = 'gooseflesh.loadout.v1';
-const PERK_SLOTS = 3, DEFAULT_PERKS = ['endurance', 'headstart', 'crescendo'];
-const loadout = { perks: DEFAULT_PERKS.slice(), item: 'muffin' };
+const PERK_SLOTS = 3, DEFAULT_PERKS = ['endurance', 'headstart', 'crescendo'], DEFAULT_VPERKS = ['hunt', 'nowhere', 'heat'];
+const survPerk = k => !!PERKS[k] && !PERKS[k].voice, voicePerk = k => !!PERKS[k] && !!PERKS[k].voice;
+const loadout = { perks: DEFAULT_PERKS.slice(), item: 'muffin', vperks: DEFAULT_VPERKS.slice() };   // vperks: when you play The Voice
 try {
   const saved = JSON.parse(localStorage.getItem(LOADOUT_KEY) || 'null');
   if (saved && Array.isArray(saved.perks) && LOADOUT_ITEMS[saved.item]) {
-    const ps = [...new Set(saved.perks.filter(k => PERKS[k]))].slice(0, PERK_SLOTS);
+    const ps = [...new Set(saved.perks.filter(survPerk))].slice(0, PERK_SLOTS);
     for (const k of DEFAULT_PERKS) if (ps.length < PERK_SLOTS && !ps.includes(k)) ps.push(k);   // a saved 2-perk loadout gets a third
     loadout.perks = ps; loadout.item = saved.item;
   }
+  if (saved && Array.isArray(saved.vperks)) {
+    const vs = [...new Set(saved.vperks.filter(voicePerk))].slice(0, PERK_SLOTS);
+    for (const k of DEFAULT_VPERKS) if (vs.length < PERK_SLOTS && !vs.includes(k)) vs.push(k);
+    loadout.vperks = vs;
+  }
 } catch (e) { /* storage unavailable: defaults are fine */ }
-const loadoutValid = () => loadout.perks.length === PERK_SLOTS && !!LOADOUT_ITEMS[loadout.item];
+const loadoutValid = () => loadout.perks.length === PERK_SLOTS && !!LOADOUT_ITEMS[loadout.item] && loadout.vperks.length === PERK_SLOTS;
 function saveLoadout() { if (!loadoutValid()) return; try { localStorage.setItem(LOADOUT_KEY, JSON.stringify(loadout)); } catch (e) { /* ignore */ } }
 
 /* ================= RENDERER ================= */
@@ -1620,12 +1661,13 @@ function buildGooseRig() {
 // A look is just data: add an entry here to make a new skin.
 const SKINS = {
   dusty: { name: 'Dusty', skin: 0xc8916c, hair: 0x4a2e1d, jacket: 0x7a5d3f, trim: 0x54402c, shirt: 0x6d7a5a, pants: 0x2c3746, shoes: 0x2a1e15 },
+  lippy: { name: 'Lippy', style: 'lippy', skin: 0xb88462, hair: 0x1b1411, jacket: 0x9e2f29, trim: 0x6f201c, shirt: 0x9e2f29, pants: 0x2b4170, shoes: 0xe6e4de, lips: 0xa9505a },
   rick: { name: 'Rick', style: 'rick', skin: 0xe6d8c3, hair: 0x162a6a, jacket: 0xd6d4cc, trim: 0xadaba3, shirt: 0x2a2a31, pants: 0x3b3d45, shoes: 0x121214, tired: 0xa08d7b },
 };
 // who you play as (Characters screen)
 const CHAR_KEY = 'gooseflesh.char.v1';
 const CHAR = { id: 'dusty' };
-try { const c = localStorage.getItem(CHAR_KEY); if (c === 'rick' || c === 'fenwick') CHAR.id = 'rick'; } catch (e) { /* ignore */ }
+try { const c = localStorage.getItem(CHAR_KEY); if (c === 'rick' || c === 'fenwick') CHAR.id = 'rick'; else if (c === 'lippy') CHAR.id = 'lippy'; } catch (e) { /* ignore */ }
 const SKIN_MATS = {};
 function skinMats(id) {
   if (SKIN_MATS[id]) return SKIN_MATS[id];
@@ -1636,25 +1678,34 @@ function skinMats(id) {
     torch: new THREE.MeshStandardMaterial({ color: 0x2a2a2c, roughness: 0.4, metalness: 0.6 }),
     lens: new THREE.MeshBasicMaterial({ color: 0x55524a }),
     undies: m(0xf0efe8), band: m(0x2f5fd0), frames: new THREE.MeshStandardMaterial({ color: 0x101010, roughness: 0.3 }),
-    brass: new THREE.MeshStandardMaterial({ color: 0xb08d45, roughness: 0.35, metalness: 0.75 }), brow: m(S.brow ?? S.hair), tired: m(S.tired ?? S.skin),
+    brass: new THREE.MeshStandardMaterial({ color: 0xb08d45, roughness: 0.35, metalness: 0.75 }), brow: m(S.brow ?? S.hair), tired: m(S.tired ?? S.skin), lips: m(S.lips ?? S.skin), strings: m(0xeeebe4),
     headset: new THREE.MeshStandardMaterial({ color: 0x1b1b20, roughness: 0.45, metalness: 0.3 }), glow: new THREE.MeshBasicMaterial({ color: 0x3dff86 }),
     shades: new THREE.MeshBasicMaterial({ color: 0x5fe0ff, transparent: true, opacity: 0.55 }),
   });
 }
-// Dusty: a plain jacket, short messy hair
-function dustyBody(M, hips, spine) {
-  const B = geo('box'), CYL = geo('cyl', () => new THREE.CylinderGeometry(1, 1, 1, 10));
-  addMesh(hips, B, M.pants, [0, -0.02, 0], [0.34, 0.2, 0.21]);
-  addMesh(spine, B, M.jacket, [0, 0.26, -0.005], [0.42, 0.48, 0.24]);
-  addMesh(spine, B, M.shirt, [0, 0.3, 0.118], [0.15, 0.34, 0.012]);
-  addMesh(spine, B, M.trim, [0, 0.52, -0.01], [0.32, 0.06, 0.23]);
-  addMesh(spine, B, M.trim, [0, 0.03, 0], [0.43, 0.05, 0.25]);
+// Dusty: a plain jacket, short messy hair. Lippy (lp) shares the build: stockier, a hoodie, a buzz cut, shorts
+function dustyBody(M, hips, spine, lp) {
+  const B = geo('box'), CYL = geo('cyl', () => new THREE.CylinderGeometry(1, 1, 1, 10)), w = lp ? 1.1 : 1;
+  addMesh(hips, B, M.pants, [0, -0.02, 0], [0.34 * w, 0.2, 0.21 * w]);
+  addMesh(spine, B, M.jacket, [0, 0.26, -0.005], [0.42 * w, 0.48, 0.24 * w]);
+  if (lp) {   // hoodie: closed front with a pocket, strings, the hood bunched at the back of the neck
+    addMesh(spine, B, M.trim, [0, 0.14, 0.13], [0.24, 0.1, 0.012]);
+    for (const sx of [-1, 1]) addMesh(spine, B, M.strings, [0.04 * sx, 0.42, 0.135], [0.01, 0.12, 0.01]);
+    addMesh(spine, SPH, M.jacket, [0, 0.52, -0.1], [0.17, 0.09, 0.09]);
+  } else addMesh(spine, B, M.shirt, [0, 0.3, 0.118], [0.15, 0.34, 0.012]);
+  addMesh(spine, B, M.trim, [0, 0.52, -0.01], [0.32 * w, 0.06, 0.23 * w]);
+  addMesh(spine, B, M.trim, [0, 0.03, 0], [0.43 * w, 0.05, 0.25 * w]);
   addMesh(spine, CYL, M.skin, [0, 0.57, 0], [0.055, 0.08, 0.055]);
+  const belly = addMesh(spine, SPH, lp ? M.jacket : M.shirt, [0, 0.2, 0.1], [0.17, 0.17, 0.1]); belly.visible = false;   // Hard Life
   const head = new THREE.Group(); head.position.set(0, 0.62, 0.01); spine.add(head);
-  addMesh(head, SPH, M.skin, [0, 0.1, 0], [0.105, 0.125, 0.115]);
-  addMesh(head, SPH, M.hair, [0, 0.165, -0.02], [0.112, 0.085, 0.118]);
-  for (const [x, y, z, r] of [[0.05, 0.22, 0.03, 0.045], [-0.04, 0.225, 0.01, 0.05], [0, 0.215, -0.06, 0.05], [0.07, 0.19, -0.05, 0.04], [-0.07, 0.19, -0.04, 0.04], [0.02, 0.2, 0.08, 0.04]])
-    addMesh(head, SPH, M.hair, [x, y, z], [r, r * 0.8, r]);
+  addMesh(head, SPH, M.skin, [0, 0.1, 0], lp ? [0.112, 0.125, 0.118] : [0.105, 0.125, 0.115]);
+  if (lp) addMesh(head, SPH, M.hair, [0, 0.14, -0.012], [0.116, 0.1, 0.122]);   // buzz cut
+  else {
+    addMesh(head, SPH, M.hair, [0, 0.165, -0.02], [0.112, 0.085, 0.118]);
+    for (const [x, y, z, r] of [[0.05, 0.22, 0.03, 0.045], [-0.04, 0.225, 0.01, 0.05], [0, 0.215, -0.06, 0.05], [0.07, 0.19, -0.05, 0.04], [-0.07, 0.19, -0.04, 0.04], [0.02, 0.2, 0.08, 0.04]])
+      addMesh(head, SPH, M.hair, [x, y, z], [r, r * 0.8, r]);
+  }
+  if (lp) addMesh(head, SPH, M.lips, [0, 0.045, 0.108], [0.04, 0.018, 0.02]);   // full lips
   for (const sx of [-1, 1]) {
     addMesh(head, SPH, M.skin, [0.105 * sx, 0.09, -0.005], [0.022, 0.035, 0.02]);
     addMesh(head, geo('eyeC', () => new THREE.SphereGeometry(0.016, 8, 6)), M.eye, [0.038 * sx, 0.115, 0.1]);
@@ -1663,25 +1714,26 @@ function dustyBody(M, hips, spine) {
   addMesh(head, B, M.skin, [0, 0.085, 0.115], [0.022, 0.035, 0.025]);
   const arms = [];
   for (const sx of [-1, 1]) {
-    const sh = new THREE.Group(); sh.position.set(0.255 * sx, 0.46, 0); spine.add(sh);
-    addMesh(sh, CYL, M.jacket, [0, -0.15, 0], [0.058, 0.3, 0.058]);
+    const sh = new THREE.Group(); sh.position.set(0.255 * sx * w, 0.46, 0); spine.add(sh);
+    addMesh(sh, CYL, M.jacket, [0, -0.15, 0], [0.058 * w, 0.3, 0.058 * w]);
     const el = new THREE.Group(); el.position.y = -0.3; sh.add(el);
-    addMesh(el, CYL, M.jacket, [0, -0.13, 0], [0.05, 0.27, 0.05]);
-    addMesh(el, CYL, M.trim, [0, -0.255, 0], [0.053, 0.03, 0.053]);
+    addMesh(el, CYL, M.jacket, [0, -0.13, 0], [0.05 * w, 0.27, 0.05 * w]);
+    addMesh(el, CYL, M.trim, [0, -0.255, 0], [0.053 * w, 0.03, 0.053 * w]);
     const hand = new THREE.Group(); hand.position.y = -0.3; el.add(hand);
     addMesh(hand, SPH, M.skin, [0, 0, 0], [0.045, 0.055, 0.035]);
     arms.push({ sh, el, hand });
   }
   const legs = [];
   for (const sx of [-1, 1]) {
-    const hp = new THREE.Group(); hp.position.set(0.095 * sx, -0.07, 0); hips.add(hp);
-    addMesh(hp, CYL, M.pants, [0, -0.21, 0], [0.075, 0.43, 0.075]);
+    const hp = new THREE.Group(); hp.position.set(0.095 * sx * w, -0.07, 0); hips.add(hp);
+    addMesh(hp, CYL, M.pants, [0, -0.21, 0], [0.075 * w, 0.43, 0.075 * w]);
     const kn = new THREE.Group(); kn.position.y = -0.43; hp.add(kn);
-    addMesh(kn, CYL, M.pants, [0, -0.2, 0], [0.065, 0.41, 0.065]);
+    if (lp) { addMesh(kn, CYL, M.skin, [0, -0.2, 0], [0.06, 0.41, 0.06]); addMesh(kn, CYL, M.strings, [0, -0.35, 0], [0.064, 0.09, 0.064]); }   // bare shins, white socks
+    else addMesh(kn, CYL, M.pants, [0, -0.2, 0], [0.065, 0.41, 0.065]);
     addMesh(kn, B, M.shoes, [0, -0.43, 0.04], [0.1, 0.07, 0.24]);
     legs.push({ hp, kn });
   }
-  return { head, arms, legs };
+  return { head, arms, legs, belly, bellyBase: [0.17, 0.17, 0.1] };
 }
 // Rick: tall, thin and a little hunched, big head, spiky dark blue hair and a unibrow, a long open lab coat over a tee,
 // tired eyes, and a gaming headset round his neck
@@ -1721,6 +1773,7 @@ function rickBody(M, hips, spine) {
   }
   addMesh(head, B, M.skin, [0, 0.098, 0.128], [0.018, 0.036, 0.026]);   // a narrow nose
   addMesh(head, B, M.eye, [0, 0.058, 0.118], [0.062, 0.006, 0.006]);      // a flat line of a mouth
+  const belly = addMesh(up, SPH, M.shirt, [0, 0.2, 0.08], [0.14, 0.17, 0.09]); belly.visible = false;   // Hard Life
   const arms = [];
   for (const sx of [-1, 1]) {
     const sh = new THREE.Group(); sh.position.set(0.215 * sx, 0.52, 0); up.add(sh);
@@ -1749,14 +1802,14 @@ function rickBody(M, hips, spine) {
     addMesh(kn, B, M.shoes, [0, -0.43, 0.05], [0.088, 0.06, 0.27]);  // long flat shoes
     legs.push({ hp, kn });
   }
-  return { head, arms, legs };
+  return { head, arms, legs, belly, bellyBase: [0.14, 0.17, 0.09] };
 }
 function buildCharacter(id) {
   const M = skinMats(id), B = geo('box'), CYL = geo('cyl', () => new THREE.CylinderGeometry(1, 1, 1, 10)), rick = (SKINS[id] || {}).style === 'rick';
   const root = new THREE.Group(); root.rotation.order = 'YXZ';
   const hips = new THREE.Group(); hips.position.y = 0.95; root.add(hips);
   const spine = new THREE.Group(); spine.position.y = 0.06; hips.add(spine);
-  const { head, arms, legs } = (rick ? rickBody : dustyBody)(M, hips, spine);
+  const { head, arms, legs, belly, bellyBase } = rick ? rickBody(M, hips, spine) : dustyBody(M, hips, spine, (SKINS[id] || {}).style === 'lippy');
   const undies = new THREE.Group(); undies.visible = false; head.add(undies);   // Adam's Underwear, worn as a hat
   addMesh(undies, SPH, M.undies, [0, 0.2, -0.01], [0.135, 0.095, 0.14]);
   addMesh(undies, CYL, M.band, [0, 0.14, -0.01], [0.138, 0.028, 0.142]);
@@ -1786,7 +1839,7 @@ function buildCharacter(id) {
   const tip = new THREE.Object3D(); tip.position.y = -0.2; torch.add(tip);
   root.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
   root.scale.setScalar(rick ? 0.95 : 0.92);
-  return { root, hips, spine, head, arms, legs, torch, tip, lens, undies, glasses, hold, pose: {} };
+  return { root, hips, spine, head, arms, legs, torch, tip, lens, undies, glasses, hold, belly, bellyBase, pose: {} };
 }
 // Procedural animation in the style of the old Dead by Daylight survivors: stiff forward-leaning run with big
 // arm pumps, snappy turns into the direction of travel, low sneaking crouch, hands-on-knees when out of breath.
@@ -1811,6 +1864,7 @@ function animateCharacter(C, dt, o) {
   else if (o.hold === 'ice') { shL = -2.15; elL = -2.15; rollL = -0.6; }   // pressed to the side of the neck
   else if (o.hold === 'muffin' || o.hold === 'box') { const u = clamp(1 - (o.holdT || 0) / 0.35, 0, 1), e = u * u * (3 - 2 * u); shL = lerp(0.9, -1.9, e); elL = -0.5 * (1 - e); }   // a quick underarm throw
   else if (o.hold === 'gun') { shL = -Math.PI / 2 - o.aimPitch - spineX; elL = -0.08; rollL = -0.1; }   // the portal gun, aimed
+  else if (o.hold === 'punch') { const e = Math.sin(clamp(1 - (o.holdT || 0) / 0.4, 0, 1) * Math.PI); shL = lerp(-0.5, -Math.PI / 2 - 0.1, e); elL = lerp(-1.7, -0.05, e); }   // Hardened
   if (C.hold) for (const k in C.hold) { const v = o.hold === k; if (C.hold[k].visible !== v) C.hold[k].visible = v; }
   C.hips.position.y += ((hipY + bob * mv * (1 - Math.abs(sn))) - C.hips.position.y) * k;
   set('spX', C.spine, 'x', spineX + Math.sin(o.breathPh) * 0.02 * (1 + o.breathB * 2));
@@ -1822,7 +1876,7 @@ function animateCharacter(C, dt, o) {
   set('thL', C.legs[0].hp, 'x', thL); set('thR', C.legs[1].hp, 'x', thR);
   set('knL', C.legs[0].kn, 'x', knL); set('knR', C.legs[1].kn, 'x', knR);
 }
-let DUSTY = buildCharacter(CHAR.id === 'rick' ? 'rick' : 'dusty'); DUSTY.root.visible = false;
+let DUSTY = buildCharacter(SKINS[CHAR.id] ? CHAR.id : 'dusty'); DUSTY.root.visible = false;
 function setCharacter(id) {
   if (!CHARS[id] || id === CHAR.id) return;
   CHAR.id = id; try { localStorage.setItem(CHAR_KEY, id); } catch (e) { /* ignore */ }
@@ -3434,7 +3488,7 @@ function resetPlayer() {
     battery: CFG.BATTERY_MAX, flashOn: false, flick: 1, flickT: 0, expo: 1, tapes: 0, lightDead: false, flickerT: 0, blinkT: 0,
     ax: center(1), az: center(1), linger: 0, stepAcc: 0, bob: 0, target: null, hbT: 0, fov: 72, stamGhost: 1, ghostHold: 0,
     // perks chosen in the loadout, and their timers
-    perks: new Set(loadout.perks), aseT: 0, aseFridge: null, headT: 0, headTape: null, lbRevealT: 0,
+    perks: new Set(loadout.perks), trapped: false, belly: 0, foodTape: null, foodTapeT: 0, hardUsed: false, hardUdT: 0, bgOn: loadout.perks.includes('background'), aseT: 0, aseFridge: null, headT: 0, headTape: null, lbRevealT: 0,
     graceT: CFG.TEMP_GRACE + (loadout.perks.includes('frigid') ? CFG.FRIGID_TIME : 0), graceMax: CFG.TEMP_GRACE + (loadout.perks.includes('frigid') ? CFG.FRIGID_TIME : 0), cleanseT: 0, coldBoostMax: 0, icePatrolT: 0, pinVitalT: 0, pinned: false, diveLookT: 0,
     lpCrouchT: 0, lpOdorT: 0, lcRollT: CFG.LC_EVERY, lcCD: 0, lcSpeedT: 0, lcVitalT: 0, lcTapeT: 0, holdK: '', holdT: 0, pendingThrow: null, boxUses: loadout.perks.includes('thebox') ? 1 : 0, boxSecond: false, portalAmmo: 0, portalBuilt: false, building: false, buildCD: 0, voiceRevealT: 0, strikeT: 0, strikeUsed: false, strikeVitalT: 0, scotoT: 0, scotoMax: 1, yellUsed: false, yellUdT: 0, showerHot: false, showerCold: 0, showerCooling: false, scentHideT: 0, coldBoost: 0, coldBoostT: 0,
     scavBuffT: 0, rapportT: 0, rapportNear: false, endEff: 0, endTokens: 0, endCD: 0, critOn: false, evadeRearmed: false,
@@ -3454,12 +3508,12 @@ const tempFloor = () => hasPerk('hypothermia') ? CFG.HYPO_FLOOR : CFG.TEMP_FLOOR
 // Critical Condition: at 102 or hotter
 const critical = () => hasPerk('critical') && tempQ() >= CFG.CRIT_TEMP - 1e-6;
 // Frigid: no heating for the first 45 s, then 30% less
-const heatMult = () => player.icePatrolT > 0 || player.graceT > 0 ? 0 : CFG.HEAT_RATE * (hasPerk('hotshot') ? CFG.HOT_RATE : 1);   // Hot Shot: 120% faster   // the first 15 s of a run (45 with Frigid), Ice Pack Patroller
+const heatMult = () => player.icePatrolT > 0 || player.graceT > 0 ? 0 : CFG.HEAT_RATE * (hasPerk('hotshot') ? CFG.HOT_RATE : 1);   // Hot Shot: 50% faster   // the first 15 s of a run (45 with Frigid), Ice Pack Patroller
 const coolMult = () => hasPerk('frigid') ? CFG.FRIGID_COOL : 1;   // Frigid: all cooling, 16% faster
 const batFrac = P => Math.min(1, P.battery / CFG.BATTERY_MAX);   // past 100% (LightBringer, Scavenger) the beam is just full
 // The Voice can't sense you: Adam's Underwear, or Evasive Maneuvers
 // Undetectable: Adam's Underwear, or a teammate's Come And Get Me! scream
-const undetectable = P => P.undiesT > 0 || P.yellUdT > 0;
+const undetectable = P => P.undiesT > 0 || P.yellUdT > 0 || P.hardUdT > 0;
 const unseen = () => undetectable(player) || player.evadeHideT > 0;
 function resetGoose() {
   const i = W.gooseStart, N = W.N;
@@ -3476,6 +3530,7 @@ function resetGoose() {
 }
 
 function newGame(seed) {
+  dropQTE();   // nothing from the last run (a goose on your arm, a half-mashed prompt) follows you into this one
   if (W && W.fridges) W.fridges.forEach(f => AU.killHum(f.hum));
   if (W && W.showers) W.showers.forEach(sh => AU.killHum(sh.hiss));
   if (W && W.group) { scene.remove(W.group); disposeGroup(W.group); }
@@ -3555,7 +3610,7 @@ function startPlaying() {
 function beginNewRun() {
   if (MP.active) { backToRoom(); return; }
   AU.init(); countPerkUse(); guardBack(); VP.last = 'survivor'; setVoiceRole(false, false, null, false); clearRemotes();
-  setRunMode(NM.mode === 'nightmare'); applyDifficulty(1); skinMats('dusty').jacket.color.setHex(SKINS.dusty.jacket); skinMats('rick').shirt.color.setHex(SKINS.rick.shirt);
+  setRunMode(NM.mode === 'nightmare'); applyDifficulty(1); skinMats('dusty').jacket.color.setHex(SKINS.dusty.jacket); skinMats('rick').shirt.color.setHex(SKINS.rick.shirt); skinMats('lippy').jacket.color.setHex(SKINS.lippy.jacket);
   newGame();
   startPlaying();
   touch.run = false;
@@ -3582,7 +3637,7 @@ function resumeGame() {
 function caught() {
   trace('caught state=' + state);
   if (state !== 'playing' && !(MP.inGame && state === 'paused')) return;
-  state = 'caught'; player.alive = false; $('scr-pause').hidden = true;
+  clearTrap(); state = 'caught'; player.alive = false; $('scr-pause').hidden = true;
   if (player.hidden) { player.hidden = null; els.hide.hidden = true; }
   els.hud.hidden = true; $('touch').hidden = true; hideSpeedLines();
   GOOSE_RIG.root.visible = false;
@@ -3654,11 +3709,11 @@ addEventListener('keydown', e => {
   if (state === 'playing') {
     if (GAME_CODES.has(e.code) || e.ctrlKey) e.preventDefault();
     keys[e.code] = true;
-    if (e.repeat) return;
+    if (e.repeat || (QTE.on && e.code !== 'Escape')) return;   // a quick-time event owns the keys (Q mashing must not throw muffins)
     if (VP.mine) { if (e.code === 'Escape' && (fallbackLook || isMobile())) pauseGame(); else voiceKey(e.code); return; }
     if (e.code === 'KeyF') toggleFlash();
     else if (e.code === 'KeyE') interact();
-    else if (e.code === 'KeyQ') useItem('muffin');
+    else if (e.code === 'KeyQ') itemDown('muffin');
     else if (e.code === 'Digit1') useItem('propel');
     else if (e.code === 'Digit2') useItem('undies');
     else if (e.code === 'Digit3') useItem('glasses');
@@ -3674,7 +3729,9 @@ addEventListener('keydown', e => {
     restartRun();
   }
 }, { capture: true });
-addEventListener('keyup', e => { keys[e.code] = false; });
+addEventListener('keyup', e => { keys[e.code] = false; if (e.code === 'KeyQ' && !VP.mine) itemUp('muffin'); });
+addEventListener('pointerup', () => { if (EATQ.kind) itemUp(EATQ.kind); });
+addEventListener('pointercancel', () => { if (EATQ.kind) itemUp(EATQ.kind); });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; if (state === 'playing' && fallbackLook) pauseGame(); });
 const SENS = 0.0022;
 let dragging = false, skipMoves = 0;
@@ -3712,7 +3769,7 @@ $('bots-seg').addEventListener('click', e => { const b = e.target.closest('butto
 function chooseVoice(skill) { VP.skill = skill; try { localStorage.setItem(VOICE_KEY, JSON.stringify({ n: VP.nBots, skill })); } catch (e) { /* ignore */ } $('scr-diff').hidden = true; beginVoiceRun(); }
 $('vdiff-normal').addEventListener('click', () => chooseVoice('normal'));
 $('vdiff-nightmare').addEventListener('click', () => chooseVoice('nightmare'));
-els.inv.addEventListener('pointerdown', e => { const b = e.target.closest('.slot'); if (!b) return; e.preventDefault(); e.stopPropagation(); useItem(b.dataset.item); });
+els.inv.addEventListener('pointerdown', e => { const b = e.target.closest('.slot'); if (!b) return; e.preventDefault(); e.stopPropagation(); itemDown(b.dataset.item); });
 $('btn-resume').addEventListener('click', resumeGame);
 $('btn-restart').addEventListener('click', restartRun);
 $('btn-leave-p').addEventListener('click', () => mpLeave());
@@ -3826,15 +3883,29 @@ const PERK_TAGS = {
   thirdeye: ['Scotopia', 'Team'], cagm: ['Stealth', 'Team'], thebox: ['Combat', 'Items'], portnport: ['Combat', 'Items', 'Team'],
 };
 const PERK_TAG_LIST = ['Speed', 'Vitality', 'Stamina', 'Temperature', 'Stealth', 'Sight', 'Scotopia', 'Flashlight', 'Items', 'Team', 'Combat'];
+Object.assign(PERK_TAGS, { hardlife: ['Items', 'Speed', 'Sight'], hardened: ['Combat', 'Stealth', 'Sight'], background: ['Stamina', 'Sight', 'Temperature'],
+  supersurv: ['Geese', 'Speed'], fighterjet: ['Flight', 'Speed'], boobytrap: ['Geese', 'Tracking'], hunt: ['Tracking', 'Speed', 'Vitality'], nowhere: ['Tracking'], heat: ['Tracking', 'Temperature'] });
+const VPERK_TAG_LIST = ['Tracking', 'Speed', 'Geese', 'Flight', 'Vitality', 'Temperature'];
 // how many runs each perk has been brought into (for Most used / Least used)
 const PERK_USE_KEY = 'gooseflesh.perkuse.v1';
 let PERK_USE = {}; try { PERK_USE = JSON.parse(localStorage.getItem(PERK_USE_KEY) || '{}') || {}; } catch (e) { PERK_USE = {}; }
-function countPerkUse() { for (const id of loadout.perks) PERK_USE[id] = (PERK_USE[id] || 0) + 1; try { localStorage.setItem(PERK_USE_KEY, JSON.stringify(PERK_USE)); } catch (e) { /* ignore */ } }
-const PKF = { q: '', sort: 'az', tag: '', sheet: null };
-$('pk-tag').innerHTML = '<option value="">All</option>' + PERK_TAG_LIST.map(t => `<option value="${t}">${t}</option>`).join('');
+function countPerkUse(list = loadout.perks) { for (const id of list) PERK_USE[id] = (PERK_USE[id] || 0) + 1; try { localStorage.setItem(PERK_USE_KEY, JSON.stringify(PERK_USE)); } catch (e) { /* ignore */ } }
+const PKF = { q: '', sort: 'az', tag: '', sheet: null, voice: false };
+const pkSlots = () => PKF.voice ? loadout.vperks : loadout.perks;   // the side of the Perks screen you're looking at
+function setPerkTags() { $('pk-tag').innerHTML = '<option value="">All</option>' + (PKF.voice ? VPERK_TAG_LIST : PERK_TAG_LIST).map(t => `<option value="${t}">${t}</option>`).join(''); }
+setPerkTags();
+function perkSide(voice) {
+  PKF.voice = voice; PKF.tag = ''; PKF.sheet = null; $('pk-sheet').hidden = true; setPerkTags();
+  for (const [id, on] of [['pk-side-surv', !voice], ['pk-side-voice', voice]]) { $(id).classList.toggle('on', on); $(id).setAttribute('aria-selected', String(on)); }
+  $('pk-fine').textContent = voice ? 'Bring exactly 3 perks into each run as The Voice: alone against AI survivors, or in a room when the host picks you.' : 'Bring exactly 3 perks and 1 item into each run.';
+  $('item-h').hidden = $('item-cards').hidden = voice;
+  renderLoadout();
+}
+$('pk-side-surv').addEventListener('click', () => perkSide(false));
+$('pk-side-voice').addEventListener('click', () => perkSide(true));
 function perkList() {
   const q = PKF.q.trim().toLowerCase();
-  const ids = Object.keys(PERKS).filter(id => (!PKF.tag || (PERK_TAGS[id] || []).includes(PKF.tag))
+  const ids = Object.keys(PERKS).filter(id => !!PERKS[id].voice === PKF.voice && (!PKF.tag || (PERK_TAGS[id] || []).includes(PKF.tag))
     && (!q || (PERKS[id].name + ' ' + perkDesc(id) + ' ' + (PERKS[id].owner ? CHARS[PERKS[id].owner].name + ' ' : '') + ' ' + (PERK_TAGS[id] || []).join(' ')).toLowerCase().includes(q)));
   const name = id => PERKS[id].name, use = id => PERK_USE[id] || 0;
   return ids.sort((a, b) => PKF.sort === 'za' ? name(b).localeCompare(name(a)) : PKF.sort === 'most' ? use(b) - use(a) || name(a).localeCompare(name(b))
@@ -3843,13 +3914,13 @@ function perkList() {
 const ownerLine = id => PERKS[id].owner ? `<p class="pk-owner">${CHARS[PERKS[id].owner].name}'s perk</p>` : '';
 const perkInfo = id => `<b>${PERKS[id].name}</b>${ownerLine(id)}<p class="pk-tags">${(PERK_TAGS[id] || []).map(t => `<span>${t}</span>`).join('')}</p><p>${perkDesc(id)}</p>`;
 function togglePerk(id) {
-  const i = loadout.perks.indexOf(id);
-  if (i >= 0) loadout.perks.splice(i, 1);
-  else { loadout.perks.push(id); if (loadout.perks.length > PERK_SLOTS) loadout.perks.shift(); }   // a fourth pick replaces your first
-  saveLoadout(); renderLoadout();
+  const L = pkSlots(), i = L.indexOf(id);
+  if (i >= 0) L.splice(i, 1);
+  else { L.push(id); if (L.length > PERK_SLOTS) L.shift(); }   // a fourth pick replaces your first
+  saveLoadout(); renderLoadout(); shareLoadout();
 }
 function openPerkSheet(id) {   // phones: tap a perk to read it, then Equip
-  PKF.sheet = id; const on = loadout.perks.includes(id);
+  PKF.sheet = id; const on = pkSlots().includes(id);
   $('pk-sheet-ico').innerHTML = icon(id); $('pk-sheet-name').textContent = PERKS[id].name + (PERKS[id].owner ? ` (${CHARS[PERKS[id].owner].name}'s perk)` : ''); $('pk-sheet-desc').textContent = perkDesc(id);
   $('pk-sheet-tags').innerHTML = (PERK_TAGS[id] || []).map(t => `<span>${t}</span>`).join('');
   $('pk-equip').textContent = on ? 'Unequip' : 'Equip'; $('pk-sheet').hidden = false;
@@ -3865,21 +3936,24 @@ function showPerkTip(b) {
 }
 const hidePerkTip = () => { $('pk-tip').hidden = true; };
 function renderLoadout() {
-  const pick = (id, extra = '') => `<button class="pk-pick${extra}" type="button" data-perk="${id}" aria-pressed="${loadout.perks.includes(id)}" aria-label="${PERKS[id].name}">${icon(id)}${loadout.perks.includes(id) ? `<span class="n">${loadout.perks.indexOf(id) + 1}</span>` : ''}</button>`;
-  $('pk-slots').innerHTML = Array.from({ length: PERK_SLOTS }, (_, k) => loadout.perks[k] ? pick(loadout.perks[k]) : '<button class="pk-pick empty" type="button" tabindex="-1" aria-label="Empty slot"></button>').join('');
+  const L = pkSlots();
+  const pick = (id, extra = '') => `<button class="pk-pick${extra}" type="button" data-perk="${id}" aria-pressed="${L.includes(id)}" aria-label="${PERKS[id].name}">${icon(id)}${L.includes(id) ? `<span class="n">${L.indexOf(id) + 1}</span>` : ''}</button>`;
+  $('pk-slots').innerHTML = Array.from({ length: PERK_SLOTS }, (_, k) => L[k] ? pick(L[k]) : '<button class="pk-pick empty" type="button" tabindex="-1" aria-label="Empty slot"></button>').join('');
   const list = perkList();
   $('perk-cards').innerHTML = list.map(id => pick(id)).join(''); $('pk-none').hidden = list.length > 0;
   if (PKF.sheet) openPerkSheet(PKF.sheet);
   $('item-cards').innerHTML = Object.entries(LOADOUT_ITEMS).map(([id, k]) => `<button class="card" type="button" data-pick="${id}" aria-pressed="${loadout.item === id}">${icon(id)}<b>${k.name}</b><span>${k.desc}</span></button>`).join('');
-  $('perk-n').textContent = `${loadout.perks.length} / ${PERK_SLOTS}`; $('item-n').textContent = `${LOADOUT_ITEMS[loadout.item] ? 1 : 0} / 1`;
+  $('perk-n').textContent = `${L.length} / ${PERK_SLOTS}`; $('item-n').textContent = `${LOADOUT_ITEMS[loadout.item] ? 1 : 0} / 1`;
   $('perks-done').disabled = !loadoutValid();
   renderLoadoutSummary();
 }
 function renderLoadoutSummary() {
-  $('rm-lo').innerHTML = $('loadout-sum').innerHTML = loadoutValid()
-    ? loadout.perks.map(id => `<span class="chip">${icon(id)}${PERKS[id].name}</span>`).join('') + `<span class="chip">${icon(loadout.item)}${LOADOUT_ITEMS[loadout.item].name}</span>`
-    : '<span class="chip">Choose your perks</span>';
+  const chips = ids => ids.map(id => `<span class="chip">${icon(id)}${PERKS[id].name}</span>`).join('');
+  const surv = loadoutValid() ? chips(loadout.perks) + `<span class="chip">${icon(loadout.item)}${LOADOUT_ITEMS[loadout.item].name}</span>` : '<span class="chip">Choose your perks</span>';
+  $('loadout-sum').innerHTML = surv; $('vlo-sum').innerHTML = chips(loadout.vperks);
+  $('rm-lo').innerHTML = MP.voiceId && MP.voiceId === MP.id ? chips(loadout.vperks) : surv;   // in a room, as The Voice: your Voice perks
 }
+$('vlo-edit').addEventListener('click', () => { perksFrom = 'scr-diff'; $('scr-diff').hidden = true; $('scr-perks').hidden = false; perkSide(true); });
 // mouse: hover for the details, click to equip. Phones: tap for the details, then Equip.
 for (const el of [$('perk-cards'), $('pk-slots')]) {
   el.addEventListener('click', e => {
@@ -3904,7 +3978,7 @@ $('item-cards').addEventListener('click', e => {
   const b = e.target.closest('[data-pick]'); if (!b) return;
   loadout.item = b.dataset.pick; saveLoadout(); renderLoadout(); const nb = $('item-cards').querySelector(`[data-pick="${loadout.item}"]`); if (nb) nb.focus();
 });
-$('btn-perks').addEventListener('click', () => { perksFrom = 'scr-start'; $('scr-start').hidden = true; $('scr-perks').hidden = false; renderLoadout(); });
+$('btn-perks').addEventListener('click', () => { perksFrom = 'scr-start'; $('scr-start').hidden = true; $('scr-perks').hidden = false; perkSide(false); });
 let perksFrom = 'scr-start';
 $('perks-done').addEventListener('click', () => { if (!loadoutValid()) return; saveLoadout(); closePerkSheet(); hidePerkTip(); $('scr-perks').hidden = true; $('scr-' + perksFrom.replace('scr-', '')).hidden = false; renderLoadoutSummary(); shareLoadout(); });
 $('rm-voice').addEventListener('change', e => { if (!MP.host || MP.inGame) return; MP.voiceId = e.target.value || null; hostBroadcastLobby(true); renderRoom(); });
@@ -3985,6 +4059,7 @@ function applyYell(G) {
 // Iron Nerve: crouching while running is a Strike, until it's been used
 const canStrikeNow = () => { const P = player; return hasPerk('ironnerve') && !P.strikeUsed && !P.hidden && state === 'playing' && P.sprinting && P.speedNow > 2; };
 function toggleCrouch() {
+  if (hardPunch()) return;   // Hardened: a honking surveillance goose in reach
   if (canStrikeNow()) { strike(); return; }
   if (player.hidden) return;
   player.crouch = !player.crouch;
@@ -4012,6 +4087,7 @@ function drawQTE() {
   if (QTE.want === 'tapbtn') $('qte-tap-ring').style.strokeDashoffset = (219 * (1 - clamp(f, 0, 1))).toFixed(1);
   else $('qte-fg').style.strokeDashoffset = (276.5 * (1 - clamp(f, 0, 1))).toFixed(1);
 }
+function dropQTE() { clearTrap(); if (QTE.on) { QTE.cb = null; endQTE(false); } }   // cancel silently: no callback
 function endQTE(ok) { if (!QTE.on) return; QTE.on = false; $('qte').hidden = true; $('qte-tap').hidden = true; const cb = QTE.cb; QTE.cb = null; if (cb) cb(ok); }
 function updateQTE(dt) {
   if (!QTE.on) return;
@@ -4073,7 +4149,7 @@ function strikeStun() {   // host or single player: the punch landed
 function voiceAfterKill() { const G = W.goose; if (G.holdT > 0) { G.holdT = 0; if (G.played) gooseSet(G, 'patrol'); else gooseSearch(G); G.catchCD = 4; } }
 function strikeScare() {
   if (state !== 'playing' && !(MP.inGame && state === 'paused')) return;
-  state = 'caught'; $('scr-pause').hidden = true; JS.strike = true; JS.hit = false; JS.hitAt = 0; JS.qte = false; JS.st = 0; player.strikeT = 0;
+  clearTrap(); state = 'caught'; $('scr-pause').hidden = true; JS.strike = true; JS.hit = false; JS.hitAt = 0; JS.qte = false; JS.st = 0; player.strikeT = 0;
   els.hud.hidden = true; $('touch').hidden = true; hideSpeedLines();
   GOOSE_RIG.root.visible = false; DUSTY.root.visible = false; JS.group.visible = true; JS.start = performance.now();
   jumpLights(true); AU.scream();
@@ -4088,7 +4164,7 @@ function strikeEnd() {
   state = 'playing';
 }
 function interact() {
-  const P = player, tgt = P.target;
+  const P = player, tgt = P.target; if (P.trapped) return;
   if (P.hidden) {
     if (tgt && tgt.kind === 'knob') { if (tgt.ok) showerUse(tgt.sh, tgt.knob); else AU.click(); return; }
     exitSpot(); return;
@@ -4191,7 +4267,7 @@ function useItem(kind) {
   if (!INV[kind]) return;
   if (kind === 'muffin') { if (P.hidden) { toast("You can't throw from in here."); return; } if (P.pendingThrow) return; startHold('muffin', 0.35); P.pendingThrow = 'muffin'; return; }
   INV[kind]--;
-  if (kind === 'propel') { startHold('propel', 0.9); P.propelT = propelTime(); if (P.stamina < CFG.STAMINA_MAX) P.stamShowT = 3; P.stamina = CFG.STAMINA_MAX; P.exhausted = false; P.stamLockT = 0; AU.drink(); }
+  if (kind === 'propel') { startHold('propel', 0.9); P.propelT = propelTime(); if (P.stamina < CFG.STAMINA_MAX) P.stamShowT = 3; P.stamina = CFG.STAMINA_MAX; P.exhausted = false; P.stamLockT = 0; AU.drink(); eatFood(); }
   if (kind === 'undies') { P.undiesT = CFG.UNDIES_TIME; P.linger = 0; if (!AU.play('supadam', { gain: 1.2 })) AU.paper(); }
   if (kind === 'glasses') { P.glassesT = CFG.GLASSES_TIME; AU.click(); }
 }
@@ -4256,6 +4332,10 @@ function finishSearch(c) {
     const m = { t: 'srch', k: c.isFridge ? 'f' : 'c', i: (c.isFridge ? W.fridges : W.cabinets).indexOf(c) };
     if (MP.host) netHost(m); else netClient(m);
   }
+  if (trapRoll(c)) { springTrap(c, () => searchLoot(c)); return; }   // Booby Trap: a surveillance goose in there
+  searchLoot(c);
+}
+function searchLoot(c) {
   // Scavenger never comes up empty: the roll only covers the items. After every search: Speed and Vitality.
   // Nightmare: every find is 20% less likely, and Scavenger only gets you halfway to a sure find
   const L = CFG.SEARCH_LUCK, any = (c.isFridge ? 45 : 21) * L, sure = hasPerk('scavenger'), r = Math.random() * (sure ? any + (100 - any) * (1 - CFG.SCAV_SURE) : 100);
@@ -4472,7 +4552,7 @@ function updatePlayer(dt) {
     }
     if (mag > 0) { ix /= mag; iz /= mag; }
     if (P.searching && mag > 0) cancelSearch();
-    if (P.searching || P.building) { ix = iz = 0; mag = 0; }
+    if (P.searching || P.building || P.trapped) { ix = iz = 0; mag = 0; }
     const moving = mag > 0, shift = keys.ShiftLeft || keys.ShiftRight || touch.run;
     const canRun = !P.exhausted && P.stamina > 0 && !HE.noRun;
     if (shift && moving && P.crouch && canRun) P.crouch = false;
@@ -4485,6 +4565,7 @@ function updatePlayer(dt) {
     if (P.coldBoostT > 0) mult *= 1 + P.coldBoost;   // cold shower
     if (P.lcSpeedT > 0) mult *= CFG.LC_SPEED;   // Loose Cannon
     if (P.scavBuffT > 0) mult *= CFG.SCAV_SPEED;   // Scavenger, after a search
+    if (P.belly > 0 && hasPerk('hardlife')) mult *= 1 + CFG.HL_SPEED * P.belly;   // Hard Life
     mult *= 1 + cresc();
     const speed = (P.sprinting ? CFG.SPRINT : (P.crouch ? CFG.CROUCH : CFG.WALK)) * analog * mult;
     const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
@@ -4504,6 +4585,7 @@ function updatePlayer(dt) {
     }
   }
   updateItems(dt);
+  updateLippyPerks(dt); updateTrap(dt);
   if (P.lcSpeedT > 0 && !P.hidden && W.sgeese) for (const S of W.sgeese) {   // Loose Cannon: run straight through a surveillance goose
     if (!S.dead && S.rig.root.visible && Math.hypot(S.x - P.x, S.z - P.z) < CFG.LC_KILL_R) {
       if (MP.inGame && !MP.host) netClient({ t: 'sgkill', i: S.id });
@@ -4704,7 +4786,7 @@ function updateStamina(dt, HE) {
   const running = P.sprinting && P.speedNow > 0.5;
   let drain = 0;
   if (running) drain += CFG.RUN_DRAIN;
-  drain *= HE.drain / (1 + P.endEff + cresc());   // a fever makes running cost more; Endurance and Crescendo make it cost less
+  drain *= HE.drain / (1 + P.endEff + cresc()) * (P.bgOn ? CFG.BG_DRAIN : 1);   // In The Background: 10% less   // a fever makes running cost more; Endurance and Crescendo make it cost less
   P.consuming = drain > 0;
   if (P.consuming) {
     P.stamina = Math.max(0, P.stamina - drain * dt); P.sinceUse = 0; P.stamShowT = 0;
@@ -4720,7 +4802,7 @@ function updateStamina(dt, HE) {
   } else {
     P.sinceUse += dt;
     if (P.sinceUse >= CFG.STAMINA_DELAY + HE.delay && P.stamina < MAX) {
-      P.stamina = Math.min(MAX, P.stamina + CFG.STAMINA_REGEN * (P.crouch ? CFG.CROUCH_REGEN : 1) * (1 + cresc()) * (P.exhausted ? CFG.EXHAUST_REGEN : 1) * HE.regen * dt);
+      P.stamina = Math.min(MAX, P.stamina + CFG.STAMINA_REGEN * (P.crouch ? CFG.CROUCH_REGEN : 1) * (1 + cresc()) * (P.exhausted ? CFG.EXHAUST_REGEN : 1) * HE.regen * (P.bgOn ? CFG.BG_REGEN : 1) * dt);
       if (P.stamina >= MAX) P.stamShowT = 3;   // fully recovered: keep the bar up 3 more seconds
     } else if (P.stamShowT > 0) P.stamShowT -= dt;
     if (P.exhausted && P.stamina >= MAX) P.exhausted = false;
@@ -4756,7 +4838,7 @@ function updateTemperature(dt) {
   if (P.tempPauseT > 0) P.tempPauseT -= dt;
   else if (!P.cooling) {
     const runningHot = P.sprinting && P.speedNow > 2;
-    P.tempRiseT -= dt * ((P.hidden && P.hidden.type !== 'shower') || runningHot ? 1.5 : 1) * (1 - cresc()) * heatMult() * (P.rapportT > 0 ? 1 - CFG.RAPPORT_HEAT : 1);   // hiding spots and running heat you up 50% faster
+    P.tempRiseT -= dt * ((P.hidden && P.hidden.type !== 'shower') || runningHot ? 1.5 : 1) * (1 - cresc()) * heatMult() * (P.rapportT > 0 ? 1 - CFG.RAPPORT_HEAT : 1) * (P.bgOn ? CFG.BG_HEAT : 1);   // hiding spots and running heat you up 50% faster
     if (P.tempRiseT <= 0) { P.tempRiseT = rr(3, 5); P.temp = Math.min(CFG.TEMP_MAX, Math.round((P.temp + 0.1) * 10) / 10); }
   }
   const tq = tempQ();
@@ -4769,7 +4851,7 @@ function updateTemperature(dt) {
   P.heatMsg = lvl;
   if (tq >= CFG.TEMP_MAX - 1e-6) {   // invisible 20 s countdown; cancelled the moment you cool below 104
     P.heatT += dt;
-    if (P.heatT >= CFG.HEATSTROKE_TIME + (hasPerk('hotshot') ? CFG.HOT_STROKE : 0)) heatstroke();   // Hot Shot: 30 s longer
+    if (P.heatT >= CFG.HEATSTROKE_TIME) heatstroke();
   } else P.heatT = 0;
 }
 let collapseT = 0;
@@ -5203,7 +5285,9 @@ const voiceUp = () => !!(W && W.goose && (AIR.has(W.goose.state) && W.goose.stat
 const dropTarget = p => p && p.alive !== false && !p.hidden && !unseenP(p) && !p.pinned && (p !== player || state === 'playing' || (MP.inGame && state === 'paused'));
 function startTakeoff(G) {
   gooseSet(G, 'takeoff'); G.curSpeed = 0; G.flapT = 1.6; G.y = 0; G.sees = G.light = false;
-  vfx('flycue', { x: G.x, z: G.z });   // the cue: everyone hears it get ready
+  G.cueT = 0;
+  if (G.played && vperk('fighterjet')) G.cueT = VCFG.JET_CUE;   // Fighter Jet: the warning comes 3 s late
+  else vfx('flycue', { x: G.x, z: G.z });   // the cue: everyone hears it get ready
 }
 function startLand(G) {   // come down on the nearest open floor
   let bx = G.x, bz = G.z, bd = 1e9;
@@ -5232,6 +5316,7 @@ function pinResolved(ok, v) {
 }
 function updateFlight(G, dt) {
   if (!AIR.has(G.state)) return false;
+  if (G.cueT > 0 && (G.cueT -= dt) <= 0 && (G.state === 'takeoff' || G.state === 'fly')) vfx('flycue', { x: G.x, z: G.z });
   G.stateT += dt; G.sees = G.light = false; G.curSpeed = 0;
   switch (G.state) {
     case 'takeoff':   // crouch and beat the wings, then up into the dark
@@ -5627,7 +5712,8 @@ function updateWreck(S, dt) {
 function spawnSurveillance() {
   const N = W.N, sd = W.startDist, out = [];
   const far = W.floors.filter(i => sd[i] >= 9 && !W.avoid[i] && i !== W.gooseStart);
-  for (let k = 0; k < CFG.SG_COUNT; k++) {
+  const count = CFG.SG_COUNT + (vperk('supersurv') ? 1 : 0);   // Super Surveillance: one more
+  for (let k = 0; k < count; k++) {
     let c = far.filter(i => out.every(o => Math.hypot(center(i % N) - o.x, center((i / N) | 0) - o.z) > CFG.SG_SEPARATION * 1.3));
     if (!c.length) c = far.filter(i => out.every(o => Math.hypot(center(i % N) - o.x, center((i / N) | 0) - o.z) > CFG.SG_SEPARATION * 0.6));
     if (!c.length) c = far;
@@ -5636,7 +5722,7 @@ function spawnSurveillance() {
       path: null, pathI: 0, repathT: 0, pathGoal: -1, curSpeed: 0, stepAcc: 0, bestRem: 1e9, progT: 0, forcePathT: 0, waitT: rr(1, 4), stateT: 0,
       honkT: 0, lostT: 0, blindCharge: 0, disabledT: 0, sepCD: 0, phase: 0, headYaw: 0, beakT: 0, flapT: 0, neckX: 0.2, occluded: true });
   }
-  for (let k = CFG.SG_COUNT; k < SG_RIGS.length; k++) SG_RIGS[k].root.visible = false;
+  for (let k = count; k < SG_RIGS.length; k++) SG_RIGS[k].root.visible = false;
   W.sgeese = out;
 }
 function sgPatrolTarget(S) {
@@ -5700,7 +5786,7 @@ function updateSgBlind(S, dt) {
   const P = player; if (S.dead) return;
   const on = P.flashOn && P.alive !== false && S.state !== 'disabled' && !(S.localOffT > gameTime) && sgInBeam(S);
   S.blindCharge = on ? S.blindCharge + dt * (1 + cresc()) : 0;   // looking away starts the count over
-  if (S.blindCharge >= CFG.SG_BLIND_TIME) {
+  if (S.blindCharge >= CFG.SG_BLIND_TIME * (vperk('supersurv') ? VCFG.SS_BLIND : 1)) {   // Super Surveillance: 15% longer
     const secs = CFG.SG_DISABLED;
     P.blinkT = 0.14;   // the flashlight flickers once: it worked
     toast(`Surveillance goose disabled for ${secs} seconds.`, false, 2.5);
@@ -5909,7 +5995,8 @@ function updateOutlines(dt) {
   for (const S of W.sgeese) setOutline(S.rig.ol, ase && !S.dead);
   for (const f of W.fridges) setOutline(f.ol, ase && f === P.aseFridge);
   for (const p of W.pickups) {
-    const on = !p.taken && ((head && p === P.headTape) || (P.lcTapeT > 0 && p.type === 'tape'));   // Loose Cannon: every tape
+    const on = !p.taken && ((head && p === P.headTape) || (P.lcTapeT > 0 && p.type === 'tape')   // Loose Cannon: every tape
+      || (P.foodTapeT > 0 && p === P.foodTape) || (P.bgOn && p.type === 'tape' && Math.hypot(p.x - P.x, p.z - P.z) < CFG.BG_TAPE_R));   // Hard Life, In The Background
     setOutline(p.ol, on);
     if (p.ol.vis) {   // tapes and batteries are tiny: grow the outline with distance so it stays readable from far away
       const k = Math.max(1, Math.hypot(p.x - camera.position.x, p.z - camera.position.z) / 6), [a, b, c] = p.ol.base;
@@ -5959,17 +6046,26 @@ function perkState(id) {
       return [on, crouched ? -1 : on ? P.lpOdorT / CFG.LP_LINGER : P.crouch ? P.lpCrouchT / CFG.LP_CROUCH : -1, '', false, false]; }
     case 'loosecannon': { const on = P.lcSpeedT > 0 || P.lcVitalT > 0 || P.lcTapeT > 0; return [on, on ? P.lcVitalT / CFG.LC_VITAL_T : -1, '', false, false]; }
     case 'icepatroller': return [P.icePatrolT > 0, P.icePatrolT > 0 ? P.icePatrolT / CFG.ICE_PATROL_T : -1, '', false, false];
-    case 'hotshot': { const t = tempQ(); return [t > 100.05, -1, t > 100.05 ? '+' + Math.round((t - 100) * 10 * CFG.HOT_RUN * 100) : '', false, t < 99.95]; }
+    case 'hotshot': { const t = tempQ(); return [t > 100.05, -1, t > 100.05 ? '+' + (Math.round((t - 100) * 10 * CFG.HOT_RUN * 1000) / 10) : '', false, t < 99.95]; }
     case 'frigid': return [P.graceT > 0, P.graceT > 0 ? P.graceT / P.graceMax : -1, '', false, false];
     case 'thirdeye': return [P.scotoT > 0, P.scotoT > 0 ? P.scotoT / P.scotoMax : -1, '', false, false];
     case 'cagm': return [false, -1, '', P.yellUsed, false];
     case 'thebox': return [P.boxUses > 0 && beingChased(), -1, String(P.boxUses), P.boxUses <= 0, false];
+    case 'hardlife': return [P.foodTapeT > 0, P.foodTapeT > 0 ? P.foodTapeT / CFG.HL_REVEAL : -1, P.belly ? String(P.belly) : '', false, false];
+    case 'hardened': return [!!hardTarget() || P.hardUdT > 0, P.hardUdT > 0 ? P.hardUdT / CFG.HARD_T : -1, '', P.hardUsed && P.hardUdT <= 0, false];
+    case 'background': return [!!P.bgOn, -1, '', !P.bgOn, false];
+    case 'supersurv': return [sgHonking(), -1, '', false, false];
+    case 'fighterjet': return [W.goose && W.goose.state === 'fly', -1, '', false, false];
+    case 'boobytrap': return [voicePrey().some(R => R.trapped), -1, '', false, false];
+    case 'hunt': return [VP.huntT > 0, VP.huntT > 0 ? VP.huntT / VCFG.HUNT_T : -1, '', VP.woke && VP.huntT <= 0, false];
+    case 'nowhere': return [VP.nthT > 0, VP.nthT > 0 ? VP.nthT / VCFG.NTH_SHOW : -1, '', false, false];
+    case 'heat': return [VP.heatT > 0, VP.heatT > 0 ? VP.heatT / VCFG.HEAT_SHOW : -1, '', false, false];
     case 'portnport': return [P.portalAmmo > 0, -1, P.portalAmmo > 0 ? '1' : W.parts ? String(W.parts.filter(p => p.taken).length) : '', !!P.portalBuilt && !(P.portalAmmo > 0), false];
   }
   return [false, -1, '', false, false];
 }
 function renderPerkHud() {
-  const ids = player.perks ? [...player.perks] : [];
+  const ids = VP.mine ? [...VP.perks] : player.perks ? [...player.perks] : [];
   if (hudCache.pk !== ids.join()) {
     hudCache.pk = ids.join();
     els.perks.innerHTML = ids.filter(id => PERKS[id]).map(id => `<div class="pk" title="${PERKS[id].name}">${icon(id)}<span class="n"></span><span class="t" hidden><i></i></span></div>`).join('');
@@ -6061,7 +6157,7 @@ function updateHUD(dt) {
   if (W && W.seen) updateMap(dt);
   const P = player;
   if (VP.mine) {
-    setText('pc', els.pc, `${P.tapes}/${CFG.TAPES}`); updateVoiceHud(dt);
+    setText('pc', els.pc, `${P.tapes}/${CFG.TAPES}`); updateVoiceHud(dt); renderPerkHud();
     if (toastTimer > 0) { toastTimer -= dt; if (toastTimer <= 0) els.toast.style.opacity = 0; }
     return;
   }
@@ -6121,14 +6217,14 @@ function updateHUD(dt) {
   if (hudCache.pct !== pct) { hudCache.pct = pct; els.bpct.textContent = pct === Infinity ? '\u221e' : pct + '%'; els.bfill.style.transform = `scaleX(${Math.min(1, pct / 100)})`; els.batt.classList.toggle('over', pct > 100); }
   setClass('b', els.batt, 'on', P.flashOn);
   setClass('b', els.batt, 'low', pct <= 20);
-  const label = P.target ? (isMobile() ? P.target.label : '[E] ' + P.target.label) : '';
+  const label = hardTarget() ? (isMobile() ? 'Destroy the goose' : '[C] Destroy the goose') : P.target ? (isMobile() ? P.target.label : '[E] ' + P.target.label) : '';
   if (hudCache.prompt !== label) { hudCache.prompt = label; els.prompt.textContent = label; els.prompt.hidden = !label; }
   setText('stance', els.stance, P.hidden ? 'Hidden' : P.crouch ? 'Crouched' : '');
   if (isMobile()) {
     setClass('tbr', TB.run, 'on', touch.run);
     setClass('tbr', TB.run, 'off', P.exhausted || tq >= CFG.TEMP_MAX - 1e-6);
-    const stk = canStrikeNow() || P.strikeT > 0;   // Iron Nerve: while you're running it's the Strike button
-    setText('tbcl', TB.crouch, stk ? 'Strike' : 'Crouch');
+    const hd = !!hardTarget(), stk = hd || canStrikeNow() || P.strikeT > 0;   // Iron Nerve: while you're running it's the Strike button. Hardened: Destroy
+    setText('tbcl', TB.crouch, hd ? 'Destroy' : stk ? 'Strike' : 'Crouch');
     setClass('tbc', TB.crouch, 'on', stk ? P.strikeT > 0 : P.crouch); setClass('tbc', TB.crouch, 'strike', stk);
     setClass('tbl', TB.light, 'on', P.flashOn);
     const cagm = hasPerk('cagm'); if (hudCache.tby !== cagm) { hudCache.tby = cagm; TB.yell.hidden = !cagm; }
@@ -6178,7 +6274,7 @@ function pinScene(quick) {
   const P = player;
   state = 'pinned'; $('scr-pause').hidden = true; els.hud.hidden = true; $('touch').hidden = true; hideSpeedLines(); releaseTouches();
   for (const k in keys) keys[k] = false;
-  P.pinned = true; P.sprinting = false; P.vx = P.vz = 0; P.searching = null;
+  clearTrap(); P.pinned = true; P.sprinting = false; P.vx = P.vz = 0; P.searching = null;
   Object.assign(PIN, { on: true, t: 0, res: null, endT: 0, qte: false, snapT: 0, kick: 0, quick: !!quick });
   DUSTY.root.visible = false; JS.group.visible = true; JS.neck.visible = true; HANDS.visible = true; jumpLights(true);
   AU.slam(P.x, P.z); emitDust(P.x, P.z, 22);
@@ -6546,9 +6642,10 @@ function mpReset() {
   if (MP.mq && MP.mq.open && MP.code) for (const t of [TOPIC.h(MP.code), TOPIC.c(MP.code), TOPIC.s(MP.code, '+')]) MP.mq.unsubscribe(t);
   clearRemotes();
   Object.assign(MP, { active: false, host: false, inGame: false, joined: false, code: '', room: null, players: [], tapes: 0, spec: null });
-  applyDifficulty(1); skinMats('dusty').jacket.color.setHex(SKINS.dusty.jacket);
+  applyDifficulty(1); skinMats('dusty').jacket.color.setHex(SKINS.dusty.jacket); skinMats('rick').shirt.color.setHex(SKINS.rick.shirt); skinMats('lippy').jacket.color.setHex(SKINS.lippy.jacket);
 }
 function stopGameView() {
+  dropQTE();
   state = 'menu'; els.hud.hidden = true; $('touch').hidden = true; $('spec').hidden = true; $('tags').hidden = true; els.hide.hidden = true;
   if (document.pointerLockElement) document.exitPointerLock();
   AU.setChase(0); AU.setAmbient(false); stopTape(); hideSpeedLines();
@@ -6579,13 +6676,15 @@ function backToRoom() {
 // a player's perks and item as sent to the room (only ids we know, at most 3 perks)
 function cleanLoadout(lo) {
   if (!lo || typeof lo !== 'object') return null;
-  const perks = (Array.isArray(lo.p) ? lo.p : []).map(x => cleanText(x, 16)).filter(id => PERKS[id]).slice(0, PERK_SLOTS);
+  const perks = (Array.isArray(lo.p) ? lo.p : []).map(x => cleanText(x, 16)).filter(survPerk).slice(0, PERK_SLOTS);
+  const vperks = (Array.isArray(lo.v) ? lo.v : []).map(x => cleanText(x, 16)).filter(voicePerk).slice(0, PERK_SLOTS);
   const item = LOADOUT_ITEMS[lo.i] ? lo.i : null;
-  return perks.length || item ? { p: perks, i: item, c: CHARS[lo.c] ? lo.c : 'dusty' } : null;
+  return perks.length || item ? { p: perks, v: vperks, i: item, c: CHARS[lo.c] ? lo.c : 'dusty' } : null;
 }
-const myLoadout = () => ({ p: loadout.perks.slice(0, PERK_SLOTS), i: loadout.item, c: CHAR.id });
-function loadoutChips(lo) {
+const myLoadout = () => ({ p: loadout.perks.slice(0, PERK_SLOTS), v: loadout.vperks.slice(0, PERK_SLOTS), i: loadout.item, c: CHAR.id });
+function loadoutChips(lo, asVoice) {
   if (!lo) return '<span class="chip">Hasn\'t picked yet</span>';
+  if (asVoice) return '<span class="chip">The Voice</span>' + (lo.v || []).map(id => `<span class="chip" title="${PERKS[id].desc.replace(/"/g, '&quot;')}">${icon(id)}${PERKS[id].name}</span>`).join('');
   return `<span class="chip">${(CHARS[lo.c] || CHARS.dusty).name}</span>` + lo.p.map(id => `<span class="chip" title="${PERKS[id].desc.replace(/"/g, '&quot;')}">${icon(id)}${PERKS[id].name}</span>`).join('')
     + (lo.i ? `<span class="chip" title="${LOADOUT_ITEMS[lo.i].desc.replace(/"/g, '&quot;')}">${icon(lo.i)}${LOADOUT_ITEMS[lo.i].name}</span>` : '');
 }
@@ -6610,7 +6709,7 @@ function renderRoom() {
     dot.className = 'dot'; dot.style.background = SLOT_COLORS[p.slot % 6]; nm.textContent = p.name; tg.className = 'tag2';
     tg.textContent = [p.slot === 0 ? 'Host' : '', p.id === MP.id ? 'You' : ''].filter(Boolean).join(' · ');
     btn.append(car, dot, nm, tg); li.appendChild(btn);
-    if (open) { const box = document.createElement('div'); box.className = 'pl-lo'; box.innerHTML = loadoutChips(lo); li.appendChild(box); }
+    if (open) { const box = document.createElement('div'); box.className = 'pl-lo'; box.innerHTML = loadoutChips(lo, p.id === MP.voiceId); li.appendChild(box); }
     ul.appendChild(li);
   }
   $('rm-diff').textContent = difficultyText(MP.voiceId ? Math.max(1, MP.players.length - 1) : MP.players.length);
@@ -6689,19 +6788,20 @@ function hostStart() {
   if (!MP.host || MP.inGame) return;
   const seed = Math.floor(Math.random() * 2147483647), players = MP.players.map(p => ({ id: p.id, name: p.name, slot: p.slot, c: p.id === MP.id ? CHAR.id : (p.lo && p.lo.c) || 'dusty' }));
   const voice = MP.voiceId && players.some(p => p.id === MP.voiceId) && players.length > 1 ? MP.voiceId : null;
-  netHost({ t: 'start', seed, players, voice });
-  beginMpRun(seed, players, voice);
+  const vp = voice && MP.players.find(p => p.id === voice), vk = !voice ? [] : voice === MP.id ? loadout.vperks.slice() : ((vp && vp.lo && vp.lo.v) || []).filter(voicePerk);
+  netHost({ t: 'start', seed, players, voice, vk });
+  beginMpRun(seed, players, voice, vk);
   hostBroadcastLobby(true);
 }
-function beginMpRun(seed, players, voiceId) {
+function beginMpRun(seed, players, voiceId, vk) {
   const voice = voiceId && players.some(p => p.id === voiceId) ? voiceId : null, surv = players.filter(p => p.id !== voice);
-  AU.init(); if (voice !== MP.id) countPerkUse(); guardBack();
+  AU.init(); countPerkUse(voice === MP.id ? loadout.vperks : loadout.perks); guardBack();
   Object.assign(MP, { deaths: {}, runPlayers: surv.slice(), inGame: true, tapes: 0, n: Math.max(1, surv.length), spec: null, muffinId: 0, fuse: {}, sendT: 0, worldT: 0, fuseT: 0, hostSeen: performance.now(), voiceName: voice ? (players.find(p => p.id === voice) || {}).name : '' });
-  setVoiceRole(!!voice, voice === MP.id, voice, false); VP.last = 'survivor';
+  setVoiceRole(!!voice, voice === MP.id, voice, false, voice ? vk : []); VP.last = 'survivor';
   setRunMode(false); applyDifficulty(MP.n);
   clearRemotes();
   const me = players.find(p => p.id === MP.id); MP.slot = me ? me.slot : 0;
-  skinMats('dusty').jacket.color.set(SLOT_COLORS[MP.slot % 6]); skinMats('rick').shirt.color.set(SLOT_COLORS[MP.slot % 6]);
+  skinMats('dusty').jacket.color.set(SLOT_COLORS[MP.slot % 6]); skinMats('rick').shirt.color.set(SLOT_COLORS[MP.slot % 6]); skinMats('lippy').jacket.color.set(SLOT_COLORS[MP.slot % 6]);
   newGame(seed);
   for (const p of players) if (p.id !== MP.id) { const R = addRemote(p); if (p.id === voice) { R.isVoice = true; R.alive = false; } }
   if (VP.on) setupPlayedVoice();
@@ -6715,8 +6815,8 @@ function beginMpRun(seed, players, voiceId) {
 
 /* ---------- other players: avatars, flashlights, name tags ---------- */
 function addRemote(p) {
-  const slot = p.slot % 6, rk = p.c === 'rick' || p.c === 'fenwick', sid = (rk ? 'mpr' : 'mp') + slot;   // their character, with their colour on it
-  if (!SKINS[sid]) SKINS[sid] = rk ? { ...SKINS.rick, name: 'Player ' + (slot + 1), shirt: new THREE.Color(SLOT_COLORS[slot]).getHex() } : { ...SKINS.dusty, name: 'Player ' + (slot + 1), jacket: new THREE.Color(SLOT_COLORS[slot]).getHex() };
+  const slot = p.slot % 6, base = p.c === 'fenwick' ? 'rick' : p.c === 'rick' || p.c === 'lippy' ? p.c : 'dusty', sid = 'mp' + (base === 'dusty' ? '' : base) + slot;   // their character, with their colour on it
+  if (!SKINS[sid]) SKINS[sid] = { ...SKINS[base], name: 'Player ' + (slot + 1), [base === 'rick' ? 'shirt' : 'jacket']: new THREE.Color(SLOT_COLORS[slot]).getHex() };
   const C = buildCharacter(sid); C.root.visible = false; scene.add(C.root);
   const light = new THREE.SpotLight(0xfff0d4, 0, 30, 0.42, 0.45, 1.15); light.castShadow = false; scene.add(light); scene.add(light.target);
   const tag = document.createElement('div'); tag.className = 'ntag'; tag.style.color = SLOT_COLORS[slot]; tag.hidden = true;
@@ -6740,7 +6840,8 @@ function onPeerState(id, m) {
   R.nx = clamp(num(m.x, R.nx), 0, lim); R.nz = clamp(num(m.z, R.nz), 0, lim); R.eye = clamp(num(m.e, R.eye), 0.2, 2);
   R.nyaw = num(m.y, R.nyaw); R.pitch = clamp(num(m.p, R.pitch), -1.5, 1.5); R.nface = num(m.f, R.nface); R.ap = clamp(num(m.ap), -1.5, 1.5);
   R.speedNow = clamp(num(m.v), 0, 15); R.crouch = !!m.c; R.sprinting = !!m.r; R.flashOn = !!m.l; R.bf = clamp(num(m.b, 1), 0, 1);
-  R.hid = num(m.h, -1) | 0; R.linger = clamp(num(m.lg), 0, 999); R.undiesT = m.u ? 1 : 0; R.evadeHideT = m.ev ? 1 : 0; R.scentHideT = m.sh ? 1 : 0; R.dc = !!m.dc; R.strikeOn = !!m.sk; R.rapport = !!m.rp; R.pinned = !!m.pn; R.exhausted = !!m.x2; R.searching = !!m.sr; { const hd = ['muffin', 'propel', 'ice', 'gun', 'box'].includes(m.hd) ? m.hd : ''; if (hd !== R.hold) { R.hold = hd; R.holdT = hd === 'muffin' || hd === 'box' ? 0.35 : 0; } }
+  R.hid = num(m.h, -1) | 0; R.linger = clamp(num(m.lg), 0, 999); R.undiesT = m.u ? 1 : 0; R.evadeHideT = m.ev ? 1 : 0; R.scentHideT = m.sh ? 1 : 0; R.dc = !!m.dc; R.strikeOn = !!m.sk; R.rapport = !!m.rp; R.pinned = !!m.pn; R.exhausted = !!m.x2; R.searching = !!m.sr; { const hd = ['muffin', 'propel', 'ice', 'gun', 'box', 'punch'].includes(m.hd) ? m.hd : ''; if (hd !== R.hold) { R.hold = hd; R.holdT = hd === 'muffin' || hd === 'box' ? 0.35 : hd === 'punch' ? 0.4 : 0; } }
+  R.temp = clamp(num(m.tp, CFG.TEMP_START), 90, 110); R.trapped = !!m.bt; R.belly = clamp(num(m.bl) | 0, 0, 10);
   const v3 = a => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite) ? a : null;
   R.bo = v3(m.bo); R.bd = v3(m.bd); R.beam = R.flashOn ? v3(m.bs) : null;
   if (R.alive && m.a === 0) { R.alive = false; if (MP.host) checkAllDead(); }   // dead stays dead until the next game
@@ -6762,6 +6863,7 @@ function updateRemotes(dt) {
         exhausted: R.exhausted, searching: R.searching, breathPh: gameTime * 2 + R.slot, breathB: 0.3, turnRate: 0, t: gameTime, hold: R.hold || '', holdT: R.holdT || 0 });
       if (R.pinned) { R.C.root.rotation.x = -1.45; R.C.root.position.y = 0.32; }   // on their back under The Voice
       R.C.lens.material.color.setHex(R.flashOn ? 0xfff3d6 : 0x55524a);
+      setBelly(R.C, R.belly | 0);
     }
     // their flashlight lights the maze for everyone
     if (R.alive && R.flashOn && R.bo && R.bd && !R.isVoice) {
@@ -6770,6 +6872,7 @@ function updateRemotes(dt) {
     } else R.light.intensity = 0;
     if (!R.beamMesh) R.beamMesh = makeBeam(8, 0.28);
     aimBeam(R.beamMesh, R.light.position, R.light.target.position, R.light.intensity * 1.4);
+    updateRemoteTrap(R);
     const sensed = !VP.mine || voiceSees(R);
     setOutline(R.ol, vis && sensed);   // you can always see where your teammates are, walls or not (The Voice: only what it senses)
     // name tag over their head; behind a wall it also says how far away they are
@@ -6815,7 +6918,7 @@ function publishMyState() {
   const P = player, on = P.flashOn && P.alive && state !== 'spectate';
   const m = { x: r2(P.x), z: r2(P.z), e: r2(P.eye), y: r3(P.yaw), p: r3(P.pitch), f: r3(P.face), ap: r3(FL.pitch), v: r2(P.speedNow), c: P.crouch ? 1 : 0,
     r: P.sprinting && P.speedNow > 2 ? 1 : 0, l: on ? 1 : 0, b: r3(batFrac(P)), h: P.hidden ? W.spots.indexOf(P.hidden) : -1, a: P.alive ? 1 : 0,
-    lg: r2(P.linger), u: undetectable(P) ? 1 : 0, ev: P.evadeHideT > 0 ? 1 : 0, pn: P.pinned ? 1 : 0, sh: isOdorless(P) ? 1 : 0, rp: hasPerk('rapport') ? 1 : 0, dc: P.cleanseT > 0 ? 1 : 0, sk: P.strikeT > 0 ? 1 : 0, x2: P.exhausted ? 1 : 0, sr: P.searching || P.building ? 1 : 0, hd: playerHold() };
+    lg: r2(P.linger), u: undetectable(P) ? 1 : 0, ev: P.evadeHideT > 0 ? 1 : 0, pn: P.pinned ? 1 : 0, sh: isOdorless(P) ? 1 : 0, rp: hasPerk('rapport') ? 1 : 0, dc: P.cleanseT > 0 ? 1 : 0, sk: P.strikeT > 0 ? 1 : 0, x2: P.exhausted ? 1 : 0, sr: P.searching || P.building ? 1 : 0, hd: playerHold(), tp: r2(P.temp), bt: P.trapped ? 1 : 0, bl: P.belly | 0 };
   if (on) { m.bo = [r2(flash.position.x), r2(flash.position.y), r2(flash.position.z)]; m.bd = [r3(FL.dir.x), r3(FL.dir.y), r3(FL.dir.z)]; m.bs = beamSpot().map(r2); }
   if (VP.mine) voiceStateMsg(m);
   pub(TOPIC.s(MP.code, MP.id), m);
@@ -6910,6 +7013,7 @@ function onClientMsg(m) {
     case 'portal': if (R.alive && W.goose && Math.hypot(W.goose.x - R.x, W.goose.z - R.z) < 45) hostPortalVoice(); break;
     case 'yell': if (R.alive && !R.yelled) { R.yelled = true; hostYell(clamp(num(m.x, R.x), 0, W.N * T), clamp(num(m.z, R.z), 0, W.N * T), id); } break;
     case 'sgkill': { const S = W.sgeese[i]; if (S && !S.dead && R.alive) wreckSG(S); break; }
+    case 'trap': if (R.alive && vperk('boobytrap')) trapHonk(clamp(num(m.x), 0, W.N * T), clamp(num(m.z), 0, W.N * T)); break;
     case 'shw': { const o = W.showers[i]; if (o && R.alive && (m.k === 'hot' || m.k === 'cold')) showerApply(o, m.k); break; }
     case 'fr': { const f = W.fridges[i]; if (f && f.open !== !!m.o) { f.open = !!m.o; AU.fridgeDoor(f.x, f.z, f.open); if (f.open && f.powered) for (let k = 0; k < 10; k++) emitSmoke(f, true); } break; }
     case 'fuse': if (Array.isArray(m.u)) for (const u of m.u.slice(0, 8)) { const f = Array.isArray(u) && W.fridges[num(u[0], -1) | 0]; if (f && f.powered) f.used += clamp(num(u[1]), 0, 1); } break;
@@ -6932,7 +7036,7 @@ function onHostMsg(m) {
     case 'close': mpFail('The host closed the room.'); return;
     case 'kick': mpFail('Your connection to the room dropped for too long, so the host lost you.'); return;
     case 'start':
-      if (MP.joined && !MP.inGame && Array.isArray(m.players)) beginMpRun(num(m.seed) | 0, m.players.slice(0, 6).map(p => ({ id: cleanText(p.id, 16), name: cleanText(p.name, 14) || 'Player', slot: clamp(num(p.slot) | 0, 0, 5), c: CHARS[p.c] ? p.c : 'dusty' })), m.voice ? cleanText(m.voice, 16) : null);
+      if (MP.joined && !MP.inGame && Array.isArray(m.players)) beginMpRun(num(m.seed) | 0, m.players.slice(0, 6).map(p => ({ id: cleanText(p.id, 16), name: cleanText(p.name, 14) || 'Player', slot: clamp(num(p.slot) | 0, 0, 5), c: CHARS[p.c] ? p.c : 'dusty' })), m.voice ? cleanText(m.voice, 16) : null, (Array.isArray(m.vk) ? m.vk : []).map(x => cleanText(x, 16)).filter(voicePerk).slice(0, PERK_SLOTS));
       return;
   }
   if (!MP.inGame || !W) return;
@@ -7079,6 +7183,204 @@ function updateSpectate(dt) {
   if (Math.abs(camera.fov - 74) > 0.01) { camera.fov = 74; camera.updateProjectionMatrix(); }
 }
 
+/* ================= VOICE PERKS ================= */
+// the perks of whoever plays The Voice this run (every screen knows them: they change the map and the rules)
+const vperk = id => VP.on && VP.perks.has(id);
+const sgHonking = () => !!W && W.sgeese.some(S => !S.dead && S.state === 'follow');
+// how fast the played Voice moves right now, on top of its normal speed
+function voicePerkSpeed() {
+  let m = 1;
+  if (vperk('supersurv') && sgHonking()) m *= VCFG.SS_SPEED;
+  if (VP.huntT > 0) m *= VCFG.HUNT_SPEED;
+  return m;
+}
+// a survivor's outline on The Voice's screen (Hunt Em' Down adds 2.5 s to every one)
+function voiceReveal(R, t) { if (!R || undetectable(R)) return; R.revealT = Math.max(R.revealT || 0, t); }
+// every frame on the played Voice's screen
+function updateVoicePerks(dt) {
+  if (VP.huntT > 0) VP.huntT = Math.max(0, VP.huntT - dt);
+  for (const k of ['nthT', 'heatT', 'trapT']) if (VP[k] > 0) VP[k] = Math.max(0, VP[k] - dt);
+  if (!VP.woke && !voiceAsleep()) {   // the hunt starts
+    VP.woke = true;
+    if (vperk('hunt')) {
+      VP.huntT = VCFG.HUNT_T; for (const R of voicePrey()) if (!R.hidden) voiceReveal(R, VCFG.HUNT_SHOW);
+      toast("Hunt Em' Down: you see everyone. Go.", false, 3);
+    }
+  }
+  const hunt = vperk('hunt'), heat = vperk('heat');
+  for (const R of voicePrey()) {
+    if (hunt) {   // every time you see someone's outline, it stays 2.5 s longer
+      const raw = !voiceAirborne() && (R.revealT > 0 || (R.linger >= CFG.LINGER_TIME && !isOdorless(R)));
+      if (raw) R.huntHold = VCFG.HUNT_EXTRA; else if (R.huntHold > 0) R.huntHold -= dt;
+    } else R.huntHold = 0;
+    if (heat) {   // Heat's Gettin' To Ya?: whoever reaches 100.5 F
+      const t = R.temp || 0;
+      if (t >= VCFG.HEAT_AT - 1e-6 && !R.hotSeen) {
+        R.hotSeen = true; VP.heatT = VCFG.HEAT_SHOW;
+        if (R.hidden) voicePing(R.hidden.x, R.hidden.z, 'heat'); else voiceReveal(R, VCFG.HEAT_SHOW);
+      } else if (t < VCFG.HEAT_AT - 0.15) R.hotSeen = false;
+    }
+  }
+}
+// Nowhere To Hide: tearing a hiding spot open shows everyone near you (the ones hiding get a mark on their spot)
+function nowhereToHide() {
+  if (!vperk('nowhere')) return;
+  const G = W.goose; VP.nthT = VCFG.NTH_SHOW;
+  for (const R of voicePrey()) {
+    if (undetectable(R) || Math.hypot(R.x - G.x, R.z - G.z) > VCFG.NTH_R) continue;
+    if (R.hidden) voicePing(R.hidden.x, R.hidden.z, 'hide'); else voiceReveal(R, VCFG.NTH_SHOW);
+  }
+}
+// AI survivors don't run a body temperature of their own: a simple stand-in so Heat's Gettin' To Ya? works on them.
+// They warm up at the normal rate, and at some point past 100.5 they find a way to cool off again.
+function updateBotTemp(R, dt) {
+  const b = R.bot;
+  if (b.temp == null) { b.temp = CFG.TEMP_START; b.cap = rr(100.6, 102.2); b.cool = false; b.tT = rr(3, 5); }
+  if (gameTime < CFG.TEMP_GRACE) { R.temp = b.temp; return; }
+  b.tT -= dt;
+  if (b.tT <= 0) {
+    if (b.cool) { b.tT = rr(1.5, 2.5); b.temp = Math.round((b.temp - 0.1) * 10) / 10; if (b.temp <= 98.3) { b.cool = false; b.cap = rr(100.6, 102.2); } }
+    else { b.tT = rr(3, 5) / (R.hid >= 0 ? 1.5 : 1); b.temp = Math.round((b.temp + 0.1) * 10) / 10; if (b.temp >= b.cap) b.cool = true; }
+  }
+  R.temp = b.temp;
+}
+
+/* ---------- Booby Trap: a surveillance goose hiding in a cabinet or a refrigerator ---------- */
+const TRAP = { cb: null, honkT: 0, mesh: null };
+function latchGooseMesh() {   // a small surveillance goose, clamped onto an arm
+  const g = new THREE.Group(), B = geo('box'), CYL = geo('cyl', () => new THREE.CylinderGeometry(1, 1, 1, 10));
+  const white = new THREE.MeshStandardMaterial({ color: 0xd9d6cc, roughness: 0.8 }), black = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.6 });
+  const orange = new THREE.MeshStandardMaterial({ color: 0xd9822b, roughness: 0.6 }), led = new THREE.MeshBasicMaterial({ color: 0xff2a1a });
+  addMesh(g, SPH, white, [0, 0, -0.06], [0.11, 0.09, 0.15], null, false);
+  addMesh(g, CYL, black, [0, 0.09, 0.07], [0.025, 0.14, 0.025], [0.6, 0, 0], false);
+  addMesh(g, SPH, black, [0, 0.15, 0.12], [0.045, 0.04, 0.05], null, false);
+  addMesh(g, B, orange, [0, 0.13, 0.18], [0.035, 0.02, 0.06], null, false);
+  addMesh(g, SPH, led, [0, 0.19, 0.11], [0.012, 0.012, 0.012], null, false);
+  for (const sx of [-1, 1]) addMesh(g, B, white, [0.1 * sx, 0.02, -0.06], [0.02, 0.07, 0.14], [0, 0, 0.5 * sx], false);
+  g.visible = false; return g;
+}
+function trapRoll(c) { return vperk('boobytrap') && !c.trapRolled && (c.trapRolled = true) && Math.random() < VCFG.TRAP_CHANCE; }
+function springTrap(c, after) {
+  const P = player, m = isMobile();
+  P.trapped = true; P.vx = P.vz = 0; P.sprinting = false; touch.run = false; TRAP.honkT = 0;
+  toast('A goose was hiding in there! Shake it off!', true, 2.5);
+  shakeAmt = Math.max(shakeAmt, 0.06);
+  if (!TRAP.mesh) { TRAP.mesh = latchGooseMesh(); scene.add(TRAP.mesh); }
+  TRAP.mesh.visible = true;
+  TRAP.cb = ok => { TRAP.cb = null; if (!P.trapped) return; P.trapped = false; TRAP.mesh.visible = false; AU.flap(P.x, P.z); toast('You shook it off.', false, 1.6); after(); };
+  startQTE('spam', { want: m ? 'tap' : 'Q', need: VCFG.TRAP_PRESSES, dur: Infinity, hint: m ? `Tap ${VCFG.TRAP_PRESSES} times` : `Mash Q (${VCFG.TRAP_PRESSES} times)` }, TRAP.cb);
+}
+function clearTrap() {
+  const P = player; if (!P.trapped && !TRAP.cb) return;
+  P.trapped = false; if (TRAP.mesh) TRAP.mesh.visible = false;
+  if (QTE.on && QTE.cb === TRAP.cb) { QTE.cb = null; endQTE(false); }
+  TRAP.cb = null;
+}
+function updateTrap(dt) {
+  const P = player;
+  if (!P.trapped) return;
+  // it honks while it hangs on: The Voice hears it
+  TRAP.honkT -= dt;
+  if (TRAP.honkT <= 0) {
+    TRAP.honkT = VCFG.TRAP_HONK;
+    if (MP.inGame && !MP.host) netClient({ t: 'trap', x: r2(P.x), z: r2(P.z) }); else trapHonk(P.x, P.z);
+  }
+  const m = TRAP.mesh; if (!m) return;
+  if (DUSTY.root.visible) { DUSTY.arms[0].hand.getWorldPosition(tmpV); m.position.set(tmpV.x, tmpV.y + 0.05, tmpV.z); m.rotation.set(0, P.face + Math.sin(gameTime * 30) * 0.4, Math.sin(gameTime * 23) * 0.3); }
+  else {   // first person: it's hanging off your arm, bottom left of the view
+    tmpV.set(-0.38, -0.36, -0.75); camera.localToWorld(tmpV); m.position.copy(tmpV);
+    m.rotation.set(0, P.yaw + Math.PI + Math.sin(gameTime * 30) * 0.4, Math.sin(gameTime * 23) * 0.3);
+  }
+}
+// host (or single player): the trap goose honks, for everyone, and The Voice hears where
+function trapHonk(x, z) {
+  vfx('honk', { g: '', x, z, o: { pitch: 1.6, loud: 1.2 }, cap: 'HONK!', range: 30 });
+  const G = W.goose; if (G) alertMainGoose(x, z);
+  VP.trapT = 3;
+}
+// other players with a goose on their arm
+function updateRemoteTrap(R) {
+  if (!R.trapped || !R.C.root.visible) { if (R.trapMesh) R.trapMesh.visible = false; return; }
+  if (!R.trapMesh) { R.trapMesh = latchGooseMesh(); scene.add(R.trapMesh); }
+  R.C.arms[0].hand.getWorldPosition(tmpV); R.trapMesh.visible = true;
+  R.trapMesh.position.set(tmpV.x, tmpV.y + 0.05, tmpV.z); R.trapMesh.rotation.set(0, R.face + Math.sin(gameTime * 30) * 0.4, Math.sin(gameTime * 23) * 0.3);
+}
+
+/* ================= LIPPY'S PERKS ================= */
+// Hard Life: eat food (a Blueberry Propel, or a muffin you hold the key to eat): a bigger belly, a little faster,
+// and the nearest tape shows through walls for a moment
+const EATQ = { kind: '', t: 0 };
+function itemDown(kind) {
+  if (kind === 'muffin' && hasPerk('hardlife') && INV.muffin > 0 && state === 'playing') { EATQ.kind = 'muffin'; EATQ.t = 0; return; }
+  useItem(kind);
+}
+function itemUp(kind) { if (EATQ.kind === kind) { EATQ.kind = ''; useItem(kind); } }
+function updateEatHold(dt) {
+  if (!EATQ.kind) return;
+  EATQ.t += dt;
+  if (EATQ.t >= CFG.HL_HOLD) { EATQ.kind = ''; if (INV.muffin > 0 && state === 'playing') { INV.muffin--; startHold('muffin', 0.35); AU.paper(); eatFood(); } }
+}
+function nearestTape() {
+  const P = player, d = bfs(tileOf(P.x), tileOf(P.z)); let best = null, bd = 1e9;
+  for (const p of W.pickups) { if (p.type !== 'tape' || p.taken) continue; const v = d[tileOf(p.z) * W.N + tileOf(p.x)]; if (v >= 0 && v < bd) { bd = v; best = p; } }
+  return best;
+}
+function eatFood() {
+  const P = player; if (!hasPerk('hardlife')) return;
+  P.belly = Math.min(CFG.HL_MAX, P.belly + 1);
+  P.foodTape = nearestTape(); P.foodTapeT = P.foodTape ? CFG.HL_REVEAL : 0;
+  toast(`That hit the spot. ${Math.round(P.belly * CFG.HL_SPEED * 100)}% faster` + (P.foodTape ? ', and the nearest tape is showing.' : '.'), false, 2.5);
+}
+const bellyScale = n => n > 0 ? 1 + n * 0.16 : 0;
+function setBelly(C, n) {
+  if (!C.belly) return;
+  const v = n > 0; if (C.belly.visible !== v) C.belly.visible = v;
+  if (v) { const s = bellyScale(Math.min(n, 10)); C.belly.scale.set(C.bellyBase[0] * (0.85 + s * 0.15), C.bellyBase[1] * (0.85 + s * 0.15), C.bellyBase[2] * s); }
+}
+// Hardened: punch out a surveillance goose that's honking at anyone, once per game
+function hardTarget() {
+  const P = player;
+  if (!hasPerk('hardened') || P.hardUsed || P.hidden || P.trapped || state !== 'playing' || !W) return null;
+  let best = null, bd = CFG.HARD_R;
+  for (const S of W.sgeese) { if (S.dead || S.state !== 'follow') continue; const d = Math.hypot(S.x - P.x, S.z - P.z); if (d < bd) { bd = d; best = S; } }
+  return best;
+}
+function hardPunch() {
+  const S = hardTarget(); if (!S) return false;
+  const P = player; P.hardUsed = true; P.face = Math.atan2(S.x - P.x, S.z - P.z);
+  startHold('punch', 0.4); AU.swing(); shakeAmt = Math.max(shakeAmt, 0.07);
+  if (MP.inGame && !MP.host) netClient({ t: 'sgkill', i: S.id, h: 1 });
+  wreckSG(S);
+  toast('Hardened: one punch and it\'s scrap.', false, 2.5);
+  return true;
+}
+// Hardened: whenever any surveillance goose is switched off, even for a while, you see The Voice and can't be tracked
+function watchSgOff() {
+  const P = player; if (!W || !W.sgeese) return;
+  for (const S of W.sgeese) {
+    const off = S.dead || S.state === 'disabled';
+    if (off && !S.offSeen && hasPerk('hardened') && P.alive) {
+      P.voiceRevealT = Math.max(P.voiceRevealT, CFG.HARD_T); P.hardUdT = Math.max(P.hardUdT, CFG.HARD_T);
+      toast("A goose went down. You see The Voice, and it can't track you.", false, 2.5);
+    }
+    S.offSeen = off;
+  }
+}
+// In The Background: until The Voice chases you or a surveillance goose spots you
+function updateBackground() {
+  const P = player; if (!P.bgOn) return;
+  const sgOnMe = W.sgeese.some(S => !S.dead && S.state === 'follow' && (!MP.inGame || S.tid === MP.id));
+  if (beingChased() || sgOnMe) { P.bgOn = false; toast(sgOnMe ? 'A goose spotted you. In The Background is gone.' : 'The Voice is on you. In The Background is gone.', true, 3); }
+}
+function updateLippyPerks(dt) {
+  const P = player;
+  for (const k of ['foodTapeT', 'hardUdT']) if (P[k] > 0) P[k] = Math.max(0, P[k] - dt);
+  updateEatHold(dt);
+  watchSgOff();
+  updateBackground();
+  setBelly(DUSTY, P.belly);
+}
+
 /* ---------- one simulation step, shared by the render loop, the test hook and a hidden host tab ---------- */
 /* ================= PLAYING AS THE VOICE ================= */
 // A person can be The Voice: alone against AI survivors, or in a room when the host picks someone.
@@ -7091,11 +7393,15 @@ const VCFG = {
   HONK_CD: 30, HONK_R: 24, HONK_SHOW: 3.5,
   FLY_CD: 75, FLY_MAX: 14, FLY_SPEED: 7, DROP_R: 3.6,
   SEARCH_T: 1.1, SEARCH_R: 1.8, MUFFIN_R: 20, TAUNT_CD: 4, CATCH_CD: 2.2, PING_T: 2.6, WAKE: 10, AIR_SEE: 30,
+  // Voice perks: Super Surveillance, Fighter Jet, Booby Trap, Hunt Em' Down, Nowhere To Hide, Heat's Gettin' To Ya?
+  SS_SPEED: 1.1, SS_BLIND: 1.15, JET_SPEED: 1.35, JET_CUE: 3, TRAP_CHANCE: 0.1, TRAP_PRESSES: 22, TRAP_HONK: 1.3,
+  HUNT_SHOW: 10, HUNT_T: 12.5, HUNT_SPEED: 1.1, HUNT_EXTRA: 2.5, NTH_R: 24, NTH_SHOW: 4, HEAT_AT: 100.5, HEAT_SHOW: 6,
 };
 const VP = {
   on: false, mine: false, id: null, bots: false, nBots: 3, skill: 'normal', last: 'survivor',
   fury: 1, furyWait: 0, charging: false, lungeT: 0, lungeX: 0, lungeZ: 0, missT: 0, biteCD: 0, honkCD: 0, flyCD: 0,
   searchT: 0, searchSpot: null, tauntCD: 0, tauntK: 0, pings: [], pingKey: {}, camCur: 4.8, airCam: 0, blindFx: 0, wakeAt: 0, near: null, scentT: 0, lastState: '',
+  perks: new Set(), woke: false, huntT: 0, nthT: 0, heatT: 0, trapT: 0,
 };
 const VOICE_KEY = 'gooseflesh.voice.v1';
 try { const s = JSON.parse(localStorage.getItem(VOICE_KEY) || 'null'); if (s) { if ([1, 2, 3, 4].includes(s.n)) VP.nBots = s.n; if (s.skill === 'nightmare') VP.skill = 'nightmare'; } } catch (e) { /* ignore */ }
@@ -7106,8 +7412,8 @@ const TAUNTS = [['merp', 'MERP'], ['eydam', 'EYDAM!'], ['danana', 'DaNaNaNaNa'],
 // the survivors this Voice is after, as its own screen sees them
 const voicePrey = () => [...MP.remotes.values()].filter(r => r.alive && r.ready && !r.isVoice);
 
-function setVoiceRole(on, mine, id, bots) {
-  Object.assign(VP, { on, mine, id, bots, fury: 1, furyWait: 0, charging: false, lungeT: 0, missT: 0, biteCD: 0, honkCD: 0, flyCD: 20, searchT: 0, searchSpot: null,
+function setVoiceRole(on, mine, id, bots, perks = []) {
+  Object.assign(VP, { on, mine, id, bots, perks: new Set(on ? perks : []), woke: false, huntT: 0, nthT: 0, heatT: 0, trapT: 0, fury: 1, furyWait: 0, charging: false, lungeT: 0, missT: 0, biteCD: 0, honkCD: 0, flyCD: 20, searchT: 0, searchSpot: null,
     tauntCD: 0, pingKey: {}, blindFx: 0, wakeAt: on ? VCFG.WAKE : 0, near: null, scentT: 0, lastState: '', airCam: 0 });
   for (const p of VP.pings) p.el.remove(); VP.pings = [];
   document.body.classList.toggle('voice', mine);
@@ -7180,6 +7486,7 @@ function voiceTaunt(k) {
 // every frame while I'm The Voice: move it, aim, charge, lunge, search, fly; the camera; the screen
 function updateVoicePlayer(dt) {
   const G = W.goose, P = player;
+  updateVoicePerks(dt);
   const turn = (keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0), tilt = (keys.ArrowUp ? 1 : 0) - (keys.ArrowDown ? 1 : 0);
   P.yaw += turn * 2.3 * dt; P.pitch = clamp(P.pitch + tilt * 1.6 * dt, -0.9, 0.55);
   for (const k of ['honkCD', 'flyCD', 'biteCD', 'tauntCD', 'missT']) if (VP[k] > 0) VP[k] = Math.max(0, VP[k] - dt);
@@ -7193,14 +7500,14 @@ function updateVoicePlayer(dt) {
   const wantCharge = free && !air && (keys.ShiftLeft || keys.ShiftRight || touch.run) && mag > 0 && VP.fury > 0.04 && VP.searchT <= 0 && VP.missT <= 0;
   if (wantCharge && !VP.charging) voiceAct('charge');
   VP.charging = wantCharge;
-  if (VP.charging) { VP.fury = Math.max(0, VP.fury - dt / VCFG.FURY); VP.furyWait = VCFG.FURY_WAIT; if (VP.fury <= 0) touch.run = false; }
+  if (VP.charging) { if (VP.huntT <= 0) VP.fury = Math.max(0, VP.fury - dt / VCFG.FURY); VP.furyWait = VCFG.FURY_WAIT; if (VP.fury <= 0) touch.run = false; }
   else if ((VP.furyWait -= dt) <= 0) VP.fury = Math.min(1, VP.fury + VCFG.FURY_REGEN * dt);
   let vx = 0, vz = 0;
   if (free && air) {   // flying: straight over the walls
-    const sp = VCFG.FLY_SPEED * analog; vx = (fx * iz + rx * ix) * sp; vz = (fz * iz + rz * ix) * sp;
+    const sp = VCFG.FLY_SPEED * (vperk('fighterjet') ? VCFG.JET_SPEED : 1) * voicePerkSpeed() * analog; vx = (fx * iz + rx * ix) * sp; vz = (fz * iz + rz * ix) * sp;
   } else if (free && VP.searchT > 0) {   // tearing a hiding spot open
     VP.searchT -= dt;
-    if (VP.searchT <= 0) { const s = VP.searchSpot; VP.searchSpot = null; if (s) { s.openT = 0.6; voiceAct('search', { i: W.spots.indexOf(s) }); } }
+    if (VP.searchT <= 0) { const s = VP.searchSpot; VP.searchSpot = null; if (s) { s.openT = 0.6; voiceAct('search', { i: W.spots.indexOf(s) }); nowhereToHide(); } }
   } else if (free && VP.lungeT > 0) {   // the bite: a short lunge where you're aiming
     VP.lungeT -= dt; vx = VP.lungeX * VCFG.LUNGE_SPEED; vz = VP.lungeZ * VCFG.LUNGE_SPEED;
     const hx = G.x + VP.lungeX * 0.9, hz = G.z + VP.lungeZ * 0.9;
@@ -7213,7 +7520,7 @@ function updateVoicePlayer(dt) {
     }
     if (VP.lungeT <= 0 && VP.biteCD <= 0) { VP.missT = VCFG.MISS_T; VP.biteCD = VCFG.BITE_CD; }   // missed: a moment to recover
   } else if (free && mag > 0) {
-    const sp = (VP.charging ? CFG.CHASE * VCFG.CHARGE : CFG.HUNT * VCFG.WALK) * (VP.missT > 0 ? 0.45 : 1) * analog;
+    const sp = (VP.charging ? CFG.CHASE * VCFG.CHARGE : CFG.HUNT * VCFG.WALK) * (VP.missT > 0 ? 0.45 : 1) * voicePerkSpeed() * analog;
     vx = (fx * iz + rx * ix) * sp; vz = (fz * iz + rz * ix) * sp;
   }
   if (free) {
@@ -7353,7 +7660,7 @@ function voiceCaughtFeedback(name) {
 }
 
 /* ---------- what The Voice senses: pings on its screen ---------- */
-const PING_TXT = { run: 'Running', step: 'Footsteps', breath: 'Breathing', fridge: 'Refrigerator', hide: 'Hiding', search: 'Searching', sg: 'Goose honking', yell: 'Scream', muffin: 'Muffins', tape: 'Tape', scent: 'Scent', noise: 'Noise' };
+const PING_TXT = { heat: 'Overheating', run: 'Running', step: 'Footsteps', breath: 'Breathing', fridge: 'Refrigerator', hide: 'Hiding', search: 'Searching', sg: 'Goose honking', yell: 'Scream', muffin: 'Muffins', tape: 'Tape', scent: 'Scent', noise: 'Noise' };
 function voicePing(x, z, kind, who) {
   const key = kind + ':' + (who && who.id ? who.id : Math.round(x / 3) + ',' + Math.round(z / 3));
   if ((VP.pingKey[key] || 0) > gameTime) return;
@@ -7391,7 +7698,7 @@ function updatePings(dt) {
 }
 // survivors this screen can see as The Voice, outlined: revealed by a honk, by their scent, or from the air
 const voiceAirborne = () => !!(W && W.goose && (W.goose.state === 'takeoff' || W.goose.state === 'fly' || W.goose.state === 'land' || W.goose.state === 'dive'));
-const voiceSees = R => !voiceAirborne() && (R.revealT > 0 || (R.linger >= CFG.LINGER_TIME && !isOdorless(R)));
+const voiceSees = R => !voiceAirborne() && (R.revealT > 0 || R.huntHold > 0 || (R.linger >= CFG.LINGER_TIME && !isOdorless(R)));
 
 /* ---------- the Voice's screen ---------- */
 const VAB = {};
@@ -7459,8 +7766,8 @@ const BOT_SKILL = {
 };
 function beginVoiceRun() {
   if (MP.active) { backToRoom(); return; }
-  AU.init(); guardBack(); VP.last = 'voice';
-  setVoiceRole(true, true, null, true);
+  AU.init(); guardBack(); VP.last = 'voice'; countPerkUse(loadout.vperks);
+  setVoiceRole(true, true, null, true, loadout.vperks);
   setRunMode(false); applyDifficulty(1);
   newGame();
   setupPlayedVoice(); spawnBots(VP.nBots);
@@ -7473,7 +7780,7 @@ function spawnBots(n) {
   clearRemotes();
   const names = shuffle(BOT_NAMES.slice()), sk = BOT_SKILL[VP.skill] || BOT_SKILL.normal;
   for (let i = 0; i < n; i++) {
-    const R = addRemote({ id: 'bot' + i, name: names[i], slot: i, c: Math.random() < 0.35 ? 'rick' : 'dusty' });
+    const R = addRemote({ id: 'bot' + i, name: names[i], slot: i, c: ['dusty', 'dusty', 'rick', 'lippy'][Math.floor(Math.random() * 4)] });
     const off = [[0, 0], [0.8, 0], [-0.8, 0], [0, 0.8]][i % 4];
     R.x = R.nx = center(1) + off[0]; R.z = R.nz = center(1) + off[1]; R.ready = true; R.alive = true; collide(R, CFG.PLAYER_R); R.nx = R.x; R.nz = R.z;
     R.bot = { sk, mode: 'seek', goal: null, path: null, pathI: 0, repathT: 0, pathGoal: -1, stam: CFG.STAMINA_MAX, exh: false, sees: false, sawT: 99, senseT: rr(0, 0.15),
@@ -7553,7 +7860,7 @@ function botCaught(R) {
 }
 function updateBots(dt) {
   const G = W.goose; if (!G) return;
-  for (const R of MP.remotes.values()) if (R.bot && R.alive) botThink(R, G, dt);
+  for (const R of MP.remotes.values()) if (R.bot && R.alive) { updateBotTemp(R, dt); botThink(R, G, dt); }
 }
 function botThink(R, G, dt) {
   const b = R.bot, sk = b.sk;
@@ -7675,6 +7982,7 @@ function startHold(k, t) { const P = player; P.holdK = k; P.holdT = t; }
 /* ================= CHARACTERS ================= */
 const CHARS = {
   dusty: { name: 'Dusty', skin: 'dusty', bio: 'The one who came looking for the tapes. Steady, quiet, ordinary.' },
+  lippy: { name: 'Lippy Pool Dick', skin: 'lippy', bio: 'Hardened by high school, fueled by snacks, and nobody ever notices him coming. Bring his perks: Hard Life, Hardened and In The Background.' },
   rick: { name: 'Rick', skin: 'rick', bio: 'A worn-out scientist who games all night and builds gadgets out of whatever he finds. Bring his perks: Loose Cannon, The Box and Port ’n’ Port.' },
 };
 const CHAR_PREVIEW = {};
@@ -8046,7 +8354,7 @@ $('jn-back').addEventListener('click', () => showScreen('scr-mp'));
 $('jn-menu').addEventListener('click', () => { showScreen('scr-start'); renderLoadoutSummary(); });
 $('rm-copy').addEventListener('click', e => copyText(MP.code, e.currentTarget));
 $('rm-start').addEventListener('click', hostStart);
-$('rm-perks').addEventListener('click', () => { perksFrom = 'scr-room'; showScreen('scr-perks'); renderLoadout(); });
+$('rm-perks').addEventListener('click', () => { perksFrom = 'scr-room'; showScreen('scr-perks'); perkSide(!!MP.voiceId && MP.voiceId === MP.id); });   // picked as The Voice: your Voice perks
 $('rm-leave').addEventListener('click', () => mpLeave());
 $('msg-ok').addEventListener('click', () => showScreen('scr-start'));
 $('spec-prev').addEventListener('click', () => specCycle(-1));
@@ -8107,7 +8415,7 @@ window.__gooseflesh = {
   interact: () => interact(), blindVoice: () => blindGoose(W.goose), sgDetects: S => sgDetects(S),
   start: beginNewRun, caught: () => caught(), win: () => { player.tapes = CFG.TAPES; win(); },
   goose: () => W && W.goose, step: (n = 60, dt = 1 / 60) => { for (let i = 0; i < n; i++) { if (state === 'caught' && JS.strike && !MP.inGame) { updateJumpscare(dt); continue; } if (state === 'pinned' && !MP.inGame) { updatePinScene(dt); continue; } if (!(state === 'playing' || mpSimulating())) break; simStep(dt); if (state === 'caught') updateJumpscare(dt); else if (state === 'collapse') updateCollapse(dt); else if (state === 'pinned') updatePinScene(dt); } },
-  mp: MP, MLOOK, DIFF, BUILD, TEX, QTE, PIN, HANDS, VP, VCFG, CHAR, setCharacter: id => setCharacter(id), get dusty() { return DUSTY; }, HELPERS, PORTALS, SCRATCH, useBox: () => useBox(), firePortal: () => firePortal(), startBuild: () => startBuild(), hostPortalVoice: () => hostPortalVoice(), hostBox: (x, z) => hostBox(x, z), skillCheck: (o, cb) => skillCheck(o, cb), charPreview: id => charPreview(id), buildCharacter: id => buildCharacter(id), animateCharacter: (C, dt, o) => animateCharacter(C, dt, o), takePart: p => takePart(p), playerHold: () => playerHold(), beginVoiceRun: () => beginVoiceRun(), voiceBite: () => voiceBite(), voiceHonk: () => voiceHonk(), voiceFly: () => voiceFly(), voiceSearch: () => voiceSearch(), voiceTaunt: k => voiceTaunt(k), hostVoiceAct: (a, m) => hostVoiceAct(a, m || {}), botCaught: R => botCaught(R), voiceEnd: w => voiceEnd(w), addPing: (x, z, k) => addPing(x, z, k), restartRun: () => restartRun(), NM, NM_LOOK, setRunMode: n => setRunMode(n), BASE_CFG, recordingOf: n => recordingOf(n), alertMainGoose: (x, z) => alertMainGoose(x, z), smellsThrough: P => smellsThrough(P), SCOTO, ambient, yell: () => yell(), yellReady: () => yellReady(), grantScotopia: t => grantScotopia(t), canStrikeNow: () => canStrikeNow(), renderRoom: () => renderRoom(), shareLoadout: () => shareLoadout(), tempFloor: () => tempFloor(), toggleCrouch: () => toggleCrouch(), startTakeoff: () => startTakeoff(W.goose), startDive: v => startDive(W.goose, v || player), qteInput: t => qteInput(t), PERK_USE, looseCannon: () => looseCannon(), wreckSG: S => wreckSG(S), SPARKS, strike: () => strike(), JS, FIST, renderer, scene, showerUse, aimedKnob, exitSpot: () => exitSpot(), enterSpot: s => enterSpot(s), mpLeave: () => mpLeave(), hostStart: () => hostStart(), specCycle: d => specCycle(d), applyDifficulty, difficultyText,
+  mp: MP, MLOOK, DIFF, BUILD, TEX, QTE, PIN, HANDS, VP, VCFG, CHAR, setCharacter: id => setCharacter(id), get dusty() { return DUSTY; }, HELPERS, PORTALS, SCRATCH, useBox: () => useBox(), firePortal: () => firePortal(), startBuild: () => startBuild(), hostPortalVoice: () => hostPortalVoice(), hostBox: (x, z) => hostBox(x, z), skillCheck: (o, cb) => skillCheck(o, cb), charPreview: id => charPreview(id), springTrap: (c, f) => springTrap(c, f || (() => {})), clearTrap: () => clearTrap(), TRAP, EATQ, hardPunch: () => hardPunch(), hardTarget: () => hardTarget(), eatFood: () => eatFood(), itemDown: k => itemDown(k), itemUp: k => itemUp(k), nowhereToHide: () => nowhereToHide(), vperk: id => vperk(id), setVoiceRole: (a, b, c, d, e) => setVoiceRole(a, b, c, d, e), perkSide: v => perkSide(v), finishSearch: c => finishSearch(c), trapHonk: (x, z) => trapHonk(x, z), sgHonking: () => sgHonking(), voicePerkSpeed: () => voicePerkSpeed(), disableSG: (S, t) => disableSG(S, t), buildCharacter: id => buildCharacter(id), animateCharacter: (C, dt, o) => animateCharacter(C, dt, o), takePart: p => takePart(p), playerHold: () => playerHold(), beginVoiceRun: () => beginVoiceRun(), voiceBite: () => voiceBite(), voiceHonk: () => voiceHonk(), voiceFly: () => voiceFly(), voiceSearch: () => voiceSearch(), voiceTaunt: k => voiceTaunt(k), hostVoiceAct: (a, m) => hostVoiceAct(a, m || {}), botCaught: R => botCaught(R), voiceEnd: w => voiceEnd(w), addPing: (x, z, k) => addPing(x, z, k), restartRun: () => restartRun(), NM, NM_LOOK, setRunMode: n => setRunMode(n), BASE_CFG, recordingOf: n => recordingOf(n), alertMainGoose: (x, z) => alertMainGoose(x, z), smellsThrough: P => smellsThrough(P), SCOTO, ambient, yell: () => yell(), yellReady: () => yellReady(), grantScotopia: t => grantScotopia(t), canStrikeNow: () => canStrikeNow(), renderRoom: () => renderRoom(), shareLoadout: () => shareLoadout(), tempFloor: () => tempFloor(), toggleCrouch: () => toggleCrouch(), startTakeoff: () => startTakeoff(W.goose), startDive: v => startDive(W.goose, v || player), qteInput: t => qteInput(t), PERK_USE, looseCannon: () => looseCannon(), wreckSG: S => wreckSG(S), SPARKS, strike: () => strike(), JS, FIST, renderer, scene, showerUse, aimedKnob, exitSpot: () => exitSpot(), enterSpot: s => enterSpot(s), mpLeave: () => mpLeave(), hostStart: () => hostStart(), specCycle: d => specCycle(d), applyDifficulty, difficultyText,
 };
 })();
 </script>
