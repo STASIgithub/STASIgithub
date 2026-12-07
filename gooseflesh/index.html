@@ -703,7 +703,7 @@ body.safe h1{animation:none}
 
     <section>
       <h4>The Voice</h4>
-      <p>You'll usually hear it before you see it. It listens for running, for heavy breathing, for doors. It notices light. Stay in one spot for too long and it starts to pick up your scent. If it comes after you, keep moving, and think twice about where you're leading it. And if it's been quiet for a while, don't assume it's gone. Listen above you.</p>
+      <p>You'll usually hear it before you see it. It listens for running, for heavy breathing, for doors. It notices light. Stay in one spot for too long and it starts to pick up your scent. If it comes after you, keep moving, and think twice about where you're leading it. And if it's been quiet for a while, don't assume it's gone. Listen above you. When it's close, a music box starts to play and the edges of your screen turn red: that's its Lullaby. The louder it gets, the closer it is.</p>
     </section>
 
     <section>
@@ -1007,7 +1007,7 @@ const CFG = {
   // Lippy: Hard Life (3% faster per food, 10 at most; nearest tape for 10 s; hold 0.45 s to eat a muffin), Hardened
   // (punch range, 6 s of seeing The Voice and Undetectable), Inconspicuous (60% slower heating, +25% recovery,
   // 10% less stamina used, tapes within 10 m)
-  HL_SPEED: 0.03, HL_MAX: 10, HL_REVEAL: 10, HL_HOLD: 0.45, HARD_R: 3.2, HARD_T: 6, BG_HEAT: 0.4, BG_REGEN: 1.25, BG_DRAIN: 0.9, BG_TAPE_R: 10,
+  HL_SPEED: 0.03, HL_MAX: 10, HL_REVEAL: 10, HL_HOLD: 0.45, HARD_R: 3.2, HARD_T: 6, BG_HEAT: 0.4, BG_REGEN: 1.25, BG_DRAIN: 0.9, BG_TAPE_R: 10, LULLABY_R: 24,
 };
 
 // difficulty grows with the number of players in a room (1 = single player, the base values)
@@ -1168,6 +1168,10 @@ const ICON = {
   hunt: '<circle cx="16" cy="8.5" r="4.8"/><path d="M16 2v2.6M16 12.4V15M9.6 8.5h2.6M19.8 8.5h2.6"/><path d="M3 21.5c0-3.8 1.8-5.6 1.8-8.5a2.6 2.6 0 0 1 5.2 0"/><circle cx="7.4" cy="12.4" r=".7" fill="currentColor"/><path d="M10 12.6l2.7.6-2.7.6"/>',
   nowhere: '<rect x="2.5" y="3" width="7.5" height="18" rx="1"/><path d="M4.5 6.2h3.5M4.5 8.4h3.5"/><path d="M10 3l3.5 2v14L10 21"/><path d="M21.5 21.5v-6.4"/><circle cx="19.4" cy="13.4" r="2.1"/><path d="M17.4 13l-2.7.4 2.7.4"/><circle cx="19.5" cy="12.9" r=".6" fill="currentColor"/>',
   heat: '<path d="M4.5 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z"/><circle cx="6.5" cy="16.9" r="1.6" fill="currentColor"/><path d="M6.5 15V8.5"/><path d="M20 21.5c0-4-1.6-6-1.6-9.5"/><circle cx="17.2" cy="10" r="2.1"/><path d="M15.2 9.6l-2.7.4 2.7.4"/><path d="M13 3.5c-.8.9-.8 1.9 0 2.8M16 3c-.8.9-.8 1.9 0 2.8"/>',
+  cantsee: '<path d="M3 21.5c0-4.6 2.1-6.9 2.1-10.4a3.3 3.3 0 0 1 6.6 0" stroke-dasharray="2.2 1.6"/><path d="M11.7 11.3l3.3.8-3.3.8" stroke-dasharray="2.2 1.6"/><circle cx="8.5" cy="10.6" r=".8" fill="currentColor"/><path d="M17.4 14.5c0-1.9.8-2.8.8-4.2a1.3 1.3 0 0 1 2.6 0"/><path d="M20.8 10.2l1.5.4-1.5.4"/>',
+  bright: '<path d="M3 21.5c0-3.8 1.8-5.6 1.8-8.5a2.6 2.6 0 0 1 5.2 0"/><circle cx="7.4" cy="12.4" r=".7" fill="currentColor"/><path d="M10 12.6l2.7.6-2.7.6"/><path d="M15.5 2.5h5v4h-5z"/><path d="M14.5 6.5h7l-1.2 2.6h-4.6z"/><path d="M15.6 11.6l-1 2.2M18 11.8v2.6M20.4 11.6l1 2.2"/>',
+  silent: '<path d="M3 21.5c0-3.8 1.8-5.6 1.8-8.5a2.6 2.6 0 0 1 5.2 0"/><circle cx="7.4" cy="12.4" r=".7" fill="currentColor"/><path d="M10 12.6l2.7.6-2.7.6"/><path d="M15.6 9.6c1.1 1.4 1.1 3.4 0 4.8M18.4 7.6c2.2 2.6 2.2 6.2 0 8.8"/><path d="M14 6.5l7.6 11"/>',
+  ignorance: '<path d="M3.4 17.2h5.6l-.8 4H4.2z"/><path d="M2.6 17.2a3.6 3.6 0 0 1 7.2 0"/><path d="M4.4 10.5l2.6 2.6M7 10.5l-2.6 2.6"/><path d="M13 21.5c0-3.8 1.8-5.6 1.8-8.5a2.6 2.6 0 0 1 5.2 0"/><circle cx="17.4" cy="12.4" r=".7" fill="currentColor"/><path d="M20 12.6l2.7.6-2.7.6"/>',
   critical: '<path d="M7 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z"/><path d="M9 15V8.5"/><circle cx="9" cy="16.9" r="1.6" fill="currentColor"/><path d="M17.5 4v8.5M17.5 16v.6"/>',
   muffin: '<path d="M6 13h12l-1.6 7.5H7.6z"/><path d="M4.8 13c0-4.2 3.2-7.4 7.2-7.4s7.2 3.2 7.2 7.4"/><path d="M9 15.5l.5 3M12 15.5v3M15 15.5l-.5 3"/><circle cx="9.4" cy="10.2" r="1" fill="currentColor"/><circle cx="13.2" cy="8.8" r="1" fill="currentColor"/><circle cx="15.2" cy="11.4" r="1" fill="currentColor"/>',
   ice: '<path d="M10 2.5h4v3.2h-4z"/><path d="M9.2 5.7h5.6c3 2 4.2 5.2 4.2 8.3 0 4.2-3.1 7.5-7 7.5S5 18.2 5 14c0-3.1 1.2-6.3 4.2-8.3z"/><path d="M9.4 12.6L12 11l2.6 1.6v3.2L12 17.4l-2.6-1.6zM9.4 12.6L12 14.2l2.6-1.6M12 14.2v3.2"/>',
@@ -1209,12 +1213,16 @@ const PERKS = {
     mob: "You're hardened from all your high school bullies. Once per game, when a surveillance goose is honking at you or anyone else, get close and tap Destroy (the Crouch button): it's destroyed for good. And any time a surveillance goose gets switched off, even for a while, you see The Voice through walls and can't be tracked (Undetectable) for 6 seconds." },
   background: { name: 'Inconspicuous', owner: 'lippy', desc: "From the start, until The Voice chases you or a surveillance goose spots you: you heat up 60% slower, your stamina comes back 25% faster, running uses 10% less of it, and tapes within 10 meters show through walls. The first chase or goose ends it for the run." },
   supersurv: { name: 'Super Surveillance', voice: true, desc: "One more surveillance goose walks the maze. Survivors need 15% longer to blind a surveillance goose with their flashlight. While any surveillance goose is honking at someone, and for 5 seconds after it stops, you're 10% faster." },
-  fighterjet: { name: 'Fighter Jet', voice: true, desc: "You fly 35% faster. The sound that warns survivors you've taken off plays 4 seconds late (and not at all if you're already coming down). When you drop on someone, you strike 1 second sooner, so they have 1 second less to get ready to shove you off." },
-  boobytrap: { name: 'Booby Trap', voice: true, desc: "Every time a survivor searches a cabinet or refrigerator, there's a 10% chance a surveillance goose is hiding inside. It latches onto their arm and honks so you hear where they are, and they can't move until they mash Q 22 times (no time limit).",
-    mob: "Every time a survivor searches a cabinet or refrigerator, there's a 10% chance a surveillance goose is hiding inside. It latches onto their arm and honks so you hear where they are, and they can't move until they tap 22 times (no time limit)." },
+  fighterjet: { name: 'Fighter Jet', voice: true, desc: "You fly 35% faster. The sound that warns survivors you've taken off plays 5 seconds late (and not at all if you're already coming down). When you drop on someone, you strike 1 second sooner, so they have 1 second less to get ready to shove you off." },
+  boobytrap: { name: 'Booby Trap', voice: true, desc: "Every time a survivor searches a cabinet or refrigerator, there's a 20% chance a surveillance goose is hiding inside. It latches onto their arm and honks so you hear where they are, and they can't move until they mash Q 40 times (no time limit).",
+    mob: "Every time a survivor searches a cabinet or refrigerator, there's a 20% chance a surveillance goose is hiding inside. It latches onto their arm and honks so you hear where they are, and they can't move until they tap 40 times (no time limit)." },
   hunt: { name: "Hunt Em' Down", voice: true, desc: "The moment you can move at the start, you see every survivor through walls for 10 seconds, and for 12.5 seconds you're 10% faster and Charge never runs out (Vitality). Every time you see a survivor through walls, it lasts 2.5 seconds longer." },
-  nowhere: { name: 'Nowhere To Hide', voice: true, desc: "Whenever you tear open a hiding spot, you see every survivor within 24 meters of you for 4 seconds. Anyone hiding nearby gets a mark on their hiding spot. Then it needs 40 seconds to come back." },
+  nowhere: { name: 'Nowhere To Hide', voice: true, desc: "Whenever you tear open a hiding spot, you see every survivor within 32 meters of you for 5 seconds. Anyone hiding nearby gets a mark on their hiding spot. Then it needs 40 seconds to come back." },
   heat: { name: "Heat's Gettin' To Ya?", voice: true, desc: "Whenever a survivor's temperature reaches 100.5°F, you see them through walls for 6 seconds (or a mark on their hiding spot if they're hiding)." },
+  cantsee: { name: "Can't See!", voice: true, desc: "When a survivor sees you through walls, the outline they see is a fake: it shows you much closer to them than you really are, in the right direction. Each survivor can be fooled like this once every 80 seconds." },
+  bright: { name: 'Brightness Boost', voice: true, desc: "For every survivor with their flashlight on right now: Charge drains 8% slower, builds back 8% faster, and surveillance geese move 8% faster. It stacks with each survivor." },
+  silent: { name: 'Silent But Deadly', voice: true, desc: "For the first 70 seconds of the run, survivors can't hear you coming: no footsteps, no voice lines, no Lullaby (the music box that plays and the red edge that shows when you're near), and surveillance geese are silent unless they're honking at that survivor. When the 70 seconds are up, every survivor sees you through walls for 5 seconds." },
+  ignorance: { name: 'Intentional Ignorance', voice: true, desc: "The first time each survivor tries to distract you (a blueberry muffin or The Box), you ignore it completely and get Vitality for 3 seconds: Charge doesn't run out." },
   critical: { name: 'Critical Condition', desc: "At 102°F or hotter, fridges cool you twice as fast, and you see The Voice through walls while you cool down." },
 };
 const LOADOUT_ITEMS = {
@@ -3014,6 +3022,9 @@ function populate() {
 }
 
 /* ================= AUDIO ================= */
+// the Lullaby's tune (MIDI notes, 0 = rest) and the low note under every bar. Original melody, A minor.
+const LULLABY = [76, 0, 72, 69, 71, 0, 72, 74, 76, 0, 79, 76, 74, 0, 0, 0, 72, 0, 71, 69, 68, 0, 69, 71, 72, 0, 71, 68, 69, 0, 0, 0];
+const LULLABY_LOW = [45, 41, 40, 45];
 const AU = {
   ctx: null,
   init() {
@@ -3119,6 +3130,26 @@ const AU = {
   },
   setAmbient(on) { if (!this.ctx) return; const t = this.t; this.amb.gain.cancelScheduledValues(t); this.amb.gain.setTargetAtTime(on ? 1 : 0, t, on ? 1.2 : 0.3); },
   setChase(v) { if (!this.ctx) return; this.chaseG.gain.setTargetAtTime(v * 0.22, this.t, 0.4); },
+  // the Lullaby: a slightly out-of-tune music box that swells as The Voice gets close (0..1). Through the ambient
+  // bus, so it goes quiet with everything else when a run ends.
+  lullaby(v) {
+    if (!this.ctx) return; const t = this.t;
+    if (!this.lulG) { this.lulG = this.gain(0); this.lulG.connect(this.amb); this.lulN = 0; this.lulAt = 0; this.lulV = 0; }
+    if (Math.abs(v - this.lulV) > 0.01) { this.lulV = v; this.lulG.gain.setTargetAtTime(v * 0.2, t, 0.6); }
+    if (v <= 0.01 && this.lulG.gain.value < 0.003) { this.lulAt = 0; return; }   // nobody can hear it: don't schedule notes
+    if (this.lulAt < t) this.lulAt = t + 0.05;
+    while (this.lulAt < t + 0.3) { this.lulNote(this.lulAt, LULLABY[this.lulN % LULLABY.length], this.lulN); this.lulN++; this.lulAt += 0.46; }
+  },
+  lulNote(t, n, i) {
+    const tone = (midi, v, len) => {
+      const f = 440 * Math.pow(2, (midi - 69) / 12) * (1 + rr(-0.006, 0.006));   // worn music box: never quite in tune
+      for (const [m, k, d] of [[1, 1, len], [2.01, 0.22, len * 0.45], [5.2, 0.07, 0.22]]) {
+        const o = this.osc('sine', f * m, t, d), g = this.gain(); this.env(g, t, 0.005, 0.01, d, v * k); this.chain(o, g, this.lulG);
+      }
+    };
+    if (n) tone(n, 0.5, 1.5);
+    if (i % 8 === 0) tone(LULLABY_LOW[(i / 8 | 0) % LULLABY_LOW.length], 0.32, 2.6);
+  },
 
   playerStep(kind) {
     if (!this.ctx) return; const t = this.t;
@@ -3565,6 +3596,7 @@ function resetPlayer() {
     breathB: 0.1, breathT: 1.2, breathOut: false, breathPh: 0,
     temp: CFG.TEMP_START, tempRiseT: rr(3, 5), tempPauseT: 0, heatT: 0, cooling: false, heatMsg: 0,
     face: 0, turnRate: 0, searching: null, searchT: 0, searchDur: 0, propelT: 0, undiesT: 0, glassesT: 0, iceLeft: 0, iceOn: false, iceCooling: false,
+    cantSeeCD: 0, fakeOl: false, olSeen: false,
     battery: CFG.BATTERY_MAX, flashOn: false, flick: 1, flickT: 0, expo: 1, tapes: 0, lightDead: false, flickerT: 0, blinkT: 0,
     ax: center(1), az: center(1), linger: 0, stepAcc: 0, bob: 0, target: null, hbT: 0, fov: 72, stamGhost: 1, ghostHold: 0,
     // perks chosen in the loadout, and their timers
@@ -3620,7 +3652,7 @@ function newGame(seed) {
   scene.add(W.group);
   resetMap();
   for (const L of [...OL_FADING]) hideOutline(L);
-  hideOutline(GOOSE_OL); for (const R of SG_RIGS) hideOutline(R.ol);
+  hideOutline(GOOSE_OL); hideOutline(FAKE.ol); for (const R of SG_RIGS) hideOutline(R.ol);
   resetPlayer(); resetGoose(); spawnSurveillance(); addFires(); setNightmareLook(NM.on);
   clearHelpers(); clearPortals(); clearScratches(); spawnParts(); SKS.on = false;
   if (hasPerk('headstart')) {   // the nearest tape (by walking distance) is outlined for the first seconds
@@ -3697,7 +3729,7 @@ function beginNewRun() {
   if (isMobile()) tryFullscreen(); else requestLock();
   toast((NM.on ? 'Nightmare. ' : '') + `Find the ${CFG.TAPES} tapes.` + (isMobile() && innerHeight > innerWidth ? ' Turn your phone sideways for a wider view.' : ''), false, 5);
   if (Math.random() < 0.001) playWhenReady('jafggm', { gain: 1.1 }, 1.2);   // 1 in 1000
-  setTimeout(() => { if (state === 'playing' && W.goose) AU.honk(W.goose.x, W.goose.z, { pitch: 0.95, loud: 1.4 }); }, 3500);
+  setTimeout(() => { if (state === 'playing' && W.goose && !voiceSilent()) AU.honk(W.goose.x, W.goose.z, { pitch: 0.95, loud: 1.4 }); }, 3500);
 }
 function pauseGame(hint) {
   if (state !== 'playing') return;
@@ -3964,8 +3996,9 @@ const PERK_TAGS = {
 };
 const PERK_TAG_LIST = ['Speed', 'Vitality', 'Stamina', 'Temperature', 'Stealth', 'Sight', 'Scotopia', 'Flashlight', 'Items', 'Team', 'Combat'];
 Object.assign(PERK_TAGS, { hardlife: ['Items', 'Speed', 'Sight'], hardened: ['Combat', 'Stealth', 'Sight'], background: ['Stamina', 'Sight', 'Temperature'],
-  supersurv: ['Geese', 'Speed'], fighterjet: ['Flight', 'Speed'], boobytrap: ['Geese', 'Tracking'], hunt: ['Tracking', 'Speed', 'Vitality'], nowhere: ['Tracking'], heat: ['Tracking', 'Temperature'] });
-const VPERK_TAG_LIST = ['Tracking', 'Speed', 'Geese', 'Flight', 'Vitality', 'Temperature'];
+  supersurv: ['Geese', 'Speed'], fighterjet: ['Flight', 'Speed'], boobytrap: ['Geese', 'Tracking'], hunt: ['Tracking', 'Speed', 'Vitality'], nowhere: ['Tracking'], heat: ['Tracking', 'Temperature'],
+  cantsee: ['Deception'], bright: ['Flashlight', 'Geese', 'Vitality'], silent: ['Stealth', 'Geese', 'Tracking'], ignorance: ['Distraction', 'Vitality'] });
+const VPERK_TAG_LIST = ['Tracking', 'Speed', 'Geese', 'Flight', 'Vitality', 'Temperature', 'Stealth', 'Deception', 'Flashlight', 'Distraction'];
 // how many runs each perk has been brought into (for Most used / Least used)
 const PERK_USE_KEY = 'gooseflesh.perkuse.v1';
 let PERK_USE = {}; try { PERK_USE = JSON.parse(localStorage.getItem(PERK_USE_KEY) || '{}') || {}; } catch (e) { PERK_USE = {}; }
@@ -4356,7 +4389,7 @@ function throwMuffin() {
   const d = camera.getWorldDirection(tmpV), mesh = makeMuffinMesh();
   if (firstPerson()) tmpH.set(camera.position.x + d.x * 0.3, camera.position.y - 0.25, camera.position.z + d.z * 0.3);
   else DUSTY.arms[1].hand.getWorldPosition(tmpH);
-  const m = { bonus: hasPerk('muffinman') ? CFG.MUFFIN_BONUS : 0, x: tmpH.x, y: Math.max(1.0, tmpH.y), z: tmpH.z, vx: d.x * 9, vy: d.y * 9 + 3.2, vz: d.z * 9, mesh, landed: false, gone: false, spin: rr(5, 9) };
+  const m = { who: P.id, bonus: hasPerk('muffinman') ? CFG.MUFFIN_BONUS : 0, x: tmpH.x, y: Math.max(1.0, tmpH.y), z: tmpH.z, vx: d.x * 9, vy: d.y * 9 + 3.2, vz: d.z * 9, mesh, landed: false, gone: false, spin: rr(5, 9) };
   if (isWallAt(m.x, m.z)) { m.x = P.x; m.z = P.z; }
   mesh.position.set(m.x, m.y, m.z); W.group.add(mesh); W.thrown.push(m);
   AU.click();
@@ -4388,13 +4421,14 @@ function muffinLanded(m) {
   if (MP.inGame) { m.id = ++MP.muffinId; netHost({ t: 'muf', id: m.id, x: +m.x.toFixed(2), z: +m.z.toFixed(2) }); }
   if (G.played && (AIR.has(G.state) || Math.hypot(m.x - G.x, m.z - G.z) > VCFG.MUFFIN_R)) { voicePing(m.x, m.z, 'muffin'); return; }   // a person playing it only can't resist one nearby
   if (AIR.has(G.state)) return;   // it's in the air: the muffin just sits there
+  if (G.played && ignoreDistraction(m.who, 'muffin')) { m.ignored = true; return; }   // Intentional Ignorance
   G.bait = m; G.baitPhase = 'go'; gooseSet(G, 'bait');
   // it forgets your trail
   P.linger = 0; P.ax = P.x; P.az = P.z; G.scent = false; G.knowT = 0; G.lastSeen = { x: m.x, z: m.z };
-  if (!gooseVoice(G, 'muffins', 'BLUEBERRY MUFFINS', { maxD: 95, gain: 1.35, urgent: true, beak: 1.2, range: 60 })) vfx('honk', { x: G.x, z: G.z, o: { pitch: 1.2, loud: 1.3 } });
+  if (!gooseVoice(G, 'muffins', 'BLUEBERRY MUFFINS', { maxD: 95, gain: 1.35, urgent: true, beak: 1.2, range: 60 })) vfx('honk', { g: gid(G), x: G.x, z: G.z, o: { pitch: 1.2, loud: 1.3 } });
 }
 function gooseAfterMuffin(G) {
-  const next = W.thrown.find(m => m.landed && !m.gone && (!G.played || Math.hypot(m.x - G.x, m.z - G.z) < VCFG.MUFFIN_R));
+  const next = W.thrown.find(m => m.landed && !m.gone && !m.ignored && (!G.played || Math.hypot(m.x - G.x, m.z - G.z) < VCFG.MUFFIN_R));
   if (next) { G.bait = next; G.baitPhase = 'go'; gooseSet(G, 'bait'); return; }
   G.bait = null; if (G.played) gooseSet(G, 'patrol'); else gooseSearch(G);
 }
@@ -4483,7 +4517,7 @@ function updateItems(dt) {
 // perk timers, and what each perk is pointing at right now
 function updatePerks(dt) {
   const P = player;
-  for (const k of ['aseT', 'headT', 'evadeSpeedT', 'evadeHideT', 'flickerT', 'blinkT', 'lbRevealT', 'endCD', 'scavBuffT', 'rapportT', 'scentHideT', 'coldBoostT', 'graceT', 'cleanseT', 'strikeT', 'icePatrolT', 'pinVitalT', 'lpOdorT', 'lcCD', 'lcSpeedT', 'lcVitalT', 'lcTapeT', 'strikeVitalT', 'scotoT', 'yellUdT', 'buildCD', 'voiceRevealT', 'holdT']) if (P[k] > 0) P[k] = Math.max(0, P[k] - dt);
+  for (const k of ['aseT', 'headT', 'evadeSpeedT', 'evadeHideT', 'flickerT', 'blinkT', 'lbRevealT', 'endCD', 'scavBuffT', 'rapportT', 'scentHideT', 'coldBoostT', 'graceT', 'cleanseT', 'strikeT', 'icePatrolT', 'pinVitalT', 'lpOdorT', 'lcCD', 'lcSpeedT', 'lcVitalT', 'lcTapeT', 'strikeVitalT', 'scotoT', 'yellUdT', 'buildCD', 'voiceRevealT', 'holdT', 'cantSeeCD']) if (P[k] > 0) P[k] = Math.max(0, P[k] - dt);
   if (P.evadePending && P.evadeSpeedT <= 0 && P.evadeHideT <= 0) {   // Evasive Maneuvers is over: stamina empties and stays empty
     P.evadePending = false; P.stamina = 0; P.exhausted = true; P.stamLockT = CFG.EVADE_LOCK; P.sprinting = false; touch.run = false;
   }
@@ -5227,7 +5261,17 @@ function vfx(k, a, to) {
   if (MP.inGame && MP.host && to !== player) netHost({ t: 'fx', k, a, to: to ? to.id : 0 });
   if (!to || to === player) playVfx(k, a);
 }
+// Silent But Deadly: what nobody hears for the first 70 s. Its voice lines, the flight cue and the takeoff honk
+// (wingbeats and the Honk ability still sound), and a surveillance goose's honks unless it's honking at you.
+function hushed(k, a) {
+  if (!voiceSilent()) return false;
+  const g = String(a.g || '');
+  if (g === 'v') return k !== 'flap' && !a.ab;
+  if (g[0] === 's') return !VP.mine && a.t !== (MP.inGame ? MP.id : player.id);
+  return false;
+}
 function playVfx(k, a) {
+  if (hushed(k, a)) return;
   const x = +a.x || 0, z = +a.z || 0, d = Math.hypot(x - EAR.x, z - EAR.z), o = a.o && typeof a.o === 'object' ? a.o : {}, at = { x, z };
   switch (k) {
     case 'honk': AU.honk(x, z, o); if (a.cap) caption(at, a.cap, true, a.range || 30); break;
@@ -5366,8 +5410,8 @@ const dropTarget = p => p && p.alive !== false && !p.hidden && !unseenP(p) && !p
 function startTakeoff(G) {
   gooseSet(G, 'takeoff'); G.curSpeed = 0; G.flapT = 1.6; G.y = 0; G.sees = G.light = false;
   G.cueT = 0;
-  if (G.played && vperk('fighterjet')) G.cueT = VCFG.JET_CUE;   // Fighter Jet: the warning comes 3 s late
-  else vfx('flycue', { x: G.x, z: G.z });   // the cue: everyone hears it get ready
+  if (G.played && vperk('fighterjet')) G.cueT = VCFG.JET_CUE;   // Fighter Jet: the warning comes late
+  else vfx('flycue', { g: 'v', x: G.x, z: G.z });   // the cue: everyone hears it get ready
 }
 function startLand(G) {   // come down on the nearest open floor
   let bx = G.x, bz = G.z, bd = 1e9;
@@ -5396,7 +5440,7 @@ function pinResolved(ok, v) {
 }
 function updateFlight(G, dt) {
   if (!AIR.has(G.state)) return false;
-  if (G.cueT > 0 && (G.cueT -= dt) <= 0 && (G.state === 'takeoff' || G.state === 'fly')) vfx('flycue', { x: G.x, z: G.z });
+  if (G.cueT > 0 && (G.cueT -= dt) <= 0 && (G.state === 'takeoff' || G.state === 'fly')) vfx('flycue', { g: 'v', x: G.x, z: G.z });
   G.stateT += dt; G.sees = G.light = false; G.curSpeed = 0;
   switch (G.state) {
     case 'takeoff':   // crouch and beat the wings, then up into the dark
@@ -5841,7 +5885,7 @@ function alertMainGoose(x, z) {
   return true;
 }
 function sgHonk(S) {
-  vfx('honk', { g: gid(S), x: S.x, z: S.z, o: { pitch: 1.55, loud: 1.25 }, cap: 'HONK!', range: 30 });
+  vfx('honk', { g: gid(S), t: S.tid, x: S.x, z: S.z, o: { pitch: 1.55, loud: 1.25 }, cap: 'HONK!', range: 30 });
   S.beakT = 0.35; S.flapT = 0.4;
   alertMainGoose(S.x, S.z);
 }
@@ -5880,7 +5924,7 @@ function sgLed(S) {
   S.rig.ledMat.color.setHex(blink ? 0xff2a1a : 0x2a0606);
 }
 function updateSurveillance(dt) {
-  const cands = voiceTargets();
+  const cands = voiceTargets(), sgK = 1 + VCFG.BB_STEP * brightCount();   // Brightness Boost: 8% faster per lit flashlight
   for (const S of W.sgeese) {
     if (S.dead) { updateWreck(S, dt); continue; }
     S.stateT += dt; S.sepCD -= dt; S.forcePathT = (S.forcePathT || 0) - dt;
@@ -5911,7 +5955,7 @@ function updateSurveillance(dt) {
           else {
             const tx = P.hidden ? P.hidden.ex : P.x, tz = P.hidden ? P.hidden.ez : P.z;
             if (Math.hypot(tx - S.x, tz - S.z) > CFG.SG_KEEP) {
-              moveGoose(S, tx, tz, CFG.SG_FOLLOW_SPEED, dt); moving = true;
+              moveGoose(S, tx, tz, CFG.SG_FOLLOW_SPEED * sgK, dt); moving = true;
               if (S.progT > 2.5) { S.bestRem = 1e9; S.progT = 0; }   // you keep moving, so "no progress" isn't stuck
             } else { S.curSpeed = Math.max(0, S.curSpeed - dt * 8); faceToward(S, P.x - S.x, P.z - S.z, dt, 6); }
             S.honkT -= dt;
@@ -5926,7 +5970,7 @@ function updateSurveillance(dt) {
           S.curSpeed = Math.max(0, S.curSpeed - dt * 4); S.waitT -= dt;
           if (S.waitT <= 0) { S.target = sgPatrolTarget(S); S.waitT = 2; S.bestRem = 1e9; S.progT = 0; S.stateT = 0; }
         } else {
-          const rem = moveGoose(S, S.target.x, S.target.z, CFG.SG_SPEED, dt); moving = true;
+          const rem = moveGoose(S, S.target.x, S.target.z, CFG.SG_SPEED * sgK, dt); moving = true;
           if (rem < 0.7 || S.stateT > 70) { S.target = null; S.waitT = rr(2, 4.5); }
         }
       }
@@ -6059,19 +6103,50 @@ function updateFx(dt) {
   updateScreenFx(dt);
   document.body.classList.toggle('lit', player.flashOn);
   const G = W.goose, P = player;
-  if (VP.mine) { AU.setChase(0); els.danger.style.opacity = 0; return; }
+  sbdCheck();
+  if (VP.mine) { AU.setChase(0); AU.lullaby(0); els.danger.style.opacity = 0; return; }
   const chase = (G.state === 'chase' || G.state === 'alert') && (!MP.inGame || (G.tid === MP.id && player.alive)) && !(G.played && G.state === 'alert');
   const huntingYou = G.state === 'hunt' && (!MP.inGame || G.tid === MP.id);
-  const danger = chase ? 1 : huntingYou ? 0.7 : clamp(1 - Math.hypot(G.x - player.x, G.z - player.z) / 18, 0, 1) * 0.75;
+  // the Lullaby: a music box and a red edge on the screen, both stronger the closer The Voice is (Silent But Deadly: neither)
+  const silent = voiceSilent(), dv = Math.hypot(G.x - P.x, G.z - P.z);
+  const danger = chase ? 1 : huntingYou ? 0.7 : silent ? 0 : clamp(1 - dv / 18, 0, 1) * 0.75;
+  const lul = silent || P.alive === false ? 0 : clamp(1 - dv / CFG.LULLABY_R, 0, 1);
+  AU.lullaby(lul * lul * (chase ? 0.35 : 1));
   AU.setChase(chase ? 1 : huntingYou ? 0.5 : 0);
   els.danger.style.opacity = (chase ? 0.85 : danger * 0.5).toFixed(2);
   // rapid heartbeat for exactly as long as the chase lasts (one scheduler, so beats never stack)
   if (chase) { P.hbT -= dt; if (P.hbT <= 0) { AU.heart(0.6); P.hbT = 0.36; } } else P.hbT = 0;
 }
+// Can't See!'s decoy: a second goose that is nothing but an outline, copying The Voice's pose, placed between
+// you and the real one (35% of the way, at least 4 m from you)
+const FAKE = { rig: null, ol: olListInit([]), pairs: [] };
+function olListInit(list) { olList(list); return list; }
+function placeFake() {
+  const G = W.goose, P = player; if (!G) return;
+  if (!FAKE.rig) {
+    const rig = buildGooseRig(), inv = new THREE.MeshBasicMaterial({ visible: false }), a = [], b = [];
+    rig.root.traverse(o => { if (o.isMesh) o.material = inv; else if (o.isSprite || o.isLight || o.isPoints || o.isLine) o.visible = false; });
+    addOutline(rig.root, FAKE.ol); scene.add(rig.root);
+    GOOSE_RIG.root.traverse(o => { if (!o.userData.xr) a.push(o); });
+    rig.root.traverse(o => { if (!o.userData.xr) b.push(o); });
+    FAKE.rig = rig; FAKE.pairs = a.length === b.length ? a.map((o, i) => [o, b[i]]).filter(([, o]) => !(o.isSprite || o.isLight || o.isPoints || o.isLine)) : [[GOOSE_RIG.root, rig.root]];
+    for (const m of FAKE.ol) m.visible = FAKE.ol.vis;
+  }
+  for (const [s, d] of FAKE.pairs) { d.position.copy(s.position); d.quaternion.copy(s.quaternion); d.scale.copy(s.scale); d.visible = s.visible; }
+  const dx = G.x - P.x, dz = G.z - P.z, d = Math.hypot(dx, dz) || 1, fd = Math.min(d, Math.max(VCFG.CS_MIN, d * VCFG.CS_NEAR));
+  FAKE.rig.root.position.set(P.x + dx / d * fd, G.y || 0, P.z + dz / d * fd);
+}
 // perk outlines through walls: All Seeing Eye, Headstart, Scavenger
 function updateOutlines(dt) {
   const P = player, ase = P.aseT > 0, head = P.headT > 0;
-  setOutline(GOOSE_OL, !voiceUp() && (ase || (P.cooling && P.critOn) || cleanseReveal() || P.lbRevealT > 0 || P.voiceRevealT > 0));   // Critical Condition: while you cool down; Deep Cleanse
+  const see = !voiceUp() && (ase || (P.cooling && P.critOn) || cleanseReveal() || P.lbRevealT > 0 || P.voiceRevealT > 0);   // Critical Condition: while you cool down; Deep Cleanse
+  // Can't See!: the first time you see it in a while, the outline is a fake, much closer to you than it really is
+  if (see && !P.olSeen && !VP.mine && vperk('cantsee') && !(P.cantSeeCD > 0)) { P.fakeOl = true; P.cantSeeCD = VCFG.CS_CD; }
+  if (!see) P.fakeOl = false;
+  P.olSeen = see;
+  setOutline(GOOSE_OL, see && !P.fakeOl);
+  setOutline(FAKE.ol, see && !!P.fakeOl);
+  if (P.fakeOl || FAKE.ol.vis) placeFake();
   for (const S of W.sgeese) setOutline(S.rig.ol, ase && !S.dead);
   for (const f of W.fridges) setOutline(f.ol, ase && f === P.aseFridge);
   for (const p of W.pickups) {
@@ -6140,6 +6215,10 @@ function perkState(id) {
     case 'hunt': return [VP.huntT > 0, VP.huntT > 0 ? VP.huntT / VCFG.HUNT_T : -1, '', VP.woke && VP.huntT <= 0, false];
     case 'nowhere': return [VP.nthT > 0, VP.nthT > 0 ? VP.nthT / VCFG.NTH_SHOW : VP.nthCD > 0 ? 1 - VP.nthCD / VCFG.NTH_CD : -1, '', VP.nthT <= 0 && VP.nthCD > 0, false];
     case 'heat': return [VP.heatT > 0, VP.heatT > 0 ? VP.heatT / VCFG.HEAT_SHOW : -1, '', false, false];
+    case 'cantsee': return [false, -1, '', false, false];
+    case 'bright': { const n = brightCount(); return [n > 0, -1, n ? String(n) : '', false, false]; }
+    case 'silent': { const left = VCFG.SBD_T - gameTime; return [left > 0, left > 0 ? left / VCFG.SBD_T : -1, '', left <= 0, false]; }
+    case 'ignorance': return [VP.vitalT > 0, VP.vitalT > 0 ? VP.vitalT / VCFG.II_VITAL : -1, '', false, false];
     case 'portnport': return [P.portalAmmo > 0, -1, P.portalAmmo > 0 ? '1' : W.parts ? String(W.parts.filter(p => p.taken).length) : '', !!P.portalBuilt && !(P.portalAmmo > 0), false];
   }
   return [false, -1, '', false, false];
@@ -7063,6 +7142,7 @@ function updatePuppets(dt) {
     E.yaw += angDiff(E.yaw, E.net.yaw) * k; E.curSpeed = E.net.sp; E.stateT += dt;
     if (E === G) {
       G.stepAcc += Math.hypot(G.x - ox, G.z - oz);
+      if (G.stepAcc >= 1.75 && voiceSilent()) G.stepAcc = 0;   // Silent But Deadly: no footsteps
       if (G.stepAcc >= 1.75) { G.stepAcc = 0; AU.gooseStep(G.x, G.z); shakeAmt = Math.max(shakeAmt, Math.max(0, 1 - Math.hypot(G.x - EAR.x, G.z - EAR.z) / 14) * 0.018); }
     }
   }
@@ -7090,16 +7170,16 @@ function onClientMsg(m) {
     case 'lbbat': if (R.alive) { lbBoost(); netHost({ t: 'lbbat' }); } break;
     case 'punch': if (R.alive) strikeStun(); break;
     case 'va': if (VP.on && VP.id === id) hostVoiceAct(cleanText(m.a, 8), m); break;
-    case 'box': if (R.alive) hostBox(clamp(num(m.x, R.x), 0, W.N * T), clamp(num(m.z, R.z), 0, W.N * T)); break;
+    case 'box': if (R.alive) hostBox(clamp(num(m.x, R.x), 0, W.N * T), clamp(num(m.z, R.z), 0, W.N * T), id); break;
     case 'portal': if (R.alive && W.goose && Math.hypot(W.goose.x - R.x, W.goose.z - R.z) < 45) hostPortalVoice(); break;
     case 'yell': if (R.alive && !R.yelled) { R.yelled = true; hostYell(clamp(num(m.x, R.x), 0, W.N * T), clamp(num(m.z, R.z), 0, W.N * T), id); } break;
     case 'sgkill': { const S = W.sgeese[i]; if (S && !S.dead && R.alive) wreckSG(S); break; }
-    case 'trap': if (R.alive && vperk('boobytrap')) trapHonk(clamp(num(m.x), 0, W.N * T), clamp(num(m.z), 0, W.N * T)); break;
+    case 'trap': if (R.alive && vperk('boobytrap')) trapHonk(clamp(num(m.x), 0, W.N * T), clamp(num(m.z), 0, W.N * T), id); break;
     case 'shw': { const o = W.showers[i]; if (o && R.alive && (m.k === 'hot' || m.k === 'cold')) showerApply(o, m.k); break; }
     case 'fr': { const f = W.fridges[i]; if (f && f.open !== !!m.o) { f.open = !!m.o; AU.fridgeDoor(f.x, f.z, f.open); if (f.open && f.powered) for (let k = 0; k < 10; k++) emitSmoke(f, true); } break; }
     case 'fuse': if (Array.isArray(m.u)) for (const u of m.u.slice(0, 8)) { const f = Array.isArray(u) && W.fridges[num(u[0], -1) | 0]; if (f && f.powered) f.used += clamp(num(u[1]), 0, 1); } break;
     case 'srch': { const list = m.k === 'f' ? W.fridges : W.cabinets, c = list[i]; if (c) { c.searched = true; netHost({ t: 'srch', k: m.k === 'f' ? 'f' : 'c', i }); } break; }
-    case 'muf': if (R.alive) hostMuffin(clamp(num(m.x, R.x), 0, W.N * T), clamp(num(m.z, R.z), 0, W.N * T), m.b ? CFG.MUFFIN_BONUS : 0); break;
+    case 'muf': if (R.alive) hostMuffin(clamp(num(m.x, R.x), 0, W.N * T), clamp(num(m.z, R.z), 0, W.N * T), m.b ? CFG.MUFFIN_BONUS : 0, id); break;
     case 'vblind': { const G = W.goose; if (R.alive && G.state !== 'blind' && G.state !== 'bait' && !AIR.has(G.state) && G.blindImm <= 0) blindGoose(G, R); break; }
     case 'pinres': { const G = W.goose; if (G.state === 'pin' && G.pinId === id) pinResolved(!!m.ok, R); break; }
     case 'sgoff': { const S = W.sgeese[i]; if (S && S.state !== 'disabled') disableSG(S, clamp(num(m.s, 45), 30, 70)); break; }
@@ -7150,6 +7230,7 @@ function onHostMsg(m) {
     case 'pinned': pinScene(!!m.q); break;
     case 'diving': player.diveLookT = CFG.DIVE_TIME + 0.25; break;
     case 'vping': if (VP.mine) addPing(num(m.x), num(m.z), cleanText(m.k, 8)); break;
+    case 'vig': if (VP.mine) voiceIgnored(cleanText(m.k, 12), cleanText(m.n, 24)); break;
     case 'vreveal': revealVoice(clamp(num(m.d, 5), 0, 10)); break;
     case 'vleft': VP.on = false; if (W.goose) W.goose.played = false; toast(`${MP.voiceName || 'The Voice'} left. The AI is The Voice now.`, true, 3.5); break;
     case 'lbbat': lbBoost(); break;
@@ -7177,9 +7258,9 @@ function hostTake(p, who) {
   else if (p.type === 'tape') { showTape(n); toast(`${who.name} found tape ${n} of ${CFG.TAPES}.`, false, 3); if (VP.mine) addPing(p.x, p.z, 'tape'); }
   if (p.type === 'tape' && n >= CFG.TAPES) setTimeout(() => { if (MP.inGame) { netHost({ t: 'win' }); endMp('win'); } }, 900);
 }
-function hostMuffin(x, z, bonus = 0) {
+function hostMuffin(x, z, bonus = 0, who) {
   const mesh = makeMuffinMesh(); mesh.position.set(x, 0, z); mesh.rotation.y = rr(0, 6.28); W.group.add(mesh);
-  const m = { bonus, x, y: 0, z, vx: 0, vy: 0, vz: 0, mesh, landed: true, gone: false, spin: 0 };
+  const m = { who, bonus, x, y: 0, z, vx: 0, vy: 0, vz: 0, mesh, landed: true, gone: false, spin: 0 };
   W.thrown.push(m); muffinLanded(m);
 }
 
@@ -7267,6 +7348,10 @@ function updateSpectate(dt) {
 /* ================= VOICE PERKS ================= */
 // the perks of whoever plays The Voice this run (every screen knows them: they change the map and the rules)
 const vperk = id => VP.on && VP.perks.has(id);
+// Brightness Boost: how many survivors have their flashlight on right now
+const brightCount = () => vperk('bright') && W ? voiceTargets().filter(p => p.flashOn && !p.hidden && p.alive !== false).length : 0;
+// Silent But Deadly: the first 70 s of the run (The Voice sleeps the first 10, so it's 60 s on the move)
+const voiceSilent = () => vperk('silent') && gameTime < VCFG.SBD_T;
 const sgHonking = () => !!W && W.sgeese.some(S => !S.dead && S.state === 'follow');
 // how fast the played Voice moves right now, on top of its normal speed
 function voicePerkSpeed() {
@@ -7280,7 +7365,7 @@ function voiceReveal(R, t) { if (!R || undetectable(R)) return; R.revealT = Math
 // every frame on the played Voice's screen
 function updateVoicePerks(dt) {
   if (VP.huntT > 0) VP.huntT = Math.max(0, VP.huntT - dt);
-  for (const k of ['nthT', 'nthCD', 'ssT', 'heatT', 'trapT']) if (VP[k] > 0) VP[k] = Math.max(0, VP[k] - dt);
+  for (const k of ['nthT', 'nthCD', 'ssT', 'heatT', 'trapT', 'vitalT']) if (VP[k] > 0) VP[k] = Math.max(0, VP[k] - dt);
   if (vperk('supersurv') && sgHonking()) VP.ssT = VCFG.SS_LINGER;
   if (!VP.woke && !voiceAsleep()) {   // the hunt starts
     VP.woke = true;
@@ -7303,6 +7388,27 @@ function updateVoicePerks(dt) {
       } else if (t < VCFG.HEAT_AT - 0.15) R.hotSeen = false;
     }
   }
+}
+// Intentional Ignorance (host): the first time each survivor tries to distract The Voice (a muffin it would go for,
+// The Box), it doesn't even look, and gets 3 s of Vitality
+function ignoreDistraction(who, what) {
+  if (!vperk('ignorance') || who == null || VP.ignored.has(who)) return false;
+  VP.ignored.add(who);
+  const p = voiceTargets().find(q => q.id === who), name = p ? (p === player ? MP.name : p.name) || 'Someone' : 'Someone';
+  if (VP.mine) voiceIgnored(what, name); else netHost({ t: 'vig', to: VP.id, k: what, n: name });
+  if (p) tell(p, `The Voice ignored your ${what === 'muffin' ? 'muffin' : 'box'}.`, true, 3);
+  return true;
+}
+function voiceIgnored(what, name) {   // on the Voice's screen
+  VP.vitalT = VCFG.II_VITAL;
+  toast(`Intentional Ignorance: you ignored ${name}'s ${what === 'muffin' ? 'muffin' : 'box'}. Charge won't run out for 3 seconds.`, false, 3);
+}
+// Silent But Deadly runs out: every survivor sees The Voice for 5 s (every screen, same clock)
+function sbdCheck() {
+  if (VP.sbdDone || !vperk('silent') || gameTime < VCFG.SBD_T) return;
+  VP.sbdDone = true;
+  if (VP.mine) toast('Silent But Deadly is over. Every survivor sees you for 5 seconds.', true, 3);
+  else if (player.alive !== false) { revealVoice(VCFG.SBD_SHOW); toast('The Voice is no longer silent. You can see it for 5 seconds.', true, 3); }
 }
 // Nowhere To Hide: tearing a hiding spot open shows everyone near you (the ones hiding get a mark on their spot)
 function nowhereToHide() {
@@ -7365,7 +7471,7 @@ function updateTrap(dt) {
   TRAP.honkT -= dt;
   if (TRAP.honkT <= 0) {
     TRAP.honkT = VCFG.TRAP_HONK;
-    if (MP.inGame && !MP.host) netClient({ t: 'trap', x: r2(P.x), z: r2(P.z) }); else trapHonk(P.x, P.z);
+    if (MP.inGame && !MP.host) netClient({ t: 'trap', x: r2(P.x), z: r2(P.z) }); else trapHonk(P.x, P.z, P.id);
   }
   const m = TRAP.mesh; if (!m) return;
   if (DUSTY.root.visible) { DUSTY.arms[0].hand.getWorldPosition(tmpV); m.position.set(tmpV.x, tmpV.y + 0.05, tmpV.z); m.rotation.set(0, P.face + Math.sin(gameTime * 30) * 0.4, Math.sin(gameTime * 23) * 0.3); }
@@ -7375,8 +7481,8 @@ function updateTrap(dt) {
   }
 }
 // host (or single player): the trap goose honks, for everyone, and The Voice hears where
-function trapHonk(x, z) {
-  vfx('honk', { g: '', x, z, o: { pitch: 1.6, loud: 1.2 }, cap: 'HONK!', range: 30 });
+function trapHonk(x, z, who) {
+  vfx('honk', { g: 'sT', t: who, x, z, o: { pitch: 1.6, loud: 1.2 }, cap: 'HONK!', range: 30 });
   const G = W.goose; if (G) alertMainGoose(x, z);
   VP.trapT = 3;
 }
@@ -7475,14 +7581,14 @@ const VCFG = {
   FLY_CD: 75, FLY_MAX: 14, FLY_SPEED: 7, DROP_R: 3.6,
   SEARCH_T: 1.1, SEARCH_R: 1.8, MUFFIN_R: 20, TAUNT_CD: 4, CATCH_CD: 2.2, PING_T: 2.6, WAKE: 10, AIR_SEE: 30,
   // Voice perks: Super Surveillance, Fighter Jet, Booby Trap, Hunt Em' Down, Nowhere To Hide, Heat's Gettin' To Ya?
-  SS_SPEED: 1.1, SS_BLIND: 1.15, JET_SPEED: 1.35, JET_CUE: 4, JET_PIN: 1, SS_LINGER: 5, NTH_CD: 40, TRAP_CHANCE: 0.1, TRAP_PRESSES: 22, TRAP_HONK: 1.3,
-  HUNT_SHOW: 10, HUNT_T: 12.5, HUNT_SPEED: 1.1, HUNT_EXTRA: 2.5, NTH_R: 24, NTH_SHOW: 4, HEAT_AT: 100.5, HEAT_SHOW: 6,
+  SS_SPEED: 1.1, SS_BLIND: 1.15, JET_SPEED: 1.35, JET_CUE: 5, JET_PIN: 1, SS_LINGER: 5, NTH_CD: 40, TRAP_CHANCE: 0.2, TRAP_PRESSES: 40, TRAP_HONK: 1.3,
+  HUNT_SHOW: 10, HUNT_T: 12.5, HUNT_SPEED: 1.1, HUNT_EXTRA: 2.5, NTH_R: 32, NTH_SHOW: 5, HEAT_AT: 100.5, HEAT_SHOW: 6, CS_CD: 80, CS_NEAR: 0.35, CS_MIN: 4, BB_STEP: 0.08, SBD_T: 70, SBD_SHOW: 5, II_VITAL: 3,
 };
 const VP = {
   on: false, mine: false, id: null, bots: false, nBots: 3, skill: 'normal', last: 'survivor',
   fury: 1, furyWait: 0, charging: false, lungeT: 0, lungeX: 0, lungeZ: 0, missT: 0, biteCD: 0, honkCD: 0, flyCD: 0,
   searchT: 0, searchSpot: null, tauntCD: 0, tauntK: 0, pings: [], pingKey: {}, camCur: 4.8, airCam: 0, blindFx: 0, wakeAt: 0, near: null, scentT: 0, lastState: '',
-  perks: new Set(), woke: false, huntT: 0, nthT: 0, nthCD: 0, ssT: 0, heatT: 0, trapT: 0,
+  perks: new Set(), woke: false, huntT: 0, nthT: 0, nthCD: 0, ssT: 0, heatT: 0, trapT: 0, vitalT: 0, ignored: new Set(), sbdDone: false,
 };
 const VOICE_KEY = 'gooseflesh.voice.v1';
 try { const s = JSON.parse(localStorage.getItem(VOICE_KEY) || 'null'); if (s) { if ([1, 2, 3, 4].includes(s.n)) VP.nBots = s.n; if (s.skill === 'nightmare') VP.skill = 'nightmare'; } } catch (e) { /* ignore */ }
@@ -7494,7 +7600,7 @@ const TAUNTS = [['merp', 'MERP'], ['eydam', 'EYDAM!'], ['danana', 'DaNaNaNaNa'],
 const voicePrey = () => [...MP.remotes.values()].filter(r => r.alive && r.ready && !r.isVoice);
 
 function setVoiceRole(on, mine, id, bots, perks = []) {
-  Object.assign(VP, { on, mine, id, bots, perks: new Set(on ? perks : []), woke: false, huntT: 0, nthT: 0, nthCD: 0, ssT: 0, heatT: 0, trapT: 0, fury: 1, furyWait: 0, charging: false, lungeT: 0, missT: 0, biteCD: 0, honkCD: 0, flyCD: 20, searchT: 0, searchSpot: null,
+  Object.assign(VP, { on, mine, id, bots, perks: new Set(on ? perks : []), woke: false, huntT: 0, nthT: 0, nthCD: 0, ssT: 0, heatT: 0, trapT: 0, vitalT: 0, ignored: new Set(), sbdDone: false, fury: 1, furyWait: 0, charging: false, lungeT: 0, missT: 0, biteCD: 0, honkCD: 0, flyCD: 20, searchT: 0, searchSpot: null,
     tauntCD: 0, pingKey: {}, blindFx: 0, wakeAt: on ? VCFG.WAKE : 0, near: null, scentT: 0, lastState: '', airCam: 0 });
   for (const p of VP.pings) p.el.remove(); VP.pings = [];
   document.body.classList.toggle('voice', mine);
@@ -7560,6 +7666,7 @@ function voiceSearch() {
 }
 function voiceTaunt(k) {
   const G = W.goose; if (!VP.mine || state !== 'playing' || VP.tauntCD > 0 || !G || AIR.has(G.state)) return;
+  if (voiceSilent()) { toast(`Silent But Deadly: your voice lines are silenced for ${Math.ceil(VCFG.SBD_T - gameTime)} more seconds.`, false, 2); return; }
   VP.tauntCD = VCFG.TAUNT_CD; VP.tauntK = (k + 1) % TAUNTS.length;
   voiceAct('taunt', { k });
 }
@@ -7581,8 +7688,9 @@ function updateVoicePlayer(dt) {
   const wantCharge = free && !air && (keys.ShiftLeft || keys.ShiftRight || touch.run) && mag > 0 && VP.fury > 0.04 && VP.searchT <= 0 && VP.missT <= 0;
   if (wantCharge && !VP.charging) voiceAct('charge');
   VP.charging = wantCharge;
-  if (VP.charging) { if (VP.huntT <= 0) VP.fury = Math.max(0, VP.fury - dt / VCFG.FURY); VP.furyWait = VCFG.FURY_WAIT; if (VP.fury <= 0) touch.run = false; }
-  else if ((VP.furyWait -= dt) <= 0) VP.fury = Math.min(1, VP.fury + VCFG.FURY_REGEN * dt);
+  const lit = brightCount();   // Brightness Boost: 8% per survivor with their flashlight on
+  if (VP.charging) { if (VP.huntT <= 0 && VP.vitalT <= 0) VP.fury = Math.max(0, VP.fury - dt / VCFG.FURY * Math.max(0.2, 1 - VCFG.BB_STEP * lit)); VP.furyWait = VCFG.FURY_WAIT; if (VP.fury <= 0) touch.run = false; }
+  else if ((VP.furyWait -= dt) <= 0) VP.fury = Math.min(1, VP.fury + VCFG.FURY_REGEN * (1 + VCFG.BB_STEP * lit) * dt);
   let vx = 0, vz = 0;
   if (free && air) {   // flying: straight over the walls
     const sp = VCFG.FLY_SPEED * (vperk('fighterjet') ? VCFG.JET_SPEED : 1) * voicePerkSpeed() * analog; vx = (fx * iz + rx * ix) * sp; vz = (fz * iz + rz * ix) * sp;
@@ -7676,7 +7784,7 @@ function hostVoiceAct(a, m) {
       catchPlayer(p); break;
     }
     case 'honk':
-      vfx('honk', { g: 'v', x: G.x, z: G.z, o: { alert: true, pitch: 0.9, loud: 1.8 }, cap: 'HONK!', range: 40 }); G.beakT = 1; G.flapT = 0.7;
+      vfx('honk', { g: 'v', ab: 1, x: G.x, z: G.z, o: { alert: true, pitch: 0.9, loud: 1.8 }, cap: 'HONK!', range: 40 }); G.beakT = 1; G.flapT = 0.7;
       for (const p of prey) if (Math.hypot(p.x - G.x, p.z - G.z) < VCFG.HONK_R) tell(p, 'The Voice honked. It knows where you are.', true, 3, true);
       break;
     case 'fly': if (voiceFree(G) && G.state !== 'fly' && (G.y || 0) < 0.1) { G.vx = G.vz = 0; startTakeoff(G); } break;
@@ -7727,6 +7835,7 @@ function updatePlayedGoose(dt) {
       if (G.eatT <= 0) { m.gone = true; m.mesh.visible = false; netHost({ t: 'mgone', id: m.id }); gooseAfterMuffin(G); }
     }
   }
+  if (G.stepAcc >= 1.75 && voiceSilent()) G.stepAcc = 0;   // Silent But Deadly: no footsteps
   if (G.stepAcc >= 1.75) {
     G.stepAcc = 0; AU.gooseStep(G.x, G.z);
     if (!VP.mine) shakeAmt = Math.max(shakeAmt, Math.max(0, 1 - Math.hypot(G.x - EAR.x, G.z - EAR.z) / 14) * 0.018);
@@ -7930,7 +8039,7 @@ function botMuffin(R, G) {   // thrown between it and The Voice
   const b = R.bot, d = Math.hypot(G.x - R.x, G.z - R.z) || 1; b.muffins--;
   let x = R.x + (G.x - R.x) / d * Math.min(2.2, d * 0.5), z = R.z + (G.z - R.z) / d * Math.min(2.2, d * 0.5);
   if (isWallAt(x, z)) { x = R.x; z = R.z; }
-  AU.paper(); R.hold = 'muffin'; R.holdT = 0.35; hostMuffin(x, z, 0);
+  AU.paper(); R.hold = 'muffin'; R.holdT = 0.35; hostMuffin(x, z, 0, R.id);
 }
 function botCaught(R) {
   if (!R.alive) return;
@@ -8120,13 +8229,13 @@ function buildTinker(gold) {
 }
 function dropHelper(h) { scene.remove(h.m.root); for (const m of h.m.mats) m.dispose(); }
 // the host (or single player) lets one out at x, z
-function hostBox(x, z) {
+function hostBox(x, z, who) {
   const gold = Math.random() < 1 / 1000;   // a very rare golden one runs twice as long and knocks The Voice out longer
   const h = { id: ++HELPER_ID, gold, x, z, yaw: 0, t: 0, life: gold ? 10 : 5, vx: 0, vz: 0, goal: null, path: null, pathI: 0, repathT: 0, pathGoal: -1, phase: 0 };
   h.m = buildTinker(gold); HELPERS.push(h);
   vfx('boxopen', { x, z });
   const G = W.goose;
-  if (G && !AIR.has(G.state) && G.state !== 'portal' && G.state !== 'blind') { G.lureH = h; G.bait = null; gooseSet(G, 'lure'); voice(G, { alert: true, pitch: 1.2, loud: 1.3 }); }
+  if (G && !AIR.has(G.state) && G.state !== 'portal' && G.state !== 'blind' && !(G.played && ignoreDistraction(who, 'The Box'))) { G.lureH = h; G.bait = null; gooseSet(G, 'lure'); voice(G, { alert: true, pitch: 1.2, loud: 1.3 }); }
 }
 function helperMove(h, dt) {   // runs away from The Voice, along the corridors
   const G = W.goose;
@@ -8199,7 +8308,7 @@ function useBox() {
   P.boxUses--; startHold('box', 0.4); AU.click();
   const d = Math.hypot(G.x - P.x, G.z - P.z) || 1; let x = P.x + (G.x - P.x) / d * 1.1, z = P.z + (G.z - P.z) / d * 1.1;
   if (isWallAt(x, z)) { x = P.x; z = P.z; }
-  if (!MP.inGame || MP.host) hostBox(x, z); else netClient({ t: 'box', x: +x.toFixed(2), z: +z.toFixed(2) });
+  if (!MP.inGame || MP.host) hostBox(x, z, player.id); else netClient({ t: 'box', x: +x.toFixed(2), z: +z.toFixed(2) });
 }
 
 /* ================= PORT 'N' PORT: build a portal gun, send The Voice away ================= */
@@ -8496,7 +8605,7 @@ window.__gooseflesh = {
   interact: () => interact(), blindVoice: () => blindGoose(W.goose), sgDetects: S => sgDetects(S),
   start: beginNewRun, caught: () => caught(), win: () => { player.tapes = CFG.TAPES; win(); },
   goose: () => W && W.goose, step: (n = 60, dt = 1 / 60) => { for (let i = 0; i < n; i++) { if (state === 'caught' && JS.strike && !MP.inGame) { updateJumpscare(dt); continue; } if (state === 'pinned' && !MP.inGame) { updatePinScene(dt); continue; } if (!(state === 'playing' || mpSimulating())) break; simStep(dt); if (state === 'caught') updateJumpscare(dt); else if (state === 'collapse') updateCollapse(dt); else if (state === 'pinned') updatePinScene(dt); } },
-  mp: MP, MLOOK, DIFF, BUILD, TEX, QTE, PIN, HANDS, VP, VCFG, CHAR, setCharacter: id => setCharacter(id), get dusty() { return DUSTY; }, HELPERS, PORTALS, SCRATCH, useBox: () => useBox(), firePortal: () => firePortal(), startBuild: () => startBuild(), hostPortalVoice: () => hostPortalVoice(), hostBox: (x, z) => hostBox(x, z), skillCheck: (o, cb) => skillCheck(o, cb), charPreview: id => charPreview(id), springTrap: (c, f) => springTrap(c, f || (() => {})), clearTrap: () => clearTrap(), TRAP, EATQ, hardPunch: () => hardPunch(), hardTarget: () => hardTarget(), eatFood: () => eatFood(), itemDown: k => itemDown(k), itemUp: k => itemUp(k), nowhereToHide: () => nowhereToHide(), vperk: id => vperk(id), setVoiceRole: (a, b, c, d, e) => setVoiceRole(a, b, c, d, e), perkSide: v => perkSide(v), finishSearch: c => finishSearch(c), trapHonk: (x, z) => trapHonk(x, z), sgHonking: () => sgHonking(), voicePerkSpeed: () => voicePerkSpeed(), disableSG: (S, t) => disableSG(S, t), buildCharacter: id => buildCharacter(id), animateCharacter: (C, dt, o) => animateCharacter(C, dt, o), takePart: p => takePart(p), playerHold: () => playerHold(), beginVoiceRun: () => beginVoiceRun(), voiceBite: () => voiceBite(), voiceHonk: () => voiceHonk(), voiceFly: () => voiceFly(), voiceSearch: () => voiceSearch(), voiceTaunt: k => voiceTaunt(k), hostVoiceAct: (a, m) => hostVoiceAct(a, m || {}), botCaught: R => botCaught(R), voiceEnd: w => voiceEnd(w), addPing: (x, z, k) => addPing(x, z, k), restartRun: () => restartRun(), NM, NM_LOOK, setRunMode: n => setRunMode(n), BASE_CFG, recordingOf: n => recordingOf(n), alertMainGoose: (x, z) => alertMainGoose(x, z), smellsThrough: P => smellsThrough(P), SCOTO, ambient, yell: () => yell(), yellReady: () => yellReady(), grantScotopia: t => grantScotopia(t), canStrikeNow: () => canStrikeNow(), renderRoom: () => renderRoom(), shareLoadout: () => shareLoadout(), tempFloor: () => tempFloor(), toggleCrouch: () => toggleCrouch(), startTakeoff: () => startTakeoff(W.goose), startDive: v => startDive(W.goose, v || player), qteInput: t => qteInput(t), PERK_USE, looseCannon: () => looseCannon(), wreckSG: S => wreckSG(S), SPARKS, strike: () => strike(), JS, FIST, renderer, scene, showerUse, aimedKnob, exitSpot: () => exitSpot(), enterSpot: s => enterSpot(s), mpLeave: () => mpLeave(), hostStart: () => hostStart(), specCycle: d => specCycle(d), applyDifficulty, difficultyText,
+  mp: MP, MLOOK, DIFF, BUILD, TEX, QTE, PIN, HANDS, VP, VCFG, CHAR, setCharacter: id => setCharacter(id), get dusty() { return DUSTY; }, HELPERS, PORTALS, SCRATCH, useBox: () => useBox(), firePortal: () => firePortal(), startBuild: () => startBuild(), hostPortalVoice: () => hostPortalVoice(), hostBox: (x, z) => hostBox(x, z), skillCheck: (o, cb) => skillCheck(o, cb), charPreview: id => charPreview(id), springTrap: (c, f) => springTrap(c, f || (() => {})), clearTrap: () => clearTrap(), TRAP, EATQ, hardPunch: () => hardPunch(), hardTarget: () => hardTarget(), eatFood: () => eatFood(), itemDown: k => itemDown(k), itemUp: k => itemUp(k), nowhereToHide: () => nowhereToHide(), vperk: id => vperk(id), brightCount: () => brightCount(), voiceSilent: () => voiceSilent(), FAKE, hostMuffin: (x, z, b, w) => hostMuffin(x, z, b, w), hostBoxBy: (x, z, w) => hostBox(x, z, w), playVfx: (k, a) => playVfx(k, a), hushed: (k, a) => hushed(k, a), setGameTime: t => { gameTime = t; }, get gameTime() { return gameTime; }, updateOutlines: dt => updateOutlines(dt), setVoiceRole: (a, b, c, d, e) => setVoiceRole(a, b, c, d, e), perkSide: v => perkSide(v), finishSearch: c => finishSearch(c), trapHonk: (x, z) => trapHonk(x, z), sgHonking: () => sgHonking(), voicePerkSpeed: () => voicePerkSpeed(), disableSG: (S, t) => disableSG(S, t), buildCharacter: id => buildCharacter(id), animateCharacter: (C, dt, o) => animateCharacter(C, dt, o), takePart: p => takePart(p), playerHold: () => playerHold(), beginVoiceRun: () => beginVoiceRun(), voiceBite: () => voiceBite(), voiceHonk: () => voiceHonk(), voiceFly: () => voiceFly(), voiceSearch: () => voiceSearch(), voiceTaunt: k => voiceTaunt(k), hostVoiceAct: (a, m) => hostVoiceAct(a, m || {}), botCaught: R => botCaught(R), voiceEnd: w => voiceEnd(w), addPing: (x, z, k) => addPing(x, z, k), restartRun: () => restartRun(), NM, NM_LOOK, setRunMode: n => setRunMode(n), BASE_CFG, recordingOf: n => recordingOf(n), alertMainGoose: (x, z) => alertMainGoose(x, z), smellsThrough: P => smellsThrough(P), SCOTO, ambient, yell: () => yell(), yellReady: () => yellReady(), grantScotopia: t => grantScotopia(t), canStrikeNow: () => canStrikeNow(), renderRoom: () => renderRoom(), shareLoadout: () => shareLoadout(), tempFloor: () => tempFloor(), toggleCrouch: () => toggleCrouch(), startTakeoff: () => startTakeoff(W.goose), startDive: v => startDive(W.goose, v || player), qteInput: t => qteInput(t), PERK_USE, looseCannon: () => looseCannon(), wreckSG: S => wreckSG(S), SPARKS, strike: () => strike(), JS, FIST, renderer, scene, showerUse, aimedKnob, exitSpot: () => exitSpot(), enterSpot: s => enterSpot(s), mpLeave: () => mpLeave(), hostStart: () => hostStart(), specCycle: d => specCycle(d), applyDifficulty, difficultyText,
 };
 })();
 </script>
