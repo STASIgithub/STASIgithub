@@ -1004,10 +1004,10 @@ const CFG = {
   // Hot Shot: heat's penalties gone, 50% faster heating. Per 0.1 degree above 100: run +0.9%, stamina use -0.9%,
   // recovery +0.9%. Per 0.1 below 100: all three 0.4% worse.
   HOT_NEGATE: 1, HOT_RATE: 1.5, HOT_RUN: 0.009, HOT_DRAIN: 0.009, HOT_REGEN: 0.009, HOT_COLD: 0.004,
-  // Lippy: Hard Life (2% faster per food, 10 at most; nearest tape for 10 s; hold 0.45 s to eat a muffin), Hardened
-  // (punch range, 6 s of seeing The Voice and Undetectable), In The Background (75% faster heating, +25% recovery,
+  // Lippy: Hard Life (3% faster per food, 10 at most; nearest tape for 10 s; hold 0.45 s to eat a muffin), Hardened
+  // (punch range, 6 s of seeing The Voice and Undetectable), Inconspicuous (60% slower heating, +25% recovery,
   // 10% less stamina used, tapes within 10 m)
-  HL_SPEED: 0.02, HL_MAX: 10, HL_REVEAL: 10, HL_HOLD: 0.45, HARD_R: 3.2, HARD_T: 6, BG_HEAT: 1.75, BG_REGEN: 1.25, BG_DRAIN: 0.9, BG_TAPE_R: 10,
+  HL_SPEED: 0.03, HL_MAX: 10, HL_REVEAL: 10, HL_HOLD: 0.45, HARD_R: 3.2, HARD_T: 6, BG_HEAT: 0.4, BG_REGEN: 1.25, BG_DRAIN: 0.9, BG_TAPE_R: 10,
 };
 
 // difficulty grows with the number of players in a room (1 = single player, the base values)
@@ -1028,7 +1028,7 @@ const NM_SET = {
 const PERK_HALF = ['HOT_NEGATE', 'HOT_RUN', 'HOT_DRAIN', 'HOT_REGEN', 'LB_TEAM', 'LB_REVEAL', 'ENDURANCE_EFF', 'ENDURANCE_EFF_MAX', 'ASE_TIME', 'SCOTO_ASE', 'SCOTO_LC', 'SCOTO_THIRD', 'YELL_UD', 'EVADE_HIDE_T', 'SCAV_BUFF_T',
   'HEAD_REVEAL', 'CRESCENDO_BASE', 'CRESCENDO', 'FRIGID_TIME', 'LP_LINGER', 'LC_SPEED_T', 'LC_VITAL_T', 'LC_TAPES_T', 'RAPPORT_LINGER', 'RAPPORT_HEAT', 'MUFFIN_BONUS',
   'BRAWLER_BONUS', 'ICE_PATROL_T', 'CLEANSE_EXTRA', 'CLEANSE_LINGER', 'STRIKE_STUN', 'STRIKE_VITAL', 'HL_SPEED', 'HL_REVEAL', 'HARD_T', 'BG_TAPE_R'];
-const PERK_HALF_MUL = ['ENDURANCE_WALK', 'HYPO_FRIDGE', 'SCAV_SPEED', 'HEAD_SPEED', 'CRIT_COOL', 'FRIGID_COOL', 'LC_SPEED', 'EVADE_SPEED', 'BG_REGEN', 'BG_DRAIN'];
+const PERK_HALF_MUL = ['ENDURANCE_WALK', 'HYPO_FRIDGE', 'SCAV_SPEED', 'HEAD_SPEED', 'CRIT_COOL', 'FRIGID_COOL', 'LC_SPEED', 'EVADE_SPEED', 'BG_REGEN', 'BG_DRAIN', 'BG_HEAT'];
 function setRunMode(nm) {
   NM.on = !!nm; document.body.classList.toggle('nightmare', NM.on);
   for (const k of [...Object.keys(NM_SET), ...PERK_HALF, ...PERK_HALF_MUL, 'HYPO_FLOOR', 'SCAV_SURE', 'LB_DRAIN', 'SG_SPEED']) CFG[k] = BASE_CFG[k];
@@ -1203,17 +1203,17 @@ const PERKS = {
     mob: "Only while The Voice is chasing you: tap Box. A wind-up helper pops out and runs, and The Voice has to chase it. After 5 seconds it bursts and stuns The Voice for 2 seconds. You get 1 use, plus 1 more when your team finds 4 tapes (2 at most)." },
   portnport: { name: "Port 'n' Port", owner: 'rick', desc: "Port 'n' Port means Portal 'n' Teleport. Find the 3 portal gun parts and the battery hidden in the maze (your checklist is top left). Press E to build the gun and hit 5 quick skill checks (miss one and you can try again in 30 seconds). Click to fire its 1 shot. Hit The Voice and it's sent through a portal to the spot farthest from all of you, stunned for 8 seconds, and everyone sees it through walls for 5 seconds.",
     mob: "Port 'n' Port means Portal 'n' Teleport. Find the 3 portal gun parts and the battery hidden in the maze (your checklist is top left). Tap Use to build the gun and hit 5 quick skill checks (miss one and you can try again in 30 seconds). Tap Fire to shoot its 1 shot. Hit The Voice and it's sent through a portal to the spot farthest from all of you, stunned for 8 seconds, and everyone sees it through walls for 5 seconds." },
-  hardlife: { name: 'Hard Life', owner: 'lippy', desc: "Every time you eat, your belly gets a little bigger and you're 2% faster for the rest of the run (up to 20%), and the nearest tape shows through walls for 10 seconds. Drinking a Blueberry Propel counts, and you can hold Q to eat a muffin instead of throwing it.",
-    mob: "Every time you eat, your belly gets a little bigger and you're 2% faster for the rest of the run (up to 20%), and the nearest tape shows through walls for 10 seconds. Drinking a Blueberry Propel counts, and you can press and hold the muffin to eat it instead of throwing it." },
+  hardlife: { name: 'Hard Life', owner: 'lippy', desc: "Every time you eat, your belly gets a little bigger and you're 3% faster for the rest of the run (up to 30%), and the nearest tape shows through walls for 10 seconds. Drinking a Blueberry Propel counts, and you can hold Q to eat a muffin instead of throwing it.",
+    mob: "Every time you eat, your belly gets a little bigger and you're 3% faster for the rest of the run (up to 30%), and the nearest tape shows through walls for 10 seconds. Drinking a Blueberry Propel counts, and you can press and hold the muffin to eat it instead of throwing it." },
   hardened: { name: 'Hardened', owner: 'lippy', desc: "You're hardened from all your high school bullies. Once per game, when a surveillance goose is honking at you or anyone else, get close and press Crouch (C or Ctrl) to punch it: it's destroyed for good. And any time a surveillance goose gets switched off, even for a while, you see The Voice through walls and can't be tracked (Undetectable) for 6 seconds.",
     mob: "You're hardened from all your high school bullies. Once per game, when a surveillance goose is honking at you or anyone else, get close and tap Destroy (the Crouch button): it's destroyed for good. And any time a surveillance goose gets switched off, even for a while, you see The Voice through walls and can't be tracked (Undetectable) for 6 seconds." },
-  background: { name: 'In The Background', owner: 'lippy', desc: "From the start, until The Voice chases you or a surveillance goose spots you: your stamina comes back 25% faster, running uses 10% less of it, and tapes within 10 meters show through walls. But you heat up 75% faster. The first chase or goose ends it for the run." },
-  supersurv: { name: 'Super Surveillance', voice: true, desc: "One more surveillance goose walks the maze. Survivors need 15% longer to blind a surveillance goose with their flashlight. While any surveillance goose is honking at someone, you're 10% faster." },
-  fighterjet: { name: 'Fighter Jet', voice: true, desc: "You fly 35% faster. The sound that warns survivors you've taken off plays 3 seconds late (and not at all if you're already coming down)." },
+  background: { name: 'Inconspicuous', owner: 'lippy', desc: "From the start, until The Voice chases you or a surveillance goose spots you: you heat up 60% slower, your stamina comes back 25% faster, running uses 10% less of it, and tapes within 10 meters show through walls. The first chase or goose ends it for the run." },
+  supersurv: { name: 'Super Surveillance', voice: true, desc: "One more surveillance goose walks the maze. Survivors need 15% longer to blind a surveillance goose with their flashlight. While any surveillance goose is honking at someone, and for 5 seconds after it stops, you're 10% faster." },
+  fighterjet: { name: 'Fighter Jet', voice: true, desc: "You fly 35% faster. The sound that warns survivors you've taken off plays 4 seconds late (and not at all if you're already coming down). When you drop on someone, you strike 1 second sooner, so they have 1 second less to get ready to shove you off." },
   boobytrap: { name: 'Booby Trap', voice: true, desc: "Every time a survivor searches a cabinet or refrigerator, there's a 10% chance a surveillance goose is hiding inside. It latches onto their arm and honks so you hear where they are, and they can't move until they mash Q 22 times (no time limit).",
     mob: "Every time a survivor searches a cabinet or refrigerator, there's a 10% chance a surveillance goose is hiding inside. It latches onto their arm and honks so you hear where they are, and they can't move until they tap 22 times (no time limit)." },
   hunt: { name: "Hunt Em' Down", voice: true, desc: "The moment you can move at the start, you see every survivor through walls for 10 seconds, and for 12.5 seconds you're 10% faster and Charge never runs out (Vitality). Every time you see a survivor through walls, it lasts 2.5 seconds longer." },
-  nowhere: { name: 'Nowhere To Hide', voice: true, desc: "Whenever you tear open a hiding spot, you see every survivor within 24 meters of you for 4 seconds. Anyone hiding nearby gets a mark on their hiding spot." },
+  nowhere: { name: 'Nowhere To Hide', voice: true, desc: "Whenever you tear open a hiding spot, you see every survivor within 24 meters of you for 4 seconds. Anyone hiding nearby gets a mark on their hiding spot. Then it needs 40 seconds to come back." },
   heat: { name: "Heat's Gettin' To Ya?", voice: true, desc: "Whenever a survivor's temperature reaches 100.5°F, you see them through walls for 6 seconds (or a mark on their hiding spot if they're hiding)." },
   critical: { name: 'Critical Condition', desc: "At 102°F or hotter, fridges cool you twice as fast, and you see The Voice through walls while you cool down." },
 };
@@ -1661,7 +1661,7 @@ function buildGooseRig() {
 // A look is just data: add an entry here to make a new skin.
 const SKINS = {
   dusty: { name: 'Dusty', skin: 0xc8916c, hair: 0x4a2e1d, jacket: 0x7a5d3f, trim: 0x54402c, shirt: 0x6d7a5a, pants: 0x2c3746, shoes: 0x2a1e15 },
-  lippy: { name: 'Lippy', style: 'lippy', skin: 0xb88462, hair: 0x1b1411, jacket: 0x9e2f29, trim: 0x6f201c, shirt: 0x9e2f29, pants: 0x2b4170, shoes: 0xe6e4de, lips: 0xa9505a },
+  lippy: { name: 'Lippy', style: 'lippy', stripes: true, skin: 0xdcae96, hair: 0xa09b92, jacket: 0xffffff, trim: 0xad9a84, shirt: 0xad9a84, pants: 0x35436c, shoes: 0xd9d2c3 },
   rick: { name: 'Rick', style: 'rick', skin: 0xe6d8c3, hair: 0x162a6a, jacket: 0xd6d4cc, trim: 0xadaba3, shirt: 0x2a2a31, pants: 0x3b3d45, shoes: 0x121214, tired: 0xa08d7b },
 };
 // who you play as (Characters screen)
@@ -1669,43 +1669,49 @@ const CHAR_KEY = 'gooseflesh.char.v1';
 const CHAR = { id: 'dusty' };
 try { const c = localStorage.getItem(CHAR_KEY); if (c === 'rick' || c === 'fenwick') CHAR.id = 'rick'; else if (c === 'lippy') CHAR.id = 'lippy'; } catch (e) { /* ignore */ }
 const SKIN_MATS = {};
+// Lippy's polo: tan with navy and maroon stripes (the colour on top is his slot colour in a room)
+let POLO_TEX = null;
+function poloTex() {
+  if (POLO_TEX) return POLO_TEX;
+  const c = mkCanvas(16, 256), g = c.getContext('2d');
+  g.fillStyle = '#ad9a84'; g.fillRect(0, 0, 16, 256);
+  for (let y0 = 22; y0 < 256; y0 += 47) { g.fillStyle = '#2f3652'; g.fillRect(0, y0, 16, 10); g.fillStyle = '#7b3b42'; g.fillRect(0, y0 + 15, 16, 5); }
+  const d = g.getImageData(0, 0, 16, 256);
+  for (let i = 0; i < d.data.length; i += 4) { const n = (Math.random() - 0.5) * 14; d.data[i] += n; d.data[i + 1] += n; d.data[i + 2] += n; }   // a bit of knit
+  g.putImageData(d, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.wrapT = THREE.RepeatWrapping; return (POLO_TEX = t);
+}
 function skinMats(id) {
   if (SKIN_MATS[id]) return SKIN_MATS[id];
   const S = SKINS[id] || SKINS.dusty, m = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
   return (SKIN_MATS[id] = {
-    skin: m(S.skin), hair: m(S.hair), jacket: m(S.jacket), trim: m(S.trim), shirt: m(S.shirt), pants: m(S.pants), shoes: m(S.shoes),
+    skin: m(S.skin), hair: m(S.hair), jacket: S.stripes ? new THREE.MeshStandardMaterial({ color: S.jacket, map: poloTex(), roughness: 0.9 }) : m(S.jacket), trim: m(S.trim), shirt: m(S.shirt), pants: m(S.pants), shoes: m(S.shoes),
     eye: new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.25 }),
     torch: new THREE.MeshStandardMaterial({ color: 0x2a2a2c, roughness: 0.4, metalness: 0.6 }),
     lens: new THREE.MeshBasicMaterial({ color: 0x55524a }),
     undies: m(0xf0efe8), band: m(0x2f5fd0), frames: new THREE.MeshStandardMaterial({ color: 0x101010, roughness: 0.3 }),
-    brass: new THREE.MeshStandardMaterial({ color: 0xb08d45, roughness: 0.35, metalness: 0.75 }), brow: m(S.brow ?? S.hair), tired: m(S.tired ?? S.skin), lips: m(S.lips ?? S.skin), strings: m(0xeeebe4),
+    brass: new THREE.MeshStandardMaterial({ color: 0xb08d45, roughness: 0.35, metalness: 0.75 }), brow: m(S.brow ?? S.hair), tired: m(S.tired ?? S.skin),
+    belt: m(0x221b16), sole: m(0x9d988d), teeth: m(0xe4d6a8), mouth: m(0x3a1718), button: m(0xe6dfcf),
+    steel: new THREE.MeshStandardMaterial({ color: 0xbfc2c6, roughness: 0.3, metalness: 0.8 }), wire: new THREE.MeshStandardMaterial({ color: 0xa9adb3, roughness: 0.4, metalness: 0.15 }),
     headset: new THREE.MeshStandardMaterial({ color: 0x1b1b20, roughness: 0.45, metalness: 0.3 }), glow: new THREE.MeshBasicMaterial({ color: 0x3dff86 }),
     shades: new THREE.MeshBasicMaterial({ color: 0x5fe0ff, transparent: true, opacity: 0.55 }),
   });
 }
-// Dusty: a plain jacket, short messy hair. Lippy (lp) shares the build: stockier, a hoodie, a buzz cut, shorts
-function dustyBody(M, hips, spine, lp) {
-  const B = geo('box'), CYL = geo('cyl', () => new THREE.CylinderGeometry(1, 1, 1, 10)), w = lp ? 1.1 : 1;
+// Dusty: a plain jacket, short messy hair
+function dustyBody(M, hips, spine) {
+  const B = geo('box'), CYL = geo('cyl', () => new THREE.CylinderGeometry(1, 1, 1, 10)), w = 1;
   addMesh(hips, B, M.pants, [0, -0.02, 0], [0.34 * w, 0.2, 0.21 * w]);
   addMesh(spine, B, M.jacket, [0, 0.26, -0.005], [0.42 * w, 0.48, 0.24 * w]);
-  if (lp) {   // hoodie: closed front with a pocket, strings, the hood bunched at the back of the neck
-    addMesh(spine, B, M.trim, [0, 0.14, 0.13], [0.24, 0.1, 0.012]);
-    for (const sx of [-1, 1]) addMesh(spine, B, M.strings, [0.04 * sx, 0.42, 0.135], [0.01, 0.12, 0.01]);
-    addMesh(spine, SPH, M.jacket, [0, 0.52, -0.1], [0.17, 0.09, 0.09]);
-  } else addMesh(spine, B, M.shirt, [0, 0.3, 0.118], [0.15, 0.34, 0.012]);
+  addMesh(spine, B, M.shirt, [0, 0.3, 0.118], [0.15, 0.34, 0.012]);
   addMesh(spine, B, M.trim, [0, 0.52, -0.01], [0.32 * w, 0.06, 0.23 * w]);
   addMesh(spine, B, M.trim, [0, 0.03, 0], [0.43 * w, 0.05, 0.25 * w]);
   addMesh(spine, CYL, M.skin, [0, 0.57, 0], [0.055, 0.08, 0.055]);
-  const belly = addMesh(spine, SPH, lp ? M.jacket : M.shirt, [0, 0.2, 0.1], [0.17, 0.17, 0.1]); belly.visible = false;   // Hard Life
+  const belly = addMesh(spine, SPH, M.shirt, [0, 0.2, 0.1], [0.17, 0.17, 0.1]); belly.visible = false;   // Hard Life
   const head = new THREE.Group(); head.position.set(0, 0.62, 0.01); spine.add(head);
-  addMesh(head, SPH, M.skin, [0, 0.1, 0], lp ? [0.112, 0.125, 0.118] : [0.105, 0.125, 0.115]);
-  if (lp) addMesh(head, SPH, M.hair, [0, 0.14, -0.012], [0.116, 0.1, 0.122]);   // buzz cut
-  else {
-    addMesh(head, SPH, M.hair, [0, 0.165, -0.02], [0.112, 0.085, 0.118]);
-    for (const [x, y, z, r] of [[0.05, 0.22, 0.03, 0.045], [-0.04, 0.225, 0.01, 0.05], [0, 0.215, -0.06, 0.05], [0.07, 0.19, -0.05, 0.04], [-0.07, 0.19, -0.04, 0.04], [0.02, 0.2, 0.08, 0.04]])
-      addMesh(head, SPH, M.hair, [x, y, z], [r, r * 0.8, r]);
-  }
-  if (lp) addMesh(head, SPH, M.lips, [0, 0.045, 0.108], [0.04, 0.018, 0.02]);   // full lips
+  addMesh(head, SPH, M.skin, [0, 0.1, 0], [0.105, 0.125, 0.115]);
+  addMesh(head, SPH, M.hair, [0, 0.165, -0.02], [0.112, 0.085, 0.118]);
+  for (const [x, y, z, r] of [[0.05, 0.22, 0.03, 0.045], [-0.04, 0.225, 0.01, 0.05], [0, 0.215, -0.06, 0.05], [0.07, 0.19, -0.05, 0.04], [-0.07, 0.19, -0.04, 0.04], [0.02, 0.2, 0.08, 0.04]])
+    addMesh(head, SPH, M.hair, [x, y, z], [r, r * 0.8, r]);
   for (const sx of [-1, 1]) {
     addMesh(head, SPH, M.skin, [0.105 * sx, 0.09, -0.005], [0.022, 0.035, 0.02]);
     addMesh(head, geo('eyeC', () => new THREE.SphereGeometry(0.016, 8, 6)), M.eye, [0.038 * sx, 0.115, 0.1]);
@@ -1728,8 +1734,7 @@ function dustyBody(M, hips, spine, lp) {
     const hp = new THREE.Group(); hp.position.set(0.095 * sx * w, -0.07, 0); hips.add(hp);
     addMesh(hp, CYL, M.pants, [0, -0.21, 0], [0.075 * w, 0.43, 0.075 * w]);
     const kn = new THREE.Group(); kn.position.y = -0.43; hp.add(kn);
-    if (lp) { addMesh(kn, CYL, M.skin, [0, -0.2, 0], [0.06, 0.41, 0.06]); addMesh(kn, CYL, M.strings, [0, -0.35, 0], [0.064, 0.09, 0.064]); }   // bare shins, white socks
-    else addMesh(kn, CYL, M.pants, [0, -0.2, 0], [0.065, 0.41, 0.065]);
+    addMesh(kn, CYL, M.pants, [0, -0.2, 0], [0.065, 0.41, 0.065]);
     addMesh(kn, B, M.shoes, [0, -0.43, 0.04], [0.1, 0.07, 0.24]);
     legs.push({ hp, kn });
   }
@@ -1804,12 +1809,86 @@ function rickBody(M, hips, spine) {
   }
   return { head, arms, legs, belly, bellyBase: [0.14, 0.17, 0.09] };
 }
+// Lippy: thin and stooped with a round belly, thin messy grey hair, wire glasses and a big toothy grin;
+// a striped polo with a collar and a chest pocket, a belt, loose jeans and chunky off-white sneakers
+function lippyBody(M, hips, spine) {
+  const B = geo('box'), CYL = geo('cyl', () => new THREE.CylinderGeometry(1, 1, 1, 10));
+  const SPIKE = geo('spike', () => new THREE.ConeGeometry(1, 1, 5).translate(0, 0.5, 0));
+  const uvY = (g, a, b) => { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, a + uv.getY(i) * b); return g; };   // stripes the same size on every part
+  const SLEEVE = geo('poloSleeve', () => uvY(new THREE.CylinderGeometry(1, 1, 1, 10), 0.58, 0.32));
+  const BELLY = geo('poloBelly', () => { const g = new THREE.SphereGeometry(1, 16, 12), uv = g.attributes.uv, ps = g.attributes.position;
+    for (let i = 0; i < uv.count; i++) uv.setY(i, 0.26 + 0.32 * ps.getY(i)); return g; });   // stripes at the same heights as the shirt's
+  addMesh(hips, B, M.pants, [0, -0.02, 0], [0.3, 0.2, 0.19]);
+  addMesh(hips, B, M.belt, [0, 0.075, 0], [0.31, 0.04, 0.2]);
+  addMesh(hips, B, M.steel, [0, 0.075, 0.103], [0.04, 0.03, 0.008]);   // buckle
+  const up = new THREE.Group(); up.rotation.x = 0.15; spine.add(up);   // the stoop
+  addMesh(up, B, M.jacket, [0, 0.27, -0.01], [0.34, 0.5, 0.18]);
+  addMesh(up, B, M.trim, [0, 0.522, -0.01], [0.335, 0.012, 0.175]);   // plain across the top
+  const belly = addMesh(up, BELLY, M.jacket, [0, 0.15, 0.05], [0.168, 0.16, 0.1]);   // his belly (Hard Life makes it bigger)
+  // polo collar, placket with two buttons, a chest pocket
+  addMesh(up, B, M.trim, [0, 0.535, -0.04], [0.19, 0.05, 0.11]);
+  for (const sx of [-1, 1]) addMesh(up, B, M.trim, [0.042 * sx, 0.505, 0.083], [0.055, 0.075, 0.012], [0.15, 0, 0.55 * sx]);
+  addMesh(up, B, M.trim, [0, 0.44, 0.082], [0.03, 0.11, 0.008]);
+  for (const y of [0.465, 0.415]) addMesh(up, SPH, M.button, [0, y, 0.088], [0.007, 0.007, 0.004]);
+  addMesh(up, B, M.trim, [0.085, 0.385, 0.082], [0.075, 0.009, 0.008]);
+  addMesh(up, CYL, M.skin, [0, 0.57, 0.03], [0.04, 0.08, 0.04]);
+  const nk = new THREE.Group(); nk.position.set(0, 0.58, 0.06); nk.rotation.x = -0.12; up.add(nk);   // head pushed forward
+  const head = new THREE.Group(); head.position.set(0, 0, 0.02); nk.add(head);
+  addMesh(head, SPH, M.skin, [0, 0.12, 0], [0.1, 0.137, 0.112]);   // a long face
+  // thin grey hair, gone at the front, a few wisps standing up
+  addMesh(head, SPH, M.hair, [0, 0.165, -0.04], [0.103, 0.095, 0.093]);
+  for (const sx of [-1, 1]) addMesh(head, B, M.hair, [0.093 * sx, 0.15, -0.025], [0.02, 0.06, 0.075]);
+  for (const [x, y, z, rx, rz, h, r] of [[0, 0.235, -0.01, -0.2, 0, 0.07, 0.016], [0.035, 0.235, 0.01, 0.1, -0.5, 0.06, 0.014], [-0.03, 0.235, 0.0, 0.05, 0.45, 0.065, 0.015],
+    [0.06, 0.215, -0.04, -0.3, -0.8, 0.06, 0.014], [-0.06, 0.215, -0.05, -0.3, 0.8, 0.06, 0.014], [0.015, 0.24, -0.06, -0.6, -0.2, 0.07, 0.016],
+    [-0.02, 0.235, -0.07, -0.7, 0.3, 0.065, 0.016], [0.0, 0.225, 0.035, 0.45, 0.1, 0.05, 0.012], [0.08, 0.18, -0.07, -0.6, -1.1, 0.05, 0.013], [-0.08, 0.18, -0.07, -0.6, 1.1, 0.05, 0.013]])
+    addMesh(head, SPIKE, M.hair, [x, y, z], [r, h, r], [rx, 0, rz]);
+  for (const sx of [-1, 1]) {
+    addMesh(head, SPH, M.skin, [0.1 * sx, 0.11, -0.012], [0.02, 0.037, 0.022]);   // ears
+    addMesh(head, geo('eyeL', () => new THREE.SphereGeometry(0.014, 8, 6)), M.eye, [0.038 * sx, 0.132, 0.104]);
+    addMesh(head, B, M.brow, [0.038 * sx, 0.156, 0.106], [0.036, 0.007, 0.008], [0, 0, -0.08 * sx]);
+    // wire glasses: a thin rectangle per eye and arms back to the ears
+    for (const [dx, dy, w, h] of [[0, 0.018, 0.052, 0.004], [0, -0.016, 0.052, 0.004], [0.026, 0.001, 0.004, 0.036], [-0.026, 0.001, 0.004, 0.036]])
+      addMesh(head, B, M.wire, [0.04 * sx + dx * sx, 0.13 + dy, 0.116], [w, h, 0.004]);
+    addMesh(head, B, M.wire, [0.067 * sx, 0.144, 0.06], [0.004, 0.004, 0.1]);
+  }
+  addMesh(head, B, M.wire, [0, 0.136, 0.118], [0.03, 0.004, 0.004]);   // bridge
+  addMesh(head, B, M.skin, [0, 0.105, 0.112], [0.022, 0.042, 0.026]);    // nose
+  addMesh(head, SPH, M.skin, [0, 0.087, 0.121], [0.016, 0.014, 0.014]);
+  addMesh(head, B, M.mouth, [0, 0.058, 0.099], [0.074, 0.026, 0.012]);   // a big toothy grin
+  addMesh(head, B, M.teeth, [0, 0.063, 0.104], [0.064, 0.013, 0.008]);
+  for (const sx of [-1, 1]) addMesh(head, B, M.mouth, [0.04 * sx, 0.066, 0.096], [0.012, 0.006, 0.01], [0, 0, 0.6 * sx]);   // corners turned up
+  const arms = [];
+  for (const sx of [-1, 1]) {
+    const sh = new THREE.Group(); sh.position.set(0.195 * sx, 0.46, -0.01); up.add(sh);
+    addMesh(sh, SLEEVE, M.jacket, [0, -0.07, 0], [0.06, 0.16, 0.06]);   // short sleeve
+    addMesh(sh, CYL, M.skin, [0, -0.2, 0], [0.034, 0.2, 0.034]);         // thin bare arms
+    const el = new THREE.Group(); el.position.y = -0.3; sh.add(el);
+    addMesh(el, CYL, M.skin, [0, -0.14, 0], [0.031, 0.28, 0.031]);
+    const hand = new THREE.Group(); hand.position.y = -0.3; el.add(hand);
+    addMesh(hand, SPH, M.skin, [0, 0, 0], [0.037, 0.05, 0.03]);
+    arms.push({ sh, el, hand });
+  }
+  const legs = [];
+  for (const sx of [-1, 1]) {
+    const hp = new THREE.Group(); hp.position.set(0.082 * sx, -0.07, 0); hips.add(hp);
+    addMesh(hp, CYL, M.pants, [0, -0.21, 0], [0.07, 0.43, 0.07]);   // loose jeans
+    const kn = new THREE.Group(); kn.position.y = -0.43; hp.add(kn);
+    addMesh(kn, CYL, M.pants, [0, -0.19, 0], [0.066, 0.4, 0.066]);
+    addMesh(kn, CYL, M.pants, [0, -0.36, 0], [0.074, 0.06, 0.074]);   // bunched over the shoes
+    addMesh(kn, B, M.shoes, [0, -0.42, 0.035], [0.11, 0.08, 0.25]);    // chunky sneakers
+    addMesh(kn, SPH, M.shoes, [0, -0.425, 0.15], [0.055, 0.04, 0.05]);
+    addMesh(kn, B, M.sole, [0, -0.455, 0.04], [0.114, 0.02, 0.27]);
+    legs.push({ hp, kn });
+  }
+  return { head, arms, legs, belly, bellyBase: [0.168, 0.16, 0.1], bellyKeep: true, bellyGrow: 0.1 };
+}
 function buildCharacter(id) {
   const M = skinMats(id), B = geo('box'), CYL = geo('cyl', () => new THREE.CylinderGeometry(1, 1, 1, 10)), rick = (SKINS[id] || {}).style === 'rick';
   const root = new THREE.Group(); root.rotation.order = 'YXZ';
   const hips = new THREE.Group(); hips.position.y = 0.95; root.add(hips);
   const spine = new THREE.Group(); spine.position.y = 0.06; hips.add(spine);
-  const { head, arms, legs, belly, bellyBase } = rick ? rickBody(M, hips, spine) : dustyBody(M, hips, spine, (SKINS[id] || {}).style === 'lippy');
+  const style = (SKINS[id] || {}).style, body = rick ? rickBody(M, hips, spine) : style === 'lippy' ? lippyBody(M, hips, spine) : dustyBody(M, hips, spine);
+  const { head, arms, legs, belly, bellyBase } = body;
   const undies = new THREE.Group(); undies.visible = false; head.add(undies);   // Adam's Underwear, worn as a hat
   addMesh(undies, SPH, M.undies, [0, 0.2, -0.01], [0.135, 0.095, 0.14]);
   addMesh(undies, CYL, M.band, [0, 0.14, -0.01], [0.138, 0.028, 0.142]);
@@ -1821,6 +1900,7 @@ function buildCharacter(id) {
   }
   addMesh(glasses, B, M.frames, [0, 0.118, 0.12], [0.03, 0.006, 0.006]);
   if (rick) { undies.position.set(0, 0.05, -0.01); undies.scale.setScalar(1.14); glasses.position.set(0, 0.013, 0.008); glasses.scale.set(1.15, 1, 1); }
+  if (style === 'lippy') { undies.position.set(0, 0.03, -0.02); glasses.position.set(0, 0.016, 0.006); }   // shades over his own glasses
   // whatever your free hand holds (the other one has the flashlight)
   const held = new THREE.Group(); held.position.set(0, -0.04, 0.02); arms[0].hand.add(held);
   const pm = (c, r = 0.55, mt = 0, em) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: mt, emissive: em || 0x000000 });
@@ -1838,8 +1918,8 @@ function buildCharacter(id) {
   const lens = addMesh(torch, CYL, M.lens, [0, -0.181, 0], [0.028, 0.004, 0.028]);
   const tip = new THREE.Object3D(); tip.position.y = -0.2; torch.add(tip);
   root.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
-  root.scale.setScalar(rick ? 0.95 : 0.92);
-  return { root, hips, spine, head, arms, legs, torch, tip, lens, undies, glasses, hold, belly, bellyBase, pose: {} };
+  root.scale.setScalar(rick || style === 'lippy' ? 0.95 : 0.92);
+  return { root, hips, spine, head, arms, legs, torch, tip, lens, undies, glasses, hold, belly, bellyBase, bellyKeep: !!body.bellyKeep, bellyGrow: body.bellyGrow || 0.16, pose: {} };
 }
 // Procedural animation in the style of the old Dead by Daylight survivors: stiff forward-leaning run with big
 // arm pumps, snappy turns into the direction of travel, low sneaking crouch, hands-on-knees when out of breath.
@@ -4786,7 +4866,7 @@ function updateStamina(dt, HE) {
   const running = P.sprinting && P.speedNow > 0.5;
   let drain = 0;
   if (running) drain += CFG.RUN_DRAIN;
-  drain *= HE.drain / (1 + P.endEff + cresc()) * (P.bgOn ? CFG.BG_DRAIN : 1);   // In The Background: 10% less   // a fever makes running cost more; Endurance and Crescendo make it cost less
+  drain *= HE.drain / (1 + P.endEff + cresc()) * (P.bgOn ? CFG.BG_DRAIN : 1);   // Inconspicuous: 10% less   // a fever makes running cost more; Endurance and Crescendo make it cost less
   P.consuming = drain > 0;
   if (P.consuming) {
     P.stamina = Math.max(0, P.stamina - drain * dt); P.sinceUse = 0; P.stamShowT = 0;
@@ -5996,7 +6076,7 @@ function updateOutlines(dt) {
   for (const f of W.fridges) setOutline(f.ol, ase && f === P.aseFridge);
   for (const p of W.pickups) {
     const on = !p.taken && ((head && p === P.headTape) || (P.lcTapeT > 0 && p.type === 'tape')   // Loose Cannon: every tape
-      || (P.foodTapeT > 0 && p === P.foodTape) || (P.bgOn && p.type === 'tape' && Math.hypot(p.x - P.x, p.z - P.z) < CFG.BG_TAPE_R));   // Hard Life, In The Background
+      || (P.foodTapeT > 0 && p === P.foodTape) || (P.bgOn && p.type === 'tape' && Math.hypot(p.x - P.x, p.z - P.z) < CFG.BG_TAPE_R));   // Hard Life, Inconspicuous
     setOutline(p.ol, on);
     if (p.ol.vis) {   // tapes and batteries are tiny: grow the outline with distance so it stays readable from far away
       const k = Math.max(1, Math.hypot(p.x - camera.position.x, p.z - camera.position.z) / 6), [a, b, c] = p.ol.base;
@@ -6054,11 +6134,11 @@ function perkState(id) {
     case 'hardlife': return [P.foodTapeT > 0, P.foodTapeT > 0 ? P.foodTapeT / CFG.HL_REVEAL : -1, P.belly ? String(P.belly) : '', false, false];
     case 'hardened': return [!!hardTarget() || P.hardUdT > 0, P.hardUdT > 0 ? P.hardUdT / CFG.HARD_T : -1, '', P.hardUsed && P.hardUdT <= 0, false];
     case 'background': return [!!P.bgOn, -1, '', !P.bgOn, false];
-    case 'supersurv': return [sgHonking(), -1, '', false, false];
+    case 'supersurv': { const h = sgHonking(); return [h || VP.ssT > 0, !h && VP.ssT > 0 ? VP.ssT / VCFG.SS_LINGER : -1, '', false, false]; }
     case 'fighterjet': return [W.goose && W.goose.state === 'fly', -1, '', false, false];
     case 'boobytrap': return [voicePrey().some(R => R.trapped), -1, '', false, false];
     case 'hunt': return [VP.huntT > 0, VP.huntT > 0 ? VP.huntT / VCFG.HUNT_T : -1, '', VP.woke && VP.huntT <= 0, false];
-    case 'nowhere': return [VP.nthT > 0, VP.nthT > 0 ? VP.nthT / VCFG.NTH_SHOW : -1, '', false, false];
+    case 'nowhere': return [VP.nthT > 0, VP.nthT > 0 ? VP.nthT / VCFG.NTH_SHOW : VP.nthCD > 0 ? 1 - VP.nthCD / VCFG.NTH_CD : -1, '', VP.nthT <= 0 && VP.nthCD > 0, false];
     case 'heat': return [VP.heatT > 0, VP.heatT > 0 ? VP.heatT / VCFG.HEAT_SHOW : -1, '', false, false];
     case 'portnport': return [P.portalAmmo > 0, -1, P.portalAmmo > 0 ? '1' : W.parts ? String(W.parts.filter(p => p.taken).length) : '', !!P.portalBuilt && !(P.portalAmmo > 0), false];
   }
@@ -6275,7 +6355,7 @@ function pinScene(quick) {
   state = 'pinned'; $('scr-pause').hidden = true; els.hud.hidden = true; $('touch').hidden = true; hideSpeedLines(); releaseTouches();
   for (const k in keys) keys[k] = false;
   clearTrap(); P.pinned = true; P.sprinting = false; P.vx = P.vz = 0; P.searching = null;
-  Object.assign(PIN, { on: true, t: 0, res: null, endT: 0, qte: false, snapT: 0, kick: 0, quick: !!quick });
+  Object.assign(PIN, { on: true, t: 0, res: null, endT: 0, qte: false, snapT: 0, kick: 0, quick: !!quick, wind: 1.35 - (vperk('fighterjet') ? VCFG.JET_PIN : 0) });
   DUSTY.root.visible = false; JS.group.visible = true; JS.neck.visible = true; HANDS.visible = true; jumpLights(true);
   AU.slam(P.x, P.z); emitDust(P.x, P.z, 22);
   els.flashFx.style.transition = 'none'; els.flashFx.style.background = '#fff'; els.flashFx.style.opacity = 0.6;
@@ -6311,7 +6391,8 @@ function updatePinScene(dt) {
   const prog = PIN.res === true ? 1 : QTE.on && QTE.kind === 'spam' ? QTE.shown : 0;
   PIN.kick = Math.max(0, PIN.kick - dt * 6);
   let lunge = PIN.res === null ? Math.pow(Math.max(0, Math.sin(t * 4.3)), 3) * (1 - prog * 0.55) : 0;   // sharp lunges at your face
-  if (PIN.quick && PIN.res === null) lunge = t < 1.35 ? -0.9 * clamp((t - 0.4) / 0.9, 0, 1) : 0.6;   // rears back, then comes at you
+  const wind = PIN.wind ?? 1.35;   // Fighter Jet: 1 s sooner
+  if (PIN.quick && PIN.res === null) lunge = t < wind ? -0.9 * clamp((t - wind + 0.95) / 0.9, 0, 1) : 0.6;   // rears back, then comes at you
   const ea = away * away;
   JS.group.position.set(Math.sin(t * 2.3) * 0.025 + rr(-0.008, 0.008), lerp(1.6, 0.1, come) + ea * 0.9, lerp(-1.6, lerp(-0.98, -1.42, prog) - PIN.kick * 0.1 + lunge * 0.24, come) - ea * 1.6);
   JS.group.rotation.set(0.12 + lunge * 0.14 - ea * 0.9 + rr(-0.02, 0.02), Math.sin(t * 3.1) * 0.13 * (1 - away), Math.sin(t * 2.6) * 0.09 + ea * 0.6);   // beak pointed at you, thrashing
@@ -6328,12 +6409,12 @@ function updatePinScene(dt) {
   updateSmoke(dt);   // the dust from the slam
   aura.intensity = 3.2 * (Math.random() < 0.15 ? 0.4 : 1);
   camera.updateMatrixWorld(); aura.position.set(0, 0.5, -0.2); camera.localToWorld(aura.position);
-  if (PIN.quick && !PIN.qte && t >= 1.35) {   // a person is playing it: it rears back, then strikes; one quick, well-timed shove
+  if (PIN.quick && !PIN.qte && t >= wind) {   // a person is playing it: it rears back, then strikes; one quick, well-timed shove
     PIN.qte = true; skillCheck({ dur: 0.9, size: 0.2, hint: isMobile() ? 'Shove it off: tap in the white' : 'Shove it off: Space in the white' }, ok => pinResult(ok));
   }
   if (!PIN.quick && !PIN.qte && t >= 0.5) {
     PIN.qte = true; const m = isMobile();
-    startQTE('spam', { want: m ? 'tap' : 'Q', need: CFG.PIN_PRESSES, dur: CFG.PIN_TIME, hint: m ? 'Tap as fast as you can' : 'Mash Q' }, ok => pinResult(ok));
+    startQTE('spam', { want: m ? 'tap' : 'Q', need: CFG.PIN_PRESSES, dur: CFG.PIN_TIME - (vperk('fighterjet') ? VCFG.JET_PIN : 0), hint: m ? 'Tap as fast as you can' : 'Mash Q' }, ok => pinResult(ok));
   }
   updateQTE(dt);
   if (PIN.res === true && t >= PIN.endT) endPinScene();
@@ -7190,7 +7271,7 @@ const sgHonking = () => !!W && W.sgeese.some(S => !S.dead && S.state === 'follow
 // how fast the played Voice moves right now, on top of its normal speed
 function voicePerkSpeed() {
   let m = 1;
-  if (vperk('supersurv') && sgHonking()) m *= VCFG.SS_SPEED;
+  if (vperk('supersurv') && (sgHonking() || VP.ssT > 0)) m *= VCFG.SS_SPEED;   // and 5 s after the honking stops
   if (VP.huntT > 0) m *= VCFG.HUNT_SPEED;
   return m;
 }
@@ -7199,7 +7280,8 @@ function voiceReveal(R, t) { if (!R || undetectable(R)) return; R.revealT = Math
 // every frame on the played Voice's screen
 function updateVoicePerks(dt) {
   if (VP.huntT > 0) VP.huntT = Math.max(0, VP.huntT - dt);
-  for (const k of ['nthT', 'heatT', 'trapT']) if (VP[k] > 0) VP[k] = Math.max(0, VP[k] - dt);
+  for (const k of ['nthT', 'nthCD', 'ssT', 'heatT', 'trapT']) if (VP[k] > 0) VP[k] = Math.max(0, VP[k] - dt);
+  if (vperk('supersurv') && sgHonking()) VP.ssT = VCFG.SS_LINGER;
   if (!VP.woke && !voiceAsleep()) {   // the hunt starts
     VP.woke = true;
     if (vperk('hunt')) {
@@ -7224,8 +7306,8 @@ function updateVoicePerks(dt) {
 }
 // Nowhere To Hide: tearing a hiding spot open shows everyone near you (the ones hiding get a mark on their spot)
 function nowhereToHide() {
-  if (!vperk('nowhere')) return;
-  const G = W.goose; VP.nthT = VCFG.NTH_SHOW;
+  if (!vperk('nowhere') || VP.nthCD > 0) return;
+  const G = W.goose; VP.nthT = VCFG.NTH_SHOW; VP.nthCD = VCFG.NTH_CD;
   for (const R of voicePrey()) {
     if (undetectable(R) || Math.hypot(R.x - G.x, R.z - G.z) > VCFG.NTH_R) continue;
     if (R.hidden) voicePing(R.hidden.x, R.hidden.z, 'hide'); else voiceReveal(R, VCFG.NTH_SHOW);
@@ -7331,11 +7413,10 @@ function eatFood() {
   P.foodTape = nearestTape(); P.foodTapeT = P.foodTape ? CFG.HL_REVEAL : 0;
   toast(`That hit the spot. ${Math.round(P.belly * CFG.HL_SPEED * 100)}% faster` + (P.foodTape ? ', and the nearest tape is showing.' : '.'), false, 2.5);
 }
-const bellyScale = n => n > 0 ? 1 + n * 0.16 : 0;
-function setBelly(C, n) {
+function setBelly(C, n) {   // Hard Life: a bit more belly per food (Lippy starts with one; the others grow one)
   if (!C.belly) return;
-  const v = n > 0; if (C.belly.visible !== v) C.belly.visible = v;
-  if (v) { const s = bellyScale(Math.min(n, 10)); C.belly.scale.set(C.bellyBase[0] * (0.85 + s * 0.15), C.bellyBase[1] * (0.85 + s * 0.15), C.bellyBase[2] * s); }
+  const v = n > 0 || C.bellyKeep; if (C.belly.visible !== v) C.belly.visible = v;
+  if (v) { const s = 1 + Math.min(n, 10) * C.bellyGrow; C.belly.scale.set(C.bellyBase[0] * (0.85 + s * 0.15), C.bellyBase[1] * (0.85 + s * 0.15), C.bellyBase[2] * s); }
 }
 // Hardened: punch out a surveillance goose that's honking at anyone, once per game
 function hardTarget() {
@@ -7366,11 +7447,11 @@ function watchSgOff() {
     S.offSeen = off;
   }
 }
-// In The Background: until The Voice chases you or a surveillance goose spots you
+// Inconspicuous: until The Voice chases you or a surveillance goose spots you
 function updateBackground() {
   const P = player; if (!P.bgOn) return;
   const sgOnMe = W.sgeese.some(S => !S.dead && S.state === 'follow' && (!MP.inGame || S.tid === MP.id));
-  if (beingChased() || sgOnMe) { P.bgOn = false; toast(sgOnMe ? 'A goose spotted you. In The Background is gone.' : 'The Voice is on you. In The Background is gone.', true, 3); }
+  if (beingChased() || sgOnMe) { P.bgOn = false; toast(sgOnMe ? 'A goose spotted you. Inconspicuous is gone.' : 'The Voice is on you. Inconspicuous is gone.', true, 3); }
 }
 function updateLippyPerks(dt) {
   const P = player;
@@ -7394,14 +7475,14 @@ const VCFG = {
   FLY_CD: 75, FLY_MAX: 14, FLY_SPEED: 7, DROP_R: 3.6,
   SEARCH_T: 1.1, SEARCH_R: 1.8, MUFFIN_R: 20, TAUNT_CD: 4, CATCH_CD: 2.2, PING_T: 2.6, WAKE: 10, AIR_SEE: 30,
   // Voice perks: Super Surveillance, Fighter Jet, Booby Trap, Hunt Em' Down, Nowhere To Hide, Heat's Gettin' To Ya?
-  SS_SPEED: 1.1, SS_BLIND: 1.15, JET_SPEED: 1.35, JET_CUE: 3, TRAP_CHANCE: 0.1, TRAP_PRESSES: 22, TRAP_HONK: 1.3,
+  SS_SPEED: 1.1, SS_BLIND: 1.15, JET_SPEED: 1.35, JET_CUE: 4, JET_PIN: 1, SS_LINGER: 5, NTH_CD: 40, TRAP_CHANCE: 0.1, TRAP_PRESSES: 22, TRAP_HONK: 1.3,
   HUNT_SHOW: 10, HUNT_T: 12.5, HUNT_SPEED: 1.1, HUNT_EXTRA: 2.5, NTH_R: 24, NTH_SHOW: 4, HEAT_AT: 100.5, HEAT_SHOW: 6,
 };
 const VP = {
   on: false, mine: false, id: null, bots: false, nBots: 3, skill: 'normal', last: 'survivor',
   fury: 1, furyWait: 0, charging: false, lungeT: 0, lungeX: 0, lungeZ: 0, missT: 0, biteCD: 0, honkCD: 0, flyCD: 0,
   searchT: 0, searchSpot: null, tauntCD: 0, tauntK: 0, pings: [], pingKey: {}, camCur: 4.8, airCam: 0, blindFx: 0, wakeAt: 0, near: null, scentT: 0, lastState: '',
-  perks: new Set(), woke: false, huntT: 0, nthT: 0, heatT: 0, trapT: 0,
+  perks: new Set(), woke: false, huntT: 0, nthT: 0, nthCD: 0, ssT: 0, heatT: 0, trapT: 0,
 };
 const VOICE_KEY = 'gooseflesh.voice.v1';
 try { const s = JSON.parse(localStorage.getItem(VOICE_KEY) || 'null'); if (s) { if ([1, 2, 3, 4].includes(s.n)) VP.nBots = s.n; if (s.skill === 'nightmare') VP.skill = 'nightmare'; } } catch (e) { /* ignore */ }
@@ -7413,7 +7494,7 @@ const TAUNTS = [['merp', 'MERP'], ['eydam', 'EYDAM!'], ['danana', 'DaNaNaNaNa'],
 const voicePrey = () => [...MP.remotes.values()].filter(r => r.alive && r.ready && !r.isVoice);
 
 function setVoiceRole(on, mine, id, bots, perks = []) {
-  Object.assign(VP, { on, mine, id, bots, perks: new Set(on ? perks : []), woke: false, huntT: 0, nthT: 0, heatT: 0, trapT: 0, fury: 1, furyWait: 0, charging: false, lungeT: 0, missT: 0, biteCD: 0, honkCD: 0, flyCD: 20, searchT: 0, searchSpot: null,
+  Object.assign(VP, { on, mine, id, bots, perks: new Set(on ? perks : []), woke: false, huntT: 0, nthT: 0, nthCD: 0, ssT: 0, heatT: 0, trapT: 0, fury: 1, furyWait: 0, charging: false, lungeT: 0, missT: 0, biteCD: 0, honkCD: 0, flyCD: 20, searchT: 0, searchSpot: null,
     tauntCD: 0, pingKey: {}, blindFx: 0, wakeAt: on ? VCFG.WAKE : 0, near: null, scentT: 0, lastState: '', airCam: 0 });
   for (const p of VP.pings) p.el.remove(); VP.pings = [];
   document.body.classList.toggle('voice', mine);
@@ -7982,7 +8063,7 @@ function startHold(k, t) { const P = player; P.holdK = k; P.holdT = t; }
 /* ================= CHARACTERS ================= */
 const CHARS = {
   dusty: { name: 'Dusty', skin: 'dusty', bio: 'The one who came looking for the tapes. Steady, quiet, ordinary.' },
-  lippy: { name: 'Lippy Pool Dick', skin: 'lippy', bio: 'Hardened by high school, fueled by snacks, and nobody ever notices him coming. Bring his perks: Hard Life, Hardened and In The Background.' },
+  lippy: { name: 'Lippy Pool Dick', skin: 'lippy', bio: 'Hardened by high school, fueled by snacks, and nobody ever notices him coming. Bring his perks: Hard Life, Hardened and Inconspicuous.' },
   rick: { name: 'Rick', skin: 'rick', bio: 'A worn-out scientist who games all night and builds gadgets out of whatever he finds. Bring his perks: Loose Cannon, The Box and Port ’n’ Port.' },
 };
 const CHAR_PREVIEW = {};
