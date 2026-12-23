@@ -991,6 +991,7 @@ const CFG = {
   EVADE_RECHARGE_TAPE: 3,
   LP_CROUCH: 3, LP_LINGER: 8,   // Low Profile
   LC_EVERY: 25, LC_CHANCE: 1 / 50, LC_CD: 100, LC_SPEED: 3, LC_SPEED_T: 10, LC_FOV: 65, LC_VITAL_T: 10, LC_TAPES_T: 10, LC_KILL_R: 0.95,   // Loose Cannon
+  BR_DRY: 50, BR_T: 8, BR_SPEED: 1.25, BR_FOV: 5, HHH_T: 6, SS_SHARE: 0.3,   // Balkan Rage, Hello Hello Hello, Shared Sight
   RAPPORT_R: 5, RAPPORT_LINGER: 15, RAPPORT_HEAT: 0.05,   // Rapport
   MUFFIN_BONUS: 1.5, BRAWLER_BONUS: 1.5, ICE_PATROL_T: 20,
   // The Voice takes to the air after 70 s without finding anyone: 30 s up in the dark, one drop attack after 8 s at the earliest
@@ -1162,6 +1163,10 @@ const ICON = {
   hardlife: '<path d="M4 3v5.5a2 2 0 0 0 4 0V3M6 3v18"/><path d="M11 6.5c4.6.4 7.5 3.2 7.5 7.3 0 2.7-1.3 4.6-3.4 5.7"/><path d="M11 21c1.6 0 3-.3 4.1-.9"/><circle cx="14.5" cy="13.5" r=".9" fill="currentColor"/>',
   hardened: '<path d="M3 14.5v-3a1.4 1.4 0 0 1 2.8 0v-1a1.4 1.4 0 0 1 2.8 0v.4a1.4 1.4 0 0 1 2.8 0v1a1.4 1.4 0 0 1 2.8 0v3.4a5 5 0 0 1-5 5H7.6A4.6 4.6 0 0 1 3 15.7z"/><path d="M5.8 11.5v2M8.6 10.9v2.4M11.4 11.3v2"/><path d="M16.5 6.5l2-2.5M18.6 9.5h3M17 3.5l.3-2"/>',
   background: '<circle cx="8.5" cy="6.5" r="2.6" stroke-dasharray="2 1.5"/><path d="M3.5 20c0-3.6 2.2-6.2 5-6.2s5 2.6 5 6.2" stroke-dasharray="2 1.5"/><rect x="14.5" y="12.5" width="7.5" height="5.2" rx=".8"/><circle cx="16.9" cy="15.1" r=".8"/><circle cx="19.6" cy="15.1" r=".8"/>',
+  balkanrage: '<path d="M8.5 21.5v-6.4l-2.6-2.3V8.6l1.8-1.4 1.6 1.6 1.7-2.2 1.7 2.2 1.5-1.6 1.6 1.4v4.2l-2.6 2.3v6.4"/><path d="M9.8 11.5l1.4.9M15.4 11.5l-1.4.9"/><path d="M4 3.5l1.6 2.2M12.6 2v2.6M21 3.5l-1.6 2.2"/><path d="M18.5 15.5h3.5v4.5h-3.5z"/>',
+  hellohello: '<path d="M4 9.5v5h3l4 3.5v-12l-4 3.5z"/><path d="M14 9.2c1 1.6 1 4 0 5.6M16.6 7.4c2 2.7 2 6.5 0 9.2M19.2 5.6c3 3.8 3 9 0 12.8"/>',
+  theomoto: '<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5l4-6.5h5l4 6.5"/><path d="M9.5 10l3 6.5h3"/><path d="M13 7h3.5l2 3.5"/><path d="M7.5 8h3"/>',
+  sharedsight: '<path d="M1.5 9.5c1.9-2.6 4.1-3.9 6.5-3.9s4.6 1.3 6.5 3.9c-1.9 2.6-4.1 3.9-6.5 3.9S3.4 12.1 1.5 9.5z"/><circle cx="8" cy="9.5" r="1.5"/><path d="M14.5 17c1.3-1.8 2.8-2.7 4.4-2.7s3.1.9 4.4 2.7c-1.3 1.8-2.8 2.7-4.4 2.7s-3.1-.9-4.4-2.7z" stroke-dasharray="1.8 1.3"/><path d="M12.5 13.5l2.6 1.4M15.1 14.9l-2.6.5"/>',
   supersurv: '<path d="M3 19.5c0-2.6 2.4-4 5.4-4H12c1.6 0 2.6-1 2.6-2.6V9"/><path d="M3 19.5h11.5c1.4 0 2.5-1.1 2.5-2.5"/><circle cx="16" cy="7.3" r="2.2"/><path d="M18.1 6.8l3 .8-3 .8"/><circle cx="15.7" cy="6.9" r=".7" fill="currentColor"/><path d="M5.5 3v5M3 5.5h5"/>',
   fighterjet: '<ellipse cx="10" cy="12" rx="4.6" ry="1.9"/><path d="M14.6 12h1.4"/><circle cx="17.8" cy="12" r="1.8"/><path d="M19.6 11.5l2.6.5-2.6.5"/><path d="M8.5 10.4L5 4.5l6.5 6M8.5 13.6L5 19.5l6.5-6"/><path d="M1 10.5h2.6M1 13.5h2.6"/>',
   boobytrap: '<path d="M3 13.5h11v7H3z"/><path d="M3 13.5l1.8-3.6h7.4l1.8 3.6"/><path d="M9.8 13.5V8.2a2.6 2.6 0 0 1 5.2 0"/><circle cx="12.4" cy="6.4" r=".7" fill="currentColor"/><path d="M15 7.6l2.6.6-2.6.6"/><path d="M20.5 3v5M20.5 10.6v.4"/>',
@@ -1172,6 +1177,7 @@ const ICON = {
   bright: '<path d="M3 21.5c0-3.8 1.8-5.6 1.8-8.5a2.6 2.6 0 0 1 5.2 0"/><circle cx="7.4" cy="12.4" r=".7" fill="currentColor"/><path d="M10 12.6l2.7.6-2.7.6"/><path d="M15.5 2.5h5v4h-5z"/><path d="M14.5 6.5h7l-1.2 2.6h-4.6z"/><path d="M15.6 11.6l-1 2.2M18 11.8v2.6M20.4 11.6l1 2.2"/>',
   silent: '<path d="M3 21.5c0-3.8 1.8-5.6 1.8-8.5a2.6 2.6 0 0 1 5.2 0"/><circle cx="7.4" cy="12.4" r=".7" fill="currentColor"/><path d="M10 12.6l2.7.6-2.7.6"/><path d="M15.6 9.6c1.1 1.4 1.1 3.4 0 4.8M18.4 7.6c2.2 2.6 2.2 6.2 0 8.8"/><path d="M14 6.5l7.6 11"/>',
   ignorance: '<path d="M3.4 17.2h5.6l-.8 4H4.2z"/><path d="M2.6 17.2a3.6 3.6 0 0 1 7.2 0"/><path d="M4.4 10.5l2.6 2.6M7 10.5l-2.6 2.6"/><path d="M13 21.5c0-3.8 1.8-5.6 1.8-8.5a2.6 2.6 0 0 1 5.2 0"/><circle cx="17.4" cy="12.4" r=".7" fill="currentColor"/><path d="M20 12.6l2.7.6-2.7.6"/>',
+  quickstart: '<path d="M2.5 20.5h6M4 17.5h5"/><path d="M8 14c3.2.4 5.6-.8 7.2-3.4"/><path d="M11 11.4L8.6 7.2l4.8 3.4"/><circle cx="17.2" cy="8.6" r="2.1"/><circle cx="17.3" cy="8.2" r=".6" fill="currentColor"/><path d="M19.2 8.2l2.7.5-2.7.6"/><path d="M15.2 9.6c-1.6 2.6-3 3.6-5 4.1"/><path d="M21 2.5v3M19.5 4h3"/>',
   critical: '<path d="M7 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z"/><path d="M9 15V8.5"/><circle cx="9" cy="16.9" r="1.6" fill="currentColor"/><path d="M17.5 4v8.5M17.5 16v.6"/>',
   muffin: '<path d="M6 13h12l-1.6 7.5H7.6z"/><path d="M4.8 13c0-4.2 3.2-7.4 7.2-7.4s7.2 3.2 7.2 7.4"/><path d="M9 15.5l.5 3M12 15.5v3M15 15.5l-.5 3"/><circle cx="9.4" cy="10.2" r="1" fill="currentColor"/><circle cx="13.2" cy="8.8" r="1" fill="currentColor"/><circle cx="15.2" cy="11.4" r="1" fill="currentColor"/>',
   ice: '<path d="M10 2.5h4v3.2h-4z"/><path d="M9.2 5.7h5.6c3 2 4.2 5.2 4.2 8.3 0 4.2-3.1 7.5-7 7.5S5 18.2 5 14c0-3.1 1.2-6.3 4.2-8.3z"/><path d="M9.4 12.6L12 11l2.6 1.6v3.2L12 17.4l-2.6-1.6zM9.4 12.6L12 14.2l2.6-1.6M12 14.2v3.2"/>',
@@ -1211,6 +1217,10 @@ const PERKS = {
     mob: "Every time you eat, your belly gets a little bigger and you're 3% faster for the rest of the run (up to 30%), and the nearest tape shows through walls for 10 seconds. Drinking a Blueberry Propel counts, and you can press and hold the muffin to eat it instead of throwing it." },
   hardened: { name: 'Hardened', owner: 'lippy', desc: "You're hardened from all your high school bullies. Once per game, when a surveillance goose is honking at you or anyone else, get close and press Crouch (C or Ctrl) to punch it: it's destroyed for good. And any time a surveillance goose gets switched off, even for a while, you see The Voice through walls and can't be tracked (Undetectable) for 6 seconds.",
     mob: "You're hardened from all your high school bullies. Once per game, when a surveillance goose is honking at you or anyone else, get close and tap Destroy (the Crouch button): it's destroyed for good. And any time a surveillance goose gets switched off, even for a while, you see The Voice through walls and can't be tracked (Undetectable) for 6 seconds." },
+  balkanrage: { name: 'Balkan Rage', owner: 'yeva', desc: "Whenever your team goes 50 seconds without finding a tape, you get 8 seconds of Vitality, 25% more speed, and the nearest tape shows through walls. Then the 50 seconds starts over." },
+  hellohello: { name: 'Hello Hello Hello', owner: 'yeva', desc: "When the run starts, you see The Voice through walls for 6 seconds." },
+  theomoto: { name: "Theo's Motorcycle", owner: 'yeva', desc: "A motorcycle is parked somewhere in the maze, and it shows through walls for the first 4 seconds. Press E next to it to get on or off. Riding: W or F to accelerate, S or C to brake (and reverse), A and D to steer, and brake while turning hard to drift. It's 2.5x faster than running but the controls answer a split second late, The Voice hears it 1.5x as far away as running, and it has 45 seconds of gas. Hit a surveillance goose at 75% of top speed or faster and it's destroyed for good. Only you can ride your motorcycle.",
+    mob: "A motorcycle is parked somewhere in the maze, and it shows through walls for the first 4 seconds. Tap Use next to it to get on or off. Riding: Gas to accelerate, Brake to slow down (and reverse), and the joystick to steer. Brake while turning hard to drift. It's 2.5x faster than running but the controls answer a split second late, The Voice hears it 1.5x as far away as running, and it has 45 seconds of gas. Hit a surveillance goose at 75% of top speed or faster and it's destroyed for good. Only you can ride your motorcycle." },
   background: { name: 'Inconspicuous', owner: 'lippy', desc: "From the start, until The Voice chases you or a surveillance goose spots you: you heat up 60% slower, your stamina comes back 25% faster, running uses 10% less of it, and tapes within 10 meters show through walls. The first chase or goose ends it for the run." },
   supersurv: { name: 'Super Surveillance', voice: true, desc: "One more surveillance goose walks the maze. Survivors need 15% longer to blind a surveillance goose with their flashlight. While any surveillance goose is honking at someone, and for 5 seconds after it stops, you're 10% faster." },
   fighterjet: { name: 'Fighter Jet', voice: true, desc: "You fly 35% faster. The sound that warns survivors you've taken off plays 5 seconds late (and not at all if you're already coming down). When you drop on someone, you strike 1 second sooner, so they have 1 second less to get ready to shove you off." },
@@ -1223,6 +1233,8 @@ const PERKS = {
   bright: { name: 'Brightness Boost', voice: true, desc: "For every survivor with their flashlight on right now: Charge drains 8% slower, builds back 8% faster, and surveillance geese move 8% faster. It stacks with each survivor." },
   silent: { name: 'Silent But Deadly', voice: true, desc: "For the first 70 seconds of the run, survivors can't hear you coming: no footsteps, no voice lines, no Lullaby (the music box that plays and the red edge that shows when you're near), and surveillance geese are silent unless they're honking at that survivor. When the 70 seconds are up, every survivor sees you through walls for 5 seconds." },
   ignorance: { name: 'Intentional Ignorance', voice: true, desc: "The first time each survivor tries to distract you (a blueberry muffin or The Box), you ignore it completely and get Vitality for 3 seconds: Charge doesn't run out." },
+  quickstart: { name: 'Quick Start', voice: true, desc: "You start the run already in the air and awake. That first flight is 35% shorter and you fly 10% slower during it, and survivors get no warning sound that you're up there. Later flights are normal." },
+  sharedsight: { name: 'Shared Sight', desc: "Whenever something shows through walls for you (The Voice, a tape, a surveillance goose, a fridge, anything), your teammates see it too, for 30% as long. Does nothing in single player." },
   critical: { name: 'Critical Condition', desc: "At 102°F or hotter, fridges cool you twice as fast, and you see The Voice through walls while you cool down." },
 };
 const LOADOUT_ITEMS = {
@@ -1670,12 +1682,13 @@ function buildGooseRig() {
 const SKINS = {
   dusty: { name: 'Dusty', skin: 0xc8916c, hair: 0x4a2e1d, jacket: 0x7a5d3f, trim: 0x54402c, shirt: 0x6d7a5a, pants: 0x2c3746, shoes: 0x2a1e15 },
   lippy: { name: 'Lippy', style: 'lippy', stripes: true, skin: 0xdcae96, hair: 0xa09b92, jacket: 0xffffff, trim: 0xad9a84, shirt: 0xad9a84, pants: 0x35436c, shoes: 0xd9d2c3 },
+  yeva: { name: 'Yeva', style: 'yeva', skin: 0xe0b394, hair: 0x2b1a12, jacket: 0x1d1b1c, trim: 0x2f2b2b, shirt: 0x7d1f2c, pants: 0x232733, shoes: 0x2b1d15, lips: 0x9a4a4f },
   rick: { name: 'Rick', style: 'rick', skin: 0xe6d8c3, hair: 0x162a6a, jacket: 0xd6d4cc, trim: 0xadaba3, shirt: 0x2a2a31, pants: 0x3b3d45, shoes: 0x121214, tired: 0xa08d7b },
 };
 // who you play as (Characters screen)
 const CHAR_KEY = 'gooseflesh.char.v1';
 const CHAR = { id: 'dusty' };
-try { const c = localStorage.getItem(CHAR_KEY); if (c === 'rick' || c === 'fenwick') CHAR.id = 'rick'; else if (c === 'lippy') CHAR.id = 'lippy'; } catch (e) { /* ignore */ }
+try { const c = localStorage.getItem(CHAR_KEY); if (c === 'rick' || c === 'fenwick') CHAR.id = 'rick'; else if (c === 'lippy' || c === 'yeva') CHAR.id = c; } catch (e) { /* ignore */ }
 const SKIN_MATS = {};
 // Lippy's polo: tan with navy and maroon stripes (the colour on top is his slot colour in a room)
 let POLO_TEX = null;
@@ -1699,7 +1712,7 @@ function skinMats(id) {
     lens: new THREE.MeshBasicMaterial({ color: 0x55524a }),
     undies: m(0xf0efe8), band: m(0x2f5fd0), frames: new THREE.MeshStandardMaterial({ color: 0x101010, roughness: 0.3 }),
     brass: new THREE.MeshStandardMaterial({ color: 0xb08d45, roughness: 0.35, metalness: 0.75 }), brow: m(S.brow ?? S.hair), tired: m(S.tired ?? S.skin),
-    belt: m(0x221b16), sole: m(0x9d988d), teeth: m(0xe4d6a8), mouth: m(0x3a1718), button: m(0xe6dfcf),
+    lips: m(S.lips ?? 0x9a4a4f), belt: m(0x221b16), sole: m(0x9d988d), teeth: m(0xe4d6a8), mouth: m(0x3a1718), button: m(0xe6dfcf),
     steel: new THREE.MeshStandardMaterial({ color: 0xbfc2c6, roughness: 0.3, metalness: 0.8 }), wire: new THREE.MeshStandardMaterial({ color: 0xa9adb3, roughness: 0.4, metalness: 0.15 }),
     headset: new THREE.MeshStandardMaterial({ color: 0x1b1b20, roughness: 0.45, metalness: 0.3 }), glow: new THREE.MeshBasicMaterial({ color: 0x3dff86 }),
     shades: new THREE.MeshBasicMaterial({ color: 0x5fe0ff, transparent: true, opacity: 0.55 }),
@@ -1747,6 +1760,75 @@ function dustyBody(M, hips, spine) {
     legs.push({ hp, kn });
   }
   return { head, arms, legs, belly, bellyBase: [0.17, 0.17, 0.1] };
+}
+// Yeva: a cropped black leather biker jacket open over a dark red top, slim black jeans, ankle boots,
+// long dark hair up in a high ponytail, small silver hoops
+function yevaBody(M, hips, spine) {
+  const B = geo('box'), CYL = geo('cyl', () => new THREE.CylinderGeometry(1, 1, 1, 10)), RING = geo('ring', () => new THREE.TorusGeometry(0.027, 0.006, 6, 14));
+  addMesh(hips, B, M.pants, [0, -0.02, 0], [0.31, 0.2, 0.19]);
+  addMesh(hips, B, M.belt, [0, 0.072, 0], [0.315, 0.035, 0.195]);
+  addMesh(hips, B, M.steel, [0, 0.072, 0.099], [0.036, 0.026, 0.008]);
+  addMesh(spine, B, M.shirt, [0, 0.15, 0.005], [0.26, 0.24, 0.165]);    // the top: narrow at the waist
+  addMesh(spine, B, M.shirt, [0, 0.36, 0.005], [0.3, 0.24, 0.18]);
+  const belly = addMesh(spine, SPH, M.shirt, [0, 0.19, 0.08], [0.15, 0.15, 0.09]); belly.visible = false;   // Hard Life
+  // the jacket: back, sides, two open front panels, a waistband, wide lapels and a zip down one side
+  addMesh(spine, B, M.jacket, [0, 0.29, -0.075], [0.34, 0.47, 0.05]);
+  for (const sx of [-1, 1]) {
+    addMesh(spine, B, M.jacket, [0.135 * sx, 0.29, 0], [0.075, 0.47, 0.2]);
+    addMesh(spine, B, M.jacket, [0.1 * sx, 0.27, 0.098], [0.075, 0.43, 0.02], [0, 0.18 * sx, 0]);
+    addMesh(spine, B, M.trim, [0.085 * sx, 0.45, 0.108], [0.05, 0.13, 0.012], [0, 0.2 * sx, 0.45 * sx]);   // lapels
+    addMesh(spine, SPH, M.steel, [0.1 * sx, 0.2, 0.11], [0.008, 0.008, 0.005]);                             // snaps
+  }
+  addMesh(spine, B, M.steel, [0.066, 0.27, 0.11], [0.006, 0.4, 0.006]);   // zip
+  addMesh(spine, B, M.trim, [0, 0.065, 0], [0.35, 0.05, 0.215]);         // waistband (cropped at the hip)
+  addMesh(spine, B, M.jacket, [0, 0.5, -0.01], [0.36, 0.07, 0.2]);       // shoulders
+  addMesh(spine, CYL, M.skin, [0, 0.57, 0], [0.042, 0.08, 0.042]);
+  const head = new THREE.Group(); head.position.set(0, 0.62, 0.01); spine.add(head);
+  addMesh(head, SPH, M.skin, [0, 0.1, 0], [0.095, 0.12, 0.104]);
+  addMesh(head, SPH, M.skin, [0, 0.05, 0.03], [0.07, 0.06, 0.07]);    // a narrower jaw
+  // hair: pulled back, a swept fringe, longer at the sides, and a high ponytail that swings
+  addMesh(head, SPH, M.hair, [0, 0.155, -0.015], [0.103, 0.09, 0.112]);
+  addMesh(head, SPH, M.hair, [0, 0.11, -0.06], [0.098, 0.1, 0.07]);
+  addMesh(head, SPH, M.hair, [0.025, 0.2, 0.07], [0.08, 0.03, 0.045], [0.2, 0, -0.25]);
+  for (const sx of [-1, 1]) addMesh(head, SPH, M.hair, [0.088 * sx, 0.12, -0.01], [0.024, 0.07, 0.07]);
+  const tail = new THREE.Group(); tail.position.set(0, 0.2, -0.1); tail.rotation.x = 0.35; head.add(tail);
+  addMesh(tail, CYL, M.trim, [0, 0, 0], [0.026, 0.02, 0.026]);   // the tie
+  for (const [y, z, r] of [[-0.05, -0.012, 0.036], [-0.12, -0.022, 0.034], [-0.19, -0.026, 0.028], [-0.25, -0.024, 0.02]]) addMesh(tail, SPH, M.hair, [0, y, z], [r, 0.06, r]);
+  for (const sx of [-1, 1]) {
+    addMesh(head, SPH, M.skin, [0.096 * sx, 0.09, -0.005], [0.018, 0.03, 0.018]);   // ears
+    addMesh(head, RING, M.steel, [0.1 * sx, 0.055, 0.005], [0.45, 0.45, 0.45], [0, Math.PI / 2, 0]);   // hoops
+    addMesh(head, geo('eyeY', () => new THREE.SphereGeometry(0.015, 8, 6)), M.eye, [0.036 * sx, 0.117, 0.093]);
+    addMesh(head, B, M.hair, [0.042 * sx, 0.127, 0.098], [0.03, 0.005, 0.006], [0, 0, -0.25 * sx]);   // lashes, flicked out
+    addMesh(head, B, M.hair, [0.037 * sx, 0.148, 0.1], [0.036, 0.006, 0.007], [0, 0, -0.13 * sx]);    // arched brows
+  }
+  addMesh(head, B, M.skin, [0, 0.096, 0.104], [0.017, 0.032, 0.02]);   // nose
+  addMesh(head, B, M.lips, [0, 0.061, 0.098], [0.036, 0.011, 0.01]);
+  addMesh(head, B, M.lips, [0, 0.053, 0.096], [0.03, 0.009, 0.01]);
+  const arms = [];
+  for (const sx of [-1, 1]) {
+    const sh = new THREE.Group(); sh.position.set(0.2 * sx, 0.46, 0); spine.add(sh);
+    addMesh(sh, CYL, M.jacket, [0, -0.15, 0], [0.052, 0.3, 0.052]);
+    const el = new THREE.Group(); el.position.y = -0.3; sh.add(el);
+    addMesh(el, CYL, M.jacket, [0, -0.13, 0], [0.045, 0.27, 0.045]);
+    addMesh(el, CYL, M.trim, [0, -0.255, 0], [0.047, 0.03, 0.047]);
+    addMesh(el, CYL, M.steel, [0.03, -0.2, 0.02], [0.004, 0.09, 0.004]);   // sleeve zips
+    const hand = new THREE.Group(); hand.position.y = -0.3; el.add(hand);
+    addMesh(hand, SPH, M.skin, [0, 0, 0], [0.038, 0.05, 0.03]);
+    arms.push({ sh, el, hand });
+  }
+  const legs = [];
+  for (const sx of [-1, 1]) {
+    const hp = new THREE.Group(); hp.position.set(0.085 * sx, -0.07, 0); hips.add(hp);
+    addMesh(hp, CYL, M.pants, [0, -0.21, 0], [0.067, 0.43, 0.067]);
+    const kn = new THREE.Group(); kn.position.y = -0.43; hp.add(kn);
+    addMesh(kn, CYL, M.pants, [0, -0.17, 0], [0.056, 0.36, 0.056]);
+    addMesh(kn, CYL, M.shoes, [0, -0.34, 0.005], [0.063, 0.15, 0.063]);   // ankle boots
+    addMesh(kn, B, M.shoes, [0, -0.42, 0.04], [0.092, 0.07, 0.22]);
+    addMesh(kn, B, M.belt, [0, -0.455, 0.04], [0.095, 0.022, 0.23]);
+    addMesh(kn, B, M.belt, [0, -0.44, -0.06], [0.08, 0.05, 0.05]);          // heel
+    legs.push({ hp, kn });
+  }
+  return { head, arms, legs, belly, bellyBase: [0.15, 0.15, 0.09], tail };
 }
 // Rick: tall, thin and a little hunched, big head, spiky dark blue hair and a unibrow, a long open lab coat over a tee,
 // tired eyes, and a gaming headset round his neck
@@ -1895,7 +1977,7 @@ function buildCharacter(id) {
   const root = new THREE.Group(); root.rotation.order = 'YXZ';
   const hips = new THREE.Group(); hips.position.y = 0.95; root.add(hips);
   const spine = new THREE.Group(); spine.position.y = 0.06; hips.add(spine);
-  const style = (SKINS[id] || {}).style, body = rick ? rickBody(M, hips, spine) : style === 'lippy' ? lippyBody(M, hips, spine) : dustyBody(M, hips, spine);
+  const style = (SKINS[id] || {}).style, body = rick ? rickBody(M, hips, spine) : style === 'lippy' ? lippyBody(M, hips, spine) : style === 'yeva' ? yevaBody(M, hips, spine) : dustyBody(M, hips, spine);
   const { head, arms, legs, belly, bellyBase } = body;
   const undies = new THREE.Group(); undies.visible = false; head.add(undies);   // Adam's Underwear, worn as a hat
   addMesh(undies, SPH, M.undies, [0, 0.2, -0.01], [0.135, 0.095, 0.14]);
@@ -1909,6 +1991,7 @@ function buildCharacter(id) {
   addMesh(glasses, B, M.frames, [0, 0.118, 0.12], [0.03, 0.006, 0.006]);
   if (rick) { undies.position.set(0, 0.05, -0.01); undies.scale.setScalar(1.14); glasses.position.set(0, 0.013, 0.008); glasses.scale.set(1.15, 1, 1); }
   if (style === 'lippy') { undies.position.set(0, 0.03, -0.02); glasses.position.set(0, 0.016, 0.006); }   // shades over his own glasses
+  if (style === 'yeva') { undies.position.set(0, -0.005, 0); glasses.position.set(0, 0.003, -0.012); }
   // whatever your free hand holds (the other one has the flashlight)
   const held = new THREE.Group(); held.position.set(0, -0.04, 0.02); arms[0].hand.add(held);
   const pm = (c, r = 0.55, mt = 0, em) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: mt, emissive: em || 0x000000 });
@@ -1926,8 +2009,8 @@ function buildCharacter(id) {
   const lens = addMesh(torch, CYL, M.lens, [0, -0.181, 0], [0.028, 0.004, 0.028]);
   const tip = new THREE.Object3D(); tip.position.y = -0.2; torch.add(tip);
   root.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
-  root.scale.setScalar(rick || style === 'lippy' ? 0.95 : 0.92);
-  return { root, hips, spine, head, arms, legs, torch, tip, lens, undies, glasses, hold, belly, bellyBase, bellyKeep: !!body.bellyKeep, bellyGrow: body.bellyGrow || 0.16, pose: {} };
+  root.scale.setScalar(rick || style === 'lippy' ? 0.95 : style === 'yeva' ? 0.9 : 0.92);
+  return { root, hips, spine, head, arms, legs, torch, tip, lens, undies, glasses, hold, belly, bellyBase, tail: body.tail || null, bellyKeep: !!body.bellyKeep, bellyGrow: body.bellyGrow || 0.16, pose: {} };
 }
 // Procedural animation in the style of the old Dead by Daylight survivors: stiff forward-leaning run with big
 // arm pumps, snappy turns into the direction of travel, low sneaking crouch, hands-on-knees when out of breath.
@@ -1947,6 +2030,7 @@ function animateCharacter(C, dt, o) {
     spineX = 0.75; headX = -0.55; hipY = 0.88; thL = thR = -0.35; knL = knR = 0.4; shL = shR = -0.55; elL = elR = -0.25;
   }
   if (o.searching) { spineX = 0.5; hipY = 0.7; thL = thR = -0.8; knL = knR = 1.3; shL = -1.2 + Math.sin(o.t * 13) * 0.3; shR = -1.2 + Math.cos(o.t * 11) * 0.3; elL = elR = -0.4; }
+  if (o.ride) { spineX = 0.34; headX = -0.28 - o.aimPitch * 0.25; hipY = 0.8; bob = 0; thL = thR = -1.42; knL = knR = 1.5; shL = shR = -1.12; elL = elR = -0.32; rollL = rollR = 0.16; }   // on the motorcycle
   if (o.flash && !o.searching) { shR = -Math.PI / 2 - o.aimPitch - spineX; elR = -0.12; rollR = 0.12; }   // flashlight aimed where you look
   if (o.hold === 'propel') { shL = -2.45; elL = -1.75; rollL = -0.4; headX -= 0.3; }   // drinking
   else if (o.hold === 'ice') { shL = -2.15; elL = -2.15; rollL = -0.6; }   // pressed to the side of the neck
@@ -1963,6 +2047,7 @@ function animateCharacter(C, dt, o) {
   set('elL', C.arms[0].el, 'x', elL); set('elR', C.arms[1].el, 'x', elR);
   set('thL', C.legs[0].hp, 'x', thL); set('thR', C.legs[1].hp, 'x', thR);
   set('knL', C.legs[0].kn, 'x', knL); set('knR', C.legs[1].kn, 'x', knR);
+  if (C.tail) { set('tlX', C.tail, 'x', 0.35 + 0.55 * Math.min(mv, 1) * (o.run ? 1.3 : 1) + Math.sin(g * 2) * 0.1 * mv - spineX * 0.6); set('tlZ', C.tail, 'z', sn * 0.16 * mv - clamp(o.turnRate * 0.03, -0.3, 0.3)); }   // ponytail swings
 }
 let DUSTY = buildCharacter(SKINS[CHAR.id] ? CHAR.id : 'dusty'); DUSTY.root.visible = false;
 function setCharacter(id) {
@@ -3596,7 +3681,7 @@ function resetPlayer() {
     breathB: 0.1, breathT: 1.2, breathOut: false, breathPh: 0,
     temp: CFG.TEMP_START, tempRiseT: rr(3, 5), tempPauseT: 0, heatT: 0, cooling: false, heatMsg: 0,
     face: 0, turnRate: 0, searching: null, searchT: 0, searchDur: 0, propelT: 0, undiesT: 0, glassesT: 0, iceLeft: 0, iceOn: false, iceCooling: false,
-    cantSeeCD: 0, fakeOl: false, olSeen: false,
+    cantSeeCD: 0, fakeOl: false, olSeen: false, riding: false, bikeShowT: 0, rageT: 0, rageDry: 0, rageSeen: 0, rageTape: null, ssVoiceT: 0,
     battery: CFG.BATTERY_MAX, flashOn: false, flick: 1, flickT: 0, expo: 1, tapes: 0, lightDead: false, flickerT: 0, blinkT: 0,
     ax: center(1), az: center(1), linger: 0, stepAcc: 0, bob: 0, target: null, hbT: 0, fov: 72, stamGhost: 1, ghostHold: 0,
     // perks chosen in the loadout, and their timers
@@ -3654,7 +3739,8 @@ function newGame(seed) {
   for (const L of [...OL_FADING]) hideOutline(L);
   hideOutline(GOOSE_OL); hideOutline(FAKE.ol); for (const R of SG_RIGS) hideOutline(R.ol);
   resetPlayer(); resetGoose(); spawnSurveillance(); addFires(); setNightmareLook(NM.on);
-  clearHelpers(); clearPortals(); clearScratches(); spawnParts(); SKS.on = false;
+  clearHelpers(); clearPortals(); clearScratches(); spawnParts(); spawnBike(); SSE.clear(); SKS.on = false;
+  if (hasPerk('hellohello')) player.voiceRevealT = Math.max(player.voiceRevealT, CFG.HHH_T);   // Hello Hello Hello: The Voice, through walls, from the start
   if (hasPerk('headstart')) {   // the nearest tape (by walking distance) is outlined for the first seconds
     const d = bfs(1, 1), near = (list, fx, fz) => {
       let best = null, bd = 1e9;
@@ -3722,7 +3808,7 @@ function startPlaying() {
 function beginNewRun() {
   if (MP.active) { backToRoom(); return; }
   AU.init(); countPerkUse(); guardBack(); VP.last = 'survivor'; setVoiceRole(false, false, null, false); clearRemotes();
-  setRunMode(NM.mode === 'nightmare'); applyDifficulty(1); skinMats('dusty').jacket.color.setHex(SKINS.dusty.jacket); skinMats('rick').shirt.color.setHex(SKINS.rick.shirt); skinMats('lippy').jacket.color.setHex(SKINS.lippy.jacket);
+  setRunMode(NM.mode === 'nightmare'); applyDifficulty(1); skinMats('dusty').jacket.color.setHex(SKINS.dusty.jacket); skinMats('rick').shirt.color.setHex(SKINS.rick.shirt); skinMats('lippy').jacket.color.setHex(SKINS.lippy.jacket); skinMats('yeva').shirt.color.setHex(SKINS.yeva.shirt);
   newGame();
   startPlaying();
   touch.run = false;
@@ -3748,6 +3834,7 @@ function resumeGame() {
 
 function caught() {
   trace('caught state=' + state);
+  if (player.riding) dismountBike(true);
   if (state !== 'playing' && !(MP.inGame && state === 'paused')) return;
   clearTrap(); state = 'caught'; player.alive = false; $('scr-pause').hidden = true;
   if (player.hidden) { player.hidden = null; els.hide.hidden = true; }
@@ -3823,6 +3910,11 @@ addEventListener('keydown', e => {
     keys[e.code] = true;
     if (e.repeat || (QTE.on && e.code !== 'Escape')) return;   // a quick-time event owns the keys (Q mashing must not throw muffins)
     if (VP.mine) { if (e.code === 'Escape' && (fallbackLook || isMobile())) pauseGame(); else voiceKey(e.code); return; }
+    if (player.riding) {   // on the motorcycle: F is the gas and C the brake (held), E gets off
+      if (e.code === 'KeyE') interact(); else if (e.code === 'KeyM') MAP.el.classList.toggle('big'); else if (e.code === 'Escape' && (fallbackLook || isMobile())) pauseGame();
+      else if (/^Digit[1-4]$|^KeyQ$|^KeyR$/.test(e.code)) toast('Get off the motorcycle first.', false, 1.4);
+      return;
+    }
     if (e.code === 'KeyF') toggleFlash();
     else if (e.code === 'KeyE') interact();
     else if (e.code === 'KeyQ') itemDown('muffin');
@@ -3850,7 +3942,7 @@ let dragging = false, skipMoves = 0;
 canvas.addEventListener('mousedown', e => {
   dragging = true;
   if (state === 'playing' && VP.mine && e.button === 0 && !isMobile() && (locked || fallbackLook)) { voiceBite(); return; }
-  if (state === 'playing' && !VP.mine && e.button === 0 && player.portalAmmo > 0 && !player.hidden && !isMobile() && (locked || fallbackLook)) { firePortal(); return; }   // Port 'n' Port
+  if (state === 'playing' && !VP.mine && e.button === 0 && player.portalAmmo > 0 && !player.hidden && !player.riding && !isMobile() && (locked || fallbackLook)) { firePortal(); return; }   // Port 'n' Port
   if (state === 'playing' && e.button === 0 && player.hidden && player.target && player.target.kind === 'knob' && (locked || fallbackLook)) { interact(); return; }   // click a shower knob
   if (state === 'playing' && !isMobile() && !locked && !fallbackLook && lockEverWorked) requestLock();
 });
@@ -3861,6 +3953,7 @@ addEventListener('mousemove', e => {
   const mx = e.movementX || 0, my = e.movementY || 0;
   if (locked) { if (skipMoves > 0) { skipMoves--; return; } if (Math.abs(mx) > 250 || Math.abs(my) > 250) return; }
   const k = (locked ? 1 : 1.6) * settings.sens;
+  if (mx || my) lookT = performance.now();
   player.yaw -= mx * SENS * k;
   player.pitch = clamp(player.pitch - my * SENS * k, -1.45, 1.45);
 });
@@ -3896,7 +3989,8 @@ for (const id of ['btn-dead-menu', 'btn-win-menu', 'btn-menu-p']) $(id).addEvent
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
 
 /* ---------- touch controls ---------- */
-const touch = { joyId: null, lookId: null, jx: 0, jy: 0, bx: 0, by: 0, lx: 0, ly: 0, run: false };
+const touch = { joyId: null, lookId: null, jx: 0, jy: 0, bx: 0, by: 0, lx: 0, ly: 0, run: false, gas: false, brake: false };
+let lookT = 0;   // the last time the mouse or a finger turned the camera (the motorcycle camera swings back behind you after a moment)
 const TOUCH_SENS = 0.005, joyR = () => 56 * settings.tb;   // the joystick's reach scales with the buttons
 const touchEl = $('touch'), joyBase = $('joy-base'), joyKnob = $('joy-knob');
 const TB = { light: $('tb-light'), crouch: $('tb-crouch'), run: $('tb-run'), use: $('tb-use'), yell: $('tb-yell'), fly: $('tb-fly'), taunt: $('tb-taunt'), box: $('tb-box'), fire: $('tb-fire') };
@@ -3923,14 +4017,16 @@ touchEl.addEventListener('pointermove', e => {
     const dx = e.clientX - touch.lx, dy = e.clientY - touch.ly; touch.lx = e.clientX; touch.ly = e.clientY;
     if (state !== 'playing') return;
     const k = TOUCH_SENS * settings.sens;
+    if (dx || dy) lookT = performance.now();
     player.yaw -= dx * k; player.pitch = clamp(player.pitch - dy * k, -1.35, 1.35);
   }
 });
 const endPtr = e => { if (e.pointerId === touch.joyId) resetJoy(); if (e.pointerId === touch.lookId) touch.lookId = null; };
 ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => touchEl.addEventListener(ev, endPtr));
 const onTap = (el, fn) => el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (state === 'playing') fn(); });
-onTap(TB.light, () => VP.mine ? voiceHonk() : toggleFlash());
-onTap(TB.crouch, () => VP.mine ? voiceSearch() : toggleCrouch());
+onTap(TB.light, () => VP.mine ? voiceHonk() : player.riding ? (touch.gas = true) : toggleFlash());
+onTap(TB.crouch, () => VP.mine ? voiceSearch() : player.riding ? (touch.brake = true) : toggleCrouch());
+for (const [el, k] of [[TB.light, 'gas'], [TB.crouch, 'brake']]) for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(ev, () => { touch[k] = false; });   // the motorcycle's Gas and Brake are held
 onTap(TB.yell, yell);
 onTap(TB.use, () => VP.mine ? voiceBite() : interact());
 onTap(TB.fly, () => voiceFly());
@@ -3997,7 +4093,8 @@ const PERK_TAGS = {
 const PERK_TAG_LIST = ['Speed', 'Vitality', 'Stamina', 'Temperature', 'Stealth', 'Sight', 'Scotopia', 'Flashlight', 'Items', 'Team', 'Combat'];
 Object.assign(PERK_TAGS, { hardlife: ['Items', 'Speed', 'Sight'], hardened: ['Combat', 'Stealth', 'Sight'], background: ['Stamina', 'Sight', 'Temperature'],
   supersurv: ['Geese', 'Speed'], fighterjet: ['Flight', 'Speed'], boobytrap: ['Geese', 'Tracking'], hunt: ['Tracking', 'Speed', 'Vitality'], nowhere: ['Tracking'], heat: ['Tracking', 'Temperature'],
-  cantsee: ['Deception'], bright: ['Flashlight', 'Geese', 'Vitality'], silent: ['Stealth', 'Geese', 'Tracking'], ignorance: ['Distraction', 'Vitality'] });
+  cantsee: ['Deception'], bright: ['Flashlight', 'Geese', 'Vitality'], silent: ['Stealth', 'Geese', 'Tracking'], ignorance: ['Distraction', 'Vitality'],
+  balkanrage: ['Speed', 'Vitality', 'Sight'], hellohello: ['Sight'], theomoto: ['Speed', 'Combat', 'Items'], sharedsight: ['Sight', 'Team'], quickstart: ['Flight', 'Stealth', 'Speed'] });
 const VPERK_TAG_LIST = ['Tracking', 'Speed', 'Geese', 'Flight', 'Vitality', 'Temperature', 'Stealth', 'Deception', 'Flashlight', 'Distraction'];
 // how many runs each perk has been brought into (for Most used / Least used)
 const PERK_USE_KEY = 'gooseflesh.perkuse.v1';
@@ -4284,6 +4381,7 @@ function interact() {
   }
   if (P.searching) return;
   if (!tgt) return;
+  if (tgt.kind === 'bike') { if (P.riding) dismountBike(); else if (BIKE && BIKE.gas > 0) mountBike(); else AU.click(); return; }
   if (tgt.kind === 'pickup') {
     const p = tgt.p;
     if (p.type === 'battery' && !wantsBattery()) { toast("Your flashlight's already full."); return; }
@@ -4371,6 +4469,7 @@ function giveItem(kind) {
 function useItem(kind) {
   const P = player;
   if (state !== 'playing') return;
+  if (P.riding) { toast('Get off the motorcycle first.', false, 1.4); return; }
   if (kind === 'ice') {   // starts a new pack, or pauses and resumes the one in use
     if (P.iceLeft > 0) { P.iceOn = !P.iceOn; AU.paper(); return; }
     if (!INV.ice) return;
@@ -4517,7 +4616,7 @@ function updateItems(dt) {
 // perk timers, and what each perk is pointing at right now
 function updatePerks(dt) {
   const P = player;
-  for (const k of ['aseT', 'headT', 'evadeSpeedT', 'evadeHideT', 'flickerT', 'blinkT', 'lbRevealT', 'endCD', 'scavBuffT', 'rapportT', 'scentHideT', 'coldBoostT', 'graceT', 'cleanseT', 'strikeT', 'icePatrolT', 'pinVitalT', 'lpOdorT', 'lcCD', 'lcSpeedT', 'lcVitalT', 'lcTapeT', 'strikeVitalT', 'scotoT', 'yellUdT', 'buildCD', 'voiceRevealT', 'holdT', 'cantSeeCD']) if (P[k] > 0) P[k] = Math.max(0, P[k] - dt);
+  for (const k of ['aseT', 'headT', 'evadeSpeedT', 'evadeHideT', 'flickerT', 'blinkT', 'lbRevealT', 'endCD', 'scavBuffT', 'rapportT', 'scentHideT', 'coldBoostT', 'graceT', 'cleanseT', 'strikeT', 'icePatrolT', 'pinVitalT', 'lpOdorT', 'lcCD', 'lcSpeedT', 'lcVitalT', 'lcTapeT', 'strikeVitalT', 'scotoT', 'yellUdT', 'buildCD', 'voiceRevealT', 'holdT', 'cantSeeCD', 'rageT', 'bikeShowT']) if (P[k] > 0) P[k] = Math.max(0, P[k] - dt);
   if (P.evadePending && P.evadeSpeedT <= 0 && P.evadeHideT <= 0) {   // Evasive Maneuvers is over: stamina empties and stays empty
     P.evadePending = false; P.stamina = 0; P.exhausted = true; P.stamLockT = CFG.EVADE_LOCK; P.sprinting = false; touch.run = false;
   }
@@ -4541,6 +4640,11 @@ function updatePerks(dt) {
     P.lcRollT += CFG.LC_EVERY;
     if (P.lcCD <= 0 && Math.random() < CFG.LC_CHANCE) looseCannon();
   }
+  // Balkan Rage: 50 s without the team finding a tape
+  if (hasPerk('balkanrage') && P.alive !== false) {
+    if (P.tapes !== P.rageSeen) { P.rageSeen = P.tapes; P.rageDry = 0; }
+    else if ((P.rageDry += dt) >= CFG.BR_DRY) { P.rageDry = 0; balkanRage(); }
+  }
   // The Box: a second use once the team has 4 tapes
   if (hasPerk('thebox') && !P.boxSecond && P.tapes >= 4) { P.boxSecond = true; P.boxUses = Math.min(2, P.boxUses + 1); toast('The Box: one more use.', false, 2.5); }
   // a muffin leaves your hand at the end of the throw
@@ -4549,6 +4653,13 @@ function updatePerks(dt) {
   if (hasPerk('evasive') && !P.evadeRearmed && P.tapes >= Math.ceil(CFG.EVADE_RECHARGE_TAPE * CFG.TAPES / BASE_CFG.TAPES) && !P.evadePending && P.evadeSpeedT <= 0 && P.evadeHideT <= 0 && P.stamLockT <= 0) {
     P.evadeRearmed = true; P.evadeUsed = false;
   }
+}
+function balkanRage() {
+  const P = player, d = bfs(tileOf(P.x), tileOf(P.z));
+  let best = null, bd = 1e9;
+  for (const p of W.pickups) { if (p.taken || p.type !== 'tape') continue; const v = d[tileOf(p.z) * W.N + tileOf(p.x)]; if (v >= 0 && v < bd) { bd = v; best = p; } }
+  P.rageT = CFG.BR_T; P.rageTape = best;
+  toast('Balkan Rage!' + (best ? ' The nearest tape is outlined.' : ''), false, 2.5); AU.sting();
 }
 function looseCannon() {
   const P = player;
@@ -4562,7 +4673,7 @@ const isOdorless = P => P === player ? P.scentHideT > 0 || P.lpOdorT > 0 : P.sce
 // Nightmare: up close, The Voice smells you through Odorless
 const smellsThrough = P => NM.on && !!(W && W.goose) && Math.hypot(W.goose.x - P.x, W.goose.z - P.z) < CFG.NM_SMELL_R;
 const propelTime = () => CFG.PROPEL_TIME + (hasPerk('brawler') ? CFG.BRAWLER_BONUS : 0);   // Blueberry Brawler
-const hasVitality = () => player.strikeVitalT > 0 || player.pinVitalT > 0 || player.propelT > 0 || player.headT > 0 || player.lcVitalT > 0 || player.scavBuffT > 0 || player.rapportT > 0;
+const hasVitality = () => player.rageT > 0 || player.strikeVitalT > 0 || player.pinVitalT > 0 || player.propelT > 0 || player.headT > 0 || player.lcVitalT > 0 || player.scavBuffT > 0 || player.rapportT > 0;
 function startEvasive() {
   const P = player; P.evadeUsed = true; P.evadePending = true;
   P.evadeSpeedT = CFG.EVADE_SPEED_T; P.evadeHideT = CFG.EVADE_HIDE_T;
@@ -4580,8 +4691,15 @@ function findInteract() {
     if (P.hidden.type === 'shower') { const kb = aimedKnob(P.hidden.shower); if (kb) return kb; }
     return { kind: 'leave', label: P.hidden.type === 'bed' ? 'Crawl out' : 'Step out' };
   }
+  if (P.riding) {   // on the motorcycle: grab what you pull up next to, otherwise get off
+    let best = null, bestD = 2;
+    for (const p of W.pickups) { if (p.taken) continue; const d = Math.hypot(p.x - P.x, p.z - P.z); if (d < bestD) { bestD = d; best = { kind: 'pickup', p, label: p.type === 'tape' ? 'Pick up the tape' : 'Take the battery' }; } }
+    for (const p of W.parts || []) { if (p.taken) continue; const d = Math.hypot(p.x - P.x, p.z - P.z); if (d < bestD) { bestD = d; best = { kind: 'part', p, label: `Pick up the portal gun ${p.name}` }; } }
+    return best || { kind: 'bike', label: 'Get off the motorcycle' };
+  }
   const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw);
   let best = null, bestD = 1e9;
+  if (BIKE && Math.hypot(BIKE.x - P.x, BIKE.z - P.z) < BCFG.MOUNT_R) { bestD = Math.hypot(BIKE.x - P.x, BIKE.z - P.z) + 0.6; best = { kind: 'bike', label: BIKE.gas > 0 ? "Ride Theo's motorcycle" : "Theo's motorcycle is out of gas" }; }
   for (const p of W.pickups) {
     if (p.taken) continue;
     const dx = p.x - P.x, dz = p.z - P.z, d = Math.hypot(dx, dz); if (d > 1.9) continue;
@@ -4653,7 +4771,8 @@ function updatePlayer(dt) {
     const k = 1 - Math.exp(-dt * 12); P.yaw += angDiff(P.yaw, wantYaw) * k; P.pitch += (wantPitch - P.pitch) * k;
     P.vx = P.vz = 0; P.speedNow = 0; for (const c of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'ShiftRight']) keys[c] = false; touch.jx = touch.jy = 0; touch.run = false;
   }
-  if (P.hidden) {
+  if (P.riding) rideBike(dt);   // Theo's Motorcycle
+  else if (P.hidden) {
     const s = P.hidden, d = angDiff(s.viewYaw, P.yaw);
     P.yaw = s.viewYaw + clamp(d, -s.yawLim, s.yawLim); P.pitch = clamp(P.pitch, -s.pitchLim, s.pitchLim);
     P.speedNow = 0;
@@ -4678,6 +4797,7 @@ function updatePlayer(dt) {
     if (P.headT > 0) mult *= CFG.HEAD_SPEED;
     if (P.coldBoostT > 0) mult *= 1 + P.coldBoost;   // cold shower
     if (P.lcSpeedT > 0) mult *= CFG.LC_SPEED;   // Loose Cannon
+    if (P.rageT > 0) mult *= CFG.BR_SPEED;   // Balkan Rage
     if (P.scavBuffT > 0) mult *= CFG.SCAV_SPEED;   // Scavenger, after a search
     if (P.belly > 0 && hasPerk('hardlife')) mult *= 1 + CFG.HL_SPEED * P.belly;   // Hard Life
     mult *= 1 + cresc();
@@ -4735,7 +4855,7 @@ function updatePlayer(dt) {
   // linger / scent
   if (undetectable(P) || (isOdorless(P) && !smellsThrough(P)) || Math.hypot(P.x - P.ax, P.z - P.az) > CFG.LINGER_RADIUS) { P.ax = P.x; P.az = P.z; P.linger = 0; } else P.linger += dt;
   // eye height (used for sight lines and hiding), then the camera
-  const targetEye = P.hidden ? P.hidden.eye : (P.crouch ? CFG.CROUCH_EYE : CFG.STAND_EYE);
+  const targetEye = P.hidden ? P.hidden.eye : P.riding ? 1.3 : (P.crouch ? CFG.CROUCH_EYE : CFG.STAND_EYE);
   P.eye += (targetEye - P.eye) * (1 - Math.exp(-dt * 10));
   shakeAmt = Math.max(0, shakeAmt - dt * 0.08);
   const sh = shakeAmt, dis = FX.distort;
@@ -4758,13 +4878,15 @@ function updatePlayer(dt) {
     EAR.set(P.x, P.eye, P.z);
   }
   aura.position.set(EAR.x, EAR.y + 0.25, EAR.z);
-  const haste = CFG.PROPEL_FOV * clamp(P.propelT / 0.5, 0, 1) + CFG.EVADE_FOV * clamp(P.evadeSpeedT / 0.5, 0, 1) + CFG.LC_FOV * clamp(P.lcSpeedT / 0.5, 0, 1);   // Propel, Evasive Maneuvers, Loose Cannon
+  const haste = CFG.PROPEL_FOV * clamp(P.propelT / 0.5, 0, 1) + CFG.EVADE_FOV * clamp(P.evadeSpeedT / 0.5, 0, 1) + CFG.LC_FOV * clamp(P.lcSpeedT / 0.5, 0, 1)   // Propel, Evasive Maneuvers, Loose Cannon
+    + CFG.BR_FOV * clamp(P.rageT / 0.5, 0, 1) + (P.riding ? 16 * clamp((P.speedNow - bikeMax() * 0.35) / (bikeMax() * 0.65), 0, 1) : 0);   // Balkan Rage, the motorcycle
   const wantFov = (fp ? 72 : 74) + (P.sprinting && P.speedNow > 2 ? 5 : 0) + haste + dis * 3.5 * Math.sin(gameTime * 1.13);
   P.fov += (wantFov - P.fov) * (1 - Math.exp(-dt * 6));
   if (Math.abs(camera.fov - P.fov) > 0.01) { camera.fov = P.fov; camera.updateProjectionMatrix(); }
   DUSTY.root.visible = !fp && CAM.cur > 0.6;
   DUSTY.root.position.set(P.x, 0, P.z); DUSTY.root.rotation.set(0, P.face, 0);
-  animateCharacter(DUSTY, dt, {
+  if (P.riding) seatRider(DUSTY.root, BIKE); else DUSTY.root.rotation.order = 'XYZ';
+  animateCharacter(DUSTY, dt, { ride: !!P.riding,
     phase: P.bob * 0.5, speed: P.speedNow, run: P.sprinting && P.speedNow > 2, crouch: P.crouch, aimPitch: FL.pitch, flash: P.flashOn,
     exhausted: P.stamina / CFG.STAMINA_MAX <= CFG.LOW_STAMINA, searching: !!P.searching || !!P.building, breathPh: P.breathPh, breathB: P.breathB, turnRate: P.turnRate, t: gameTime,
     hold: playerHold(), holdT: P.holdT,
@@ -4786,7 +4908,7 @@ function camBlocked(x, y, z) {
 }
 function updateCamera3P(dt, sh, dis) {
   const P = player, k = 1 - Math.exp(-dt * 8);
-  CAM.h += ((P.crouch ? 1.12 : 1.55) - CAM.h) * k;
+  CAM.h += ((P.riding ? 1.72 : P.crouch ? 1.12 : 1.55) - CAM.h) * k;
   const cy = P.yaw, cp = P.pitch;
   const fx = -Math.sin(cy) * Math.cos(cp), fy = Math.sin(cp), fz = -Math.cos(cy) * Math.cos(cp), rx = Math.cos(cy), rz = -Math.sin(cy);
   const side = isWallAt(P.x + rx * (CAM.side + 0.2), P.z + rz * (CAM.side + 0.2)) ? 0 : CAM.side;
@@ -4809,6 +4931,7 @@ function updateAim() {
 // the character turns quickly toward where it is moving; with the flashlight on it faces where you aim
 function updateFacing(dt) {
   const P = player;
+  if (P.riding) { P.face = BIKE.h + Math.PI; P.turnRate = 0; return; }
   let want = null;
   if (P.searching) want = Math.atan2(P.searching.x - P.x, P.searching.z - P.z);
   else if (firstPerson() || (P.flashOn && !P.hidden)) want = P.yaw + Math.PI;
@@ -4972,6 +5095,7 @@ let collapseT = 0;
 function heatstroke() {
   if (state !== 'playing' && !(MP.inGame && state === 'paused')) return;
   $('scr-pause').hidden = true; player.alive = false;
+  if (player.riding) dismountBike(true);
   state = 'collapse'; collapseT = 0;
   if (player.hidden) { player.hidden = null; els.hide.hidden = true; }
   els.hud.hidden = true; $('touch').hidden = true;
@@ -5414,12 +5538,13 @@ function startTakeoff(G) {
   else vfx('flycue', { g: 'v', x: G.x, z: G.z });   // the cue: everyone hears it get ready
 }
 function startLand(G) {   // come down on the nearest open floor
+  G.qsFlight = false;
   let bx = G.x, bz = G.z, bd = 1e9;
   for (const i of W.floors) { const x = center(i % W.N), z = center((i / W.N) | 0), d = Math.hypot(x - G.x, z - G.z); if (d < bd) { bd = d; bx = x; bz = z; } }
   G.x = bx; G.z = bz; gooseSet(G, 'land');
 }
 function startDive(G, v) {
-  gooseSet(G, 'dive'); G.pinId = v === player ? '__me' : v.id; G.diveV = v; G.y = CFG.FLY_ALT;
+  gooseSet(G, 'dive'); G.qsFlight = false; G.pinId = v === player ? '__me' : v.id; G.diveV = v; G.y = CFG.FLY_ALT;
   vfx('dive', { x: v.x, z: v.z });
   if (v === player) player.diveLookT = CFG.DIVE_TIME + 0.15; else netHost({ t: 'diving', to: v.id });   // they look up and watch it come
 }
@@ -5439,7 +5564,7 @@ function pinResolved(ok, v) {
   }
 }
 function updateFlight(G, dt) {
-  if (!AIR.has(G.state)) return false;
+  if (!AIR.has(G.state)) { G.qsFlight = false; return false; }
   if (G.cueT > 0 && (G.cueT -= dt) <= 0 && (G.state === 'takeoff' || G.state === 'fly')) vfx('flycue', { g: 'v', x: G.x, z: G.z });
   G.stateT += dt; G.sees = G.light = false; G.curSpeed = 0;
   switch (G.state) {
@@ -5450,9 +5575,9 @@ function updateFlight(G, dt) {
     case 'fly': {
       G.flyT += dt; G.y = CFG.FLY_ALT + Math.sin(gameTime * 0.9) * 0.4;
       if (G.played) {   // a person is flying it: they steer, and they choose who to drop on
-        if ((G.flapAcc += dt) > 0.85) { G.flapAcc = 0; vfx('flap', { g: 'v', x: G.x, z: G.z }); }
+        if ((G.flapAcc += dt) > 0.85) { G.flapAcc = 0; if (!G.qsFlight) vfx('flap', { g: 'v', x: G.x, z: G.z }); }   // Quick Start: the first flight is silent
         if (G.ctl && !VP.mine) { const k = 1 - Math.exp(-dt * 12); G.x += (G.ctl.x - G.x) * k; G.z += (G.ctl.z - G.z) * k; G.yaw += angDiff(G.yaw, G.ctl.yaw) * k; }
-        if (G.flyT >= VCFG.FLY_MAX) startLand(G);
+        if (G.flyT >= VCFG.FLY_MAX * (G.qsFlight ? VCFG.QS_FLY : 1)) startLand(G);
         break;
       }
       if (!G.flyTarget || Math.hypot(G.flyTarget.x - G.x, G.flyTarget.z - G.z) < 1.2) { const i = pick(W.floors); G.flyTarget = { x: center(i % W.N), z: center((i / W.N) | 0) }; }
@@ -6138,8 +6263,12 @@ function placeFake() {
 }
 // perk outlines through walls: All Seeing Eye, Headstart, Scavenger
 function updateOutlines(dt) {
-  const P = player, ase = P.aseT > 0, head = P.headT > 0;
-  const see = !voiceUp() && (ase || (P.cooling && P.critOn) || cleanseReveal() || P.lbRevealT > 0 || P.voiceRevealT > 0);   // Critical Condition: while you cool down; Deep Cleanse
+  const P = player, ase = P.aseT > 0, head = P.headT > 0, share = hasPerk('sharedsight') && MP.inGame && !VP.mine && P.alive !== false;
+  const tick = o => { if (o.ssT > 0) o.ssT = Math.max(0, o.ssT - dt); return o.ssT > 0; };   // Shared Sight from a teammate
+  if (P.ssVoiceT > 0) P.ssVoiceT = Math.max(0, P.ssVoiceT - dt);
+  const own = !voiceUp() && (ase || (P.cooling && P.critOn) || cleanseReveal() || P.lbRevealT > 0 || P.voiceRevealT > 0);   // Critical Condition: while you cool down; Deep Cleanse
+  if (share) ssEdge('v', 0, own, Math.max(P.aseT, P.lbRevealT, P.voiceRevealT));
+  const see = own || (!voiceUp() && P.ssVoiceT > 0);
   // Can't See!: the first time you see it in a while, the outline is a fake, much closer to you than it really is
   if (see && !P.olSeen && !VP.mine && vperk('cantsee') && !(P.cantSeeCD > 0)) { P.fakeOl = true; P.cantSeeCD = VCFG.CS_CD; }
   if (!see) P.fakeOl = false;
@@ -6147,11 +6276,15 @@ function updateOutlines(dt) {
   setOutline(GOOSE_OL, see && !P.fakeOl);
   setOutline(FAKE.ol, see && !!P.fakeOl);
   if (P.fakeOl || FAKE.ol.vis) placeFake();
-  for (const S of W.sgeese) setOutline(S.rig.ol, ase && !S.dead);
-  for (const f of W.fridges) setOutline(f.ol, ase && f === P.aseFridge);
-  for (const p of W.pickups) {
-    const on = !p.taken && ((head && p === P.headTape) || (P.lcTapeT > 0 && p.type === 'tape')   // Loose Cannon: every tape
-      || (P.foodTapeT > 0 && p === P.foodTape) || (P.bgOn && p.type === 'tape' && Math.hypot(p.x - P.x, p.z - P.z) < CFG.BG_TAPE_R));   // Hard Life, Inconspicuous
+  for (const S of W.sgeese) { const o = ase && !S.dead; if (share) ssEdge('s', S.id, o, P.aseT); setOutline(S.rig.ol, (o || tick(S)) && !S.dead); }
+  W.fridges.forEach((f, i) => { const o = ase && f === P.aseFridge; if (share) ssEdge('f', i, o, P.aseT); setOutline(f.ol, o || tick(f)); });
+  if (BIKE) { const o = P.bikeShowT > 0 && !P.riding; if (share) ssEdge('b', 0, o, P.bikeShowT); setOutline(BIKE.ol, o); }   // Theo's Motorcycle: the first 4 s
+  for (let i = 0; i < W.pickups.length; i++) {
+    const p = W.pickups[i], tape = p.type === 'tape';
+    const tH = head && p === P.headTape ? P.headT : 0, tL = P.lcTapeT > 0 && tape ? P.lcTapeT : 0, tF = P.foodTapeT > 0 && p === P.foodTape ? P.foodTapeT : 0, tR = P.rageT > 0 && p === P.rageTape ? P.rageT : 0;   // Headstart, Loose Cannon (every tape), Hard Life, Balkan Rage
+    const mine = !p.taken && !!(tH || tL || tF || tR || (P.bgOn && tape && Math.hypot(p.x - P.x, p.z - P.z) < CFG.BG_TAPE_R));   // Inconspicuous
+    if (share) ssEdge('p', i, mine, Math.max(tH, tL, tF, tR));
+    const on = !p.taken && (mine || tick(p));
     setOutline(p.ol, on);
     if (p.ol.vis) {   // tapes and batteries are tiny: grow the outline with distance so it stays readable from far away
       const k = Math.max(1, Math.hypot(p.x - camera.position.x, p.z - camera.position.z) / 6), [a, b, c] = p.ol.base;
@@ -6163,13 +6296,13 @@ function updateOutlines(dt) {
 const SPD = { on: false, g: null, w: 0, h: 0, t: 0 };
 function hideSpeedLines() { SPD.on = false; els.speed.classList.remove('on'); if (SPD.g) SPD.g.clearRect(0, 0, SPD.w, SPD.h); }
 function updateSpeedLines(dt) {
-  const P = player, on = P.propelT > 0 || P.evadeSpeedT > 0 || P.lcSpeedT > 0;
+  const P = player, fastBike = P.riding && P.speedNow > bikeMax() * 0.55, on = P.propelT > 0 || P.evadeSpeedT > 0 || P.lcSpeedT > 0 || P.rageT > 0 || fastBike;
   if (on !== SPD.on) { if (on) { SPD.on = true; els.speed.classList.add('on'); } else hideSpeedLines(); }
   if (!on) return;
   SPD.t -= dt; if (SPD.t > 0) return; SPD.t = 1 / 30;
   if (!SPD.g || SPD.w !== innerWidth || SPD.h !== innerHeight) { SPD.w = els.speed.width = innerWidth; SPD.h = els.speed.height = innerHeight; SPD.g = els.speed.getContext('2d'); }
   const g = SPD.g, cx = SPD.w / 2, cy = SPD.h / 2, R = Math.hypot(cx, cy), k = 0.45 + 0.55 * clamp(P.speedNow / CFG.SPRINT, 0, 1);
-  const fade = clamp(Math.max(P.propelT, P.evadeSpeedT, P.lcSpeedT) / 0.6, 0, 1);   // eases out in the last moment
+  const fade = fastBike ? clamp((P.speedNow - bikeMax() * 0.55) / (bikeMax() * 0.2), 0.35, 1) : clamp(Math.max(P.propelT, P.evadeSpeedT, P.lcSpeedT, P.rageT) / 0.6, 0, 1);   // eases out in the last moment
   const big = P.lcSpeedT > 0;   // Loose Cannon: far more lines, brighter, reaching further in
   g.clearRect(0, 0, SPD.w, SPD.h); g.lineCap = 'round';
   for (let i = 0, n = Math.round((24 + 36 * k) * (big ? 2.4 : 1)); i < n; i++) {
@@ -6209,6 +6342,11 @@ function perkState(id) {
     case 'hardlife': return [P.foodTapeT > 0, P.foodTapeT > 0 ? P.foodTapeT / CFG.HL_REVEAL : -1, P.belly ? String(P.belly) : '', false, false];
     case 'hardened': return [!!hardTarget() || P.hardUdT > 0, P.hardUdT > 0 ? P.hardUdT / CFG.HARD_T : -1, '', P.hardUsed && P.hardUdT <= 0, false];
     case 'background': return [!!P.bgOn, -1, '', !P.bgOn, false];
+    case 'balkanrage': return [P.rageT > 0, P.rageT > 0 ? P.rageT / CFG.BR_T : P.rageDry / CFG.BR_DRY, '', false, false];
+    case 'hellohello': return [gameTime < CFG.HHH_T && P.voiceRevealT > 0, gameTime < CFG.HHH_T ? 1 - gameTime / CFG.HHH_T : -1, '', gameTime >= CFG.HHH_T, false];
+    case 'theomoto': return BIKE ? [!!P.riding, BIKE.gas / BCFG.GAS, BIKE.gas > 0 ? String(Math.ceil(BIKE.gas)) : '', BIKE.gas <= 0, BIKE.gas > 0 && BIKE.gas <= BCFG.LOW_GAS] : [false, -1, '', true, false];
+    case 'sharedsight': return [SSE.size > 0, -1, '', !MP.inGame, false];
+    case 'quickstart': return [!!(W.goose && W.goose.qsFlight), -1, '', !(W.goose && W.goose.qsFlight), false];
     case 'supersurv': { const h = sgHonking(); return [h || VP.ssT > 0, !h && VP.ssT > 0 ? VP.ssT / VCFG.SS_LINGER : -1, '', false, false]; }
     case 'fighterjet': return [W.goose && W.goose.state === 'fly', -1, '', false, false];
     case 'boobytrap': return [voicePrey().some(R => R.trapped), -1, '', false, false];
@@ -6383,7 +6521,7 @@ function updateHUD(dt) {
     setClass('tbr', TB.run, 'on', touch.run);
     setClass('tbr', TB.run, 'off', P.exhausted || tq >= CFG.TEMP_MAX - 1e-6);
     const hd = !!hardTarget(), stk = hd || canStrikeNow() || P.strikeT > 0;   // Iron Nerve: while you're running it's the Strike button. Hardened: Destroy
-    setText('tbcl', TB.crouch, hd ? 'Destroy' : stk ? 'Strike' : 'Crouch');
+    setText('tbcl', TB.crouch, P.riding ? 'Brake' : hd ? 'Destroy' : stk ? 'Strike' : 'Crouch'); setText('tbll', TB.light, P.riding ? 'Gas' : 'Light');
     setClass('tbc', TB.crouch, 'on', stk ? P.strikeT > 0 : P.crouch); setClass('tbc', TB.crouch, 'strike', stk);
     setClass('tbl', TB.light, 'on', P.flashOn);
     const cagm = hasPerk('cagm'); if (hudCache.tby !== cagm) { hudCache.tby = cagm; TB.yell.hidden = !cagm; }
@@ -6431,6 +6569,7 @@ function emitDust(x, z, n) {
 function pinScene(quick) {
   if (state !== 'playing' && !(MP.inGame && state === 'paused')) return;
   const P = player;
+  if (player.riding) dismountBike(true);
   state = 'pinned'; $('scr-pause').hidden = true; els.hud.hidden = true; $('touch').hidden = true; hideSpeedLines(); releaseTouches();
   for (const k in keys) keys[k] = false;
   clearTrap(); P.pinned = true; P.sprinting = false; P.vx = P.vz = 0; P.searching = null;
@@ -6802,7 +6941,7 @@ function mpReset() {
   if (MP.mq && MP.mq.open && MP.code) for (const t of [TOPIC.h(MP.code), TOPIC.c(MP.code), TOPIC.s(MP.code, '+')]) MP.mq.unsubscribe(t);
   clearRemotes();
   Object.assign(MP, { active: false, host: false, inGame: false, joined: false, code: '', room: null, players: [], tapes: 0, spec: null });
-  applyDifficulty(1); skinMats('dusty').jacket.color.setHex(SKINS.dusty.jacket); skinMats('rick').shirt.color.setHex(SKINS.rick.shirt); skinMats('lippy').jacket.color.setHex(SKINS.lippy.jacket);
+  applyDifficulty(1); skinMats('dusty').jacket.color.setHex(SKINS.dusty.jacket); skinMats('rick').shirt.color.setHex(SKINS.rick.shirt); skinMats('lippy').jacket.color.setHex(SKINS.lippy.jacket); skinMats('yeva').shirt.color.setHex(SKINS.yeva.shirt);
 }
 function stopGameView() {
   dropQTE();
@@ -6961,7 +7100,7 @@ function beginMpRun(seed, players, voiceId, vk) {
   setRunMode(false); applyDifficulty(MP.n);
   clearRemotes();
   const me = players.find(p => p.id === MP.id); MP.slot = me ? me.slot : 0;
-  skinMats('dusty').jacket.color.set(SLOT_COLORS[MP.slot % 6]); skinMats('rick').shirt.color.set(SLOT_COLORS[MP.slot % 6]); skinMats('lippy').jacket.color.set(SLOT_COLORS[MP.slot % 6]);
+  skinMats('dusty').jacket.color.set(SLOT_COLORS[MP.slot % 6]); skinMats('rick').shirt.color.set(SLOT_COLORS[MP.slot % 6]); skinMats('lippy').jacket.color.set(SLOT_COLORS[MP.slot % 6]); skinMats('yeva').shirt.color.set(SLOT_COLORS[MP.slot % 6]);
   newGame(seed);
   for (const p of players) if (p.id !== MP.id) { const R = addRemote(p); if (p.id === voice) { R.isVoice = true; R.alive = false; } }
   if (VP.on) setupPlayedVoice();
@@ -6975,8 +7114,8 @@ function beginMpRun(seed, players, voiceId, vk) {
 
 /* ---------- other players: avatars, flashlights, name tags ---------- */
 function addRemote(p) {
-  const slot = p.slot % 6, base = p.c === 'fenwick' ? 'rick' : p.c === 'rick' || p.c === 'lippy' ? p.c : 'dusty', sid = 'mp' + (base === 'dusty' ? '' : base) + slot;   // their character, with their colour on it
-  if (!SKINS[sid]) SKINS[sid] = { ...SKINS[base], name: 'Player ' + (slot + 1), [base === 'rick' ? 'shirt' : 'jacket']: new THREE.Color(SLOT_COLORS[slot]).getHex() };
+  const slot = p.slot % 6, base = p.c === 'fenwick' ? 'rick' : p.c === 'rick' || p.c === 'lippy' || p.c === 'yeva' ? p.c : 'dusty', sid = 'mp' + (base === 'dusty' ? '' : base) + slot;   // their character, with their colour on it
+  if (!SKINS[sid]) SKINS[sid] = { ...SKINS[base], name: 'Player ' + (slot + 1), [base === 'rick' || base === 'yeva' ? 'shirt' : 'jacket']: new THREE.Color(SLOT_COLORS[slot]).getHex() };
   const C = buildCharacter(sid); C.root.visible = false; scene.add(C.root);
   const light = new THREE.SpotLight(0xfff0d4, 0, 30, 0.42, 0.45, 1.15); light.castShadow = false; scene.add(light); scene.add(light.target);
   const tag = document.createElement('div'); tag.className = 'ntag'; tag.style.color = SLOT_COLORS[slot]; tag.hidden = true;
@@ -6988,7 +7127,7 @@ function addRemote(p) {
     linger: 0, undiesT: 0, evadeHideT: 0, scentHideT: 0, dc: false, strikeOn: false, rapport: false, exhausted: false, searching: false, bob: 0, C, light, tag, tagDist, hull, ol, tagKey: '' };
   MP.remotes.set(p.id, R); return R;
 }
-function removeRemote(R) { if (R.beamMesh) { scene.remove(R.beamMesh); R.beamMesh.material.dispose(); } hideOutline(R.ol); scene.remove(R.C.root); scene.remove(R.light); scene.remove(R.light.target); R.tag.remove(); R.hull.dispose(); MP.remotes.delete(R.id); }
+function removeRemote(R) { if (R.bike) { scene.remove(R.bike.g); hideOutline(R.bike.ol); } engineKill(R.eng); if (R.beamMesh) { scene.remove(R.beamMesh); R.beamMesh.material.dispose(); } hideOutline(R.ol); scene.remove(R.C.root); scene.remove(R.light); scene.remove(R.light.target); R.tag.remove(); R.hull.dispose(); MP.remotes.delete(R.id); }
 function clearRemotes() { for (const R of [...MP.remotes.values()]) removeRemote(R); }
 function onPeerState(id, m) {
   if (!id || id === MP.id) return;
@@ -7004,6 +7143,8 @@ function onPeerState(id, m) {
   R.temp = clamp(num(m.tp, CFG.TEMP_START), 90, 110); R.trapped = !!m.bt; R.belly = clamp(num(m.bl) | 0, 0, 10);
   const v3 = a => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite) ? a : null;
   R.bo = v3(m.bo); R.bd = v3(m.bd); R.beam = R.flashOn ? v3(m.bs) : null;
+  const bk = Array.isArray(m.bk) && m.bk.length === 8 && m.bk.every(Number.isFinite) ? m.bk : null;   // their motorcycle
+  R.bk = bk ? { x: clamp(bk[0], 0, lim), z: clamp(bk[1], 0, lim), h: bk[2], ride: !!bk[3], lean: clamp(bk[4], -0.8, 0.8), v: clamp(bk[5], -5, 20), drift: !!bk[6], gas: !!bk[7] } : null;
   if (R.alive && m.a === 0) { R.alive = false; if (MP.host) checkAllDead(); }   // dead stays dead until the next game
 }
 function updateRemotes(dt) {
@@ -7015,11 +7156,13 @@ function updateRemotes(dt) {
     if (hidden !== R.hidden) { const s = hidden || R.hidden; if (s && s.door) s.openT = 0.45; R.hidden = hidden; }   // their locker door swings
     const vis = R.alive && R.ready && !R.hidden && !R.isVoice && !(VP.mine && (undetectable(R) || voiceAirborne()));   // flying, The Voice sees nobody: only scratch marks
     R.C.root.visible = vis;
+    const riding = updateRemoteBike(R, dt, vis);
     if (vis) {
       R.bob += R.speedNow * dt * (R.sprinting ? 3.2 : R.crouch ? 4.6 : 4.2);
       R.C.root.position.set(R.x, 0, R.z); R.C.root.rotation.set(0, R.face, 0);
+      if (riding) seatRider(R.C.root, R.bike); else R.C.root.rotation.order = 'XYZ';
       if (R.holdT > 0) R.holdT -= dt;
-      animateCharacter(R.C, dt, { phase: R.bob * 0.5, speed: R.speedNow, run: R.sprinting, crouch: R.crouch, aimPitch: R.ap, flash: R.flashOn,
+      animateCharacter(R.C, dt, { ride: riding, phase: R.bob * 0.5, speed: R.speedNow, run: R.sprinting, crouch: R.crouch, aimPitch: R.ap, flash: R.flashOn,
         exhausted: R.exhausted, searching: R.searching, breathPh: gameTime * 2 + R.slot, breathB: 0.3, turnRate: 0, t: gameTime, hold: R.hold || '', holdT: R.holdT || 0 });
       if (R.pinned) { R.C.root.rotation.x = -1.45; R.C.root.position.y = 0.32; }   // on their back under The Voice
       R.C.lens.material.color.setHex(R.flashOn ? 0xfff3d6 : 0x55524a);
@@ -7080,6 +7223,7 @@ function publishMyState() {
     r: P.sprinting && P.speedNow > 2 ? 1 : 0, l: on ? 1 : 0, b: r3(batFrac(P)), h: P.hidden ? W.spots.indexOf(P.hidden) : -1, a: P.alive ? 1 : 0,
     lg: r2(P.linger), u: undetectable(P) ? 1 : 0, ev: P.evadeHideT > 0 ? 1 : 0, pn: P.pinned ? 1 : 0, sh: isOdorless(P) ? 1 : 0, rp: hasPerk('rapport') ? 1 : 0, dc: P.cleanseT > 0 ? 1 : 0, sk: P.strikeT > 0 ? 1 : 0, x2: P.exhausted ? 1 : 0, sr: P.searching || P.building ? 1 : 0, hd: playerHold(), tp: r2(P.temp), bt: P.trapped ? 1 : 0, bl: P.belly | 0 };
   if (on) { m.bo = [r2(flash.position.x), r2(flash.position.y), r2(flash.position.z)]; m.bd = [r3(FL.dir.x), r3(FL.dir.y), r3(FL.dir.z)]; m.bs = beamSpot().map(r2); }
+  if (BIKE && !VP.mine) m.bk = [r2(BIKE.x), r2(BIKE.z), r3(BIKE.h), P.riding && P.alive ? 1 : 0, r3(BIKE.lean), r2(BIKE.vf), BIKE.drift ? 1 : 0, BIKE.gas > 0 ? 1 : 0];   // Theo's Motorcycle
   if (VP.mine) voiceStateMsg(m);
   pub(TOPIC.s(MP.code, MP.id), m);
 }
@@ -7174,6 +7318,7 @@ function onClientMsg(m) {
     case 'portal': if (R.alive && W.goose && Math.hypot(W.goose.x - R.x, W.goose.z - R.z) < 45) hostPortalVoice(); break;
     case 'yell': if (R.alive && !R.yelled) { R.yelled = true; hostYell(clamp(num(m.x, R.x), 0, W.N * T), clamp(num(m.z, R.z), 0, W.N * T), id); } break;
     case 'sgkill': { const S = W.sgeese[i]; if (S && !S.dead && R.alive) wreckSG(S); break; }
+    case 'ss': if (R.alive) { const k = cleanText(m.k, 2), d = clamp(num(m.d), 0, 12); ssApply(id, k, i, d); netHost({ t: 'ss', by: id, k, i, d }); } break;   // Shared Sight
     case 'trap': if (R.alive && vperk('boobytrap')) trapHonk(clamp(num(m.x), 0, W.N * T), clamp(num(m.z), 0, W.N * T), id); break;
     case 'shw': { const o = W.showers[i]; if (o && R.alive && (m.k === 'hot' || m.k === 'cold')) showerApply(o, m.k); break; }
     case 'fr': { const f = W.fridges[i]; if (f && f.open !== !!m.o) { f.open = !!m.o; AU.fridgeDoor(f.x, f.z, f.open); if (f.open && f.powered) for (let k = 0; k < 10; k++) emitSmoke(f, true); } break; }
@@ -7204,6 +7349,7 @@ function onHostMsg(m) {
   const i = num(m.i, -1) | 0;
   switch (m.t) {
     case 'w': applyWorld(m); break;
+    case 'ss': ssApply(cleanText(m.by, 16), cleanText(m.k, 2), i, clamp(num(m.d), 0, 12)); break;   // Shared Sight
     case 'take': {
       const p = W.pickups[i]; if (!p || p.taken) break;
       hidePickup(p); const n = num(m.n) | 0;
@@ -7578,7 +7724,7 @@ const VCFG = {
   FURY: 5, FURY_REGEN: 0.3, FURY_WAIT: 1.5,       // Charge: 5 s of it; refills after 1.5 s of walking
   LUNGE_T: 0.3, LUNGE_SPEED: 10, BITE_R: 2.05, BITE_COS: Math.cos(1.05), MISS_T: 1.0, BITE_CD: 0.45,
   HONK_CD: 30, HONK_R: 24, HONK_SHOW: 3.5,
-  FLY_CD: 75, FLY_MAX: 14, FLY_SPEED: 7, DROP_R: 3.6,
+  FLY_CD: 75, FLY_MAX: 14, FLY_SPEED: 7, DROP_R: 3.6, QS_FLY: 0.65, QS_SPEED: 0.9,
   SEARCH_T: 1.1, SEARCH_R: 1.8, MUFFIN_R: 20, TAUNT_CD: 4, CATCH_CD: 2.2, PING_T: 2.6, WAKE: 10, AIR_SEE: 30,
   // Voice perks: Super Surveillance, Fighter Jet, Booby Trap, Hunt Em' Down, Nowhere To Hide, Heat's Gettin' To Ya?
   SS_SPEED: 1.1, SS_BLIND: 1.15, JET_SPEED: 1.35, JET_CUE: 5, JET_PIN: 1, SS_LINGER: 5, NTH_CD: 40, TRAP_CHANCE: 0.2, TRAP_PRESSES: 40, TRAP_HONK: 1.3,
@@ -7602,6 +7748,7 @@ const voicePrey = () => [...MP.remotes.values()].filter(r => r.alive && r.ready 
 function setVoiceRole(on, mine, id, bots, perks = []) {
   Object.assign(VP, { on, mine, id, bots, perks: new Set(on ? perks : []), woke: false, huntT: 0, nthT: 0, nthCD: 0, ssT: 0, heatT: 0, trapT: 0, vitalT: 0, ignored: new Set(), sbdDone: false, fury: 1, furyWait: 0, charging: false, lungeT: 0, missT: 0, biteCD: 0, honkCD: 0, flyCD: 20, searchT: 0, searchSpot: null,
     tauntCD: 0, pingKey: {}, blindFx: 0, wakeAt: on ? VCFG.WAKE : 0, near: null, scentT: 0, lastState: '', airCam: 0 });
+  if (on && VP.perks.has('quickstart')) VP.wakeAt = 0;   // Quick Start: awake from the first second
   for (const p of VP.pings) p.el.remove(); VP.pings = [];
   document.body.classList.toggle('voice', mine);
   $('vhud').hidden = !mine; VRING.visible = false;
@@ -7612,6 +7759,10 @@ function setVoiceRole(on, mine, id, bots, perks = []) {
 // after newGame(): The Voice is a person this run
 function setupPlayedVoice() {
   const G = W.goose; G.played = true; gooseSet(G, 'patrol'); G.target = null; G.waitT = 1e9; G.honkT = 1e9; G.merpT = 1e9; G.vx = G.vz = 0;
+  if (VP.perks.has('quickstart')) {   // Quick Start: already up in the dark, with no warning sound; this flight is shorter and slower
+    gooseSet(G, 'fly'); G.y = CFG.FLY_ALT; G.flyT = 0; G.flapAcc = 0; G.qsFlight = true; G.sees = G.light = false;
+    VP.flyCD = VCFG.FLY_CD + VCFG.FLY_MAX * VCFG.QS_FLY;   // the usual wait for the next flight, counted from this one's end
+  }
   if (!VP.mine) return;
   const P = player; P.alive = false; P.flashOn = false; P.hidden = null; flash.intensity = 0; DUSTY.root.visible = false;
   P.yaw = G.yaw + Math.PI; P.pitch = -0.12;   // the camera starts behind its head
@@ -7674,6 +7825,7 @@ function voiceTaunt(k) {
 // every frame while I'm The Voice: move it, aim, charge, lunge, search, fly; the camera; the screen
 function updateVoicePlayer(dt) {
   const G = W.goose, P = player;
+  if (G.qsFlight && G.state !== 'fly') G.qsFlight = false;   // Quick Start's flight is over
   updateVoicePerks(dt);
   const turn = (keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0), tilt = (keys.ArrowUp ? 1 : 0) - (keys.ArrowDown ? 1 : 0);
   P.yaw += turn * 2.3 * dt; P.pitch = clamp(P.pitch + tilt * 1.6 * dt, -0.9, 0.55);
@@ -7693,7 +7845,7 @@ function updateVoicePlayer(dt) {
   else if ((VP.furyWait -= dt) <= 0) VP.fury = Math.min(1, VP.fury + VCFG.FURY_REGEN * (1 + VCFG.BB_STEP * lit) * dt);
   let vx = 0, vz = 0;
   if (free && air) {   // flying: straight over the walls
-    const sp = VCFG.FLY_SPEED * (vperk('fighterjet') ? VCFG.JET_SPEED : 1) * voicePerkSpeed() * analog; vx = (fx * iz + rx * ix) * sp; vz = (fz * iz + rz * ix) * sp;
+    const sp = VCFG.FLY_SPEED * (vperk('fighterjet') ? VCFG.JET_SPEED : 1) * (G.qsFlight ? VCFG.QS_SPEED : 1) * voicePerkSpeed() * analog; vx = (fx * iz + rx * ix) * sp; vz = (fz * iz + rz * ix) * sp;
   } else if (free && VP.searchT > 0) {   // tearing a hiding spot open
     VP.searchT -= dt;
     if (VP.searchT <= 0) { const s = VP.searchSpot; VP.searchSpot = null; if (s) { s.openT = 0.6; voiceAct('search', { i: W.spots.indexOf(s) }); nowhereToHide(); } }
@@ -7970,7 +8122,7 @@ function spawnBots(n) {
   clearRemotes();
   const names = shuffle(BOT_NAMES.slice()), sk = BOT_SKILL[VP.skill] || BOT_SKILL.normal;
   for (let i = 0; i < n; i++) {
-    const R = addRemote({ id: 'bot' + i, name: names[i], slot: i, c: ['dusty', 'dusty', 'rick', 'lippy'][Math.floor(Math.random() * 4)] });
+    const R = addRemote({ id: 'bot' + i, name: names[i], slot: i, c: ['dusty', 'dusty', 'rick', 'lippy', 'yeva'][Math.floor(Math.random() * 5)] });
     const off = [[0, 0], [0.8, 0], [-0.8, 0], [0, 0.8]][i % 4];
     R.x = R.nx = center(1) + off[0]; R.z = R.nz = center(1) + off[1]; R.ready = true; R.alive = true; collide(R, CFG.PLAYER_R); R.nx = R.x; R.nz = R.z;
     R.bot = { sk, mode: 'seek', goal: null, path: null, pathI: 0, repathT: 0, pathGoal: -1, stam: CFG.STAMINA_MAX, exh: false, sees: false, sawT: 99, senseT: rr(0, 0.15),
@@ -8173,6 +8325,7 @@ function startHold(k, t) { const P = player; P.holdK = k; P.holdT = t; }
 const CHARS = {
   dusty: { name: 'Dusty', skin: 'dusty', bio: 'The one who came looking for the tapes. Steady, quiet, ordinary.' },
   lippy: { name: 'Lippy Pool Dick', skin: 'lippy', bio: 'Hardened by high school, fueled by snacks, and nobody ever notices him coming. Bring his perks: Hard Life, Hardened and Inconspicuous.' },
+  yeva: { name: 'Yeva Snitviker', skin: 'yeva', bio: "She's the first, and most certainly won't be the last. Bring her perks: Balkan Rage, Hello Hello Hello and Theo's Motorcycle." },
   rick: { name: 'Rick', skin: 'rick', bio: 'A worn-out scientist who games all night and builds gadgets out of whatever he finds. Bring his perks: Loose Cannon, The Box and Port ’n’ Port.' },
 };
 const CHAR_PREVIEW = {};
@@ -8300,6 +8453,7 @@ function beingChased() {
   return (G.state === 'chase' || G.state === 'alert') && (!MP.inGame || G.tid === MP.id) && d < 26;
 }
 function useBox() {
+  if (player.riding) return;
   const P = player, G = W.goose;
   if (!hasPerk('thebox') || state !== 'playing' || P.alive === false) return;
   if (P.hidden) { toast("Not from in here."); return; }
@@ -8340,6 +8494,273 @@ function spawnParts() {
     glow.position.set(x, 0.22, z); glow.scale.setScalar(0.9); W.group.add(glow);
     W.parts.push({ kind, name: PART_INFO[kind], x, z, mesh, glow, taken: false, ph: rr(0, 6.28), hl: 0 });
   });
+}
+/* ---------- Theo's Motorcycle (Yeva's perk): a motorcycle parked in the maze that only its owner can ride ---------- */
+const BCFG = { SPEED: 2.5, ACCEL: 8.5, BRAKE: 15, REVERSE: 3.2, REV_ACCEL: 4.5, COAST: 1.7, STEER: 2.75, GRIP: 9, DRIFT_GRIP: 1.7, DRIFT_TURN: 2.1, DRIFT_BRAKE: 0.18,
+  DELAY: 0.12, GAS: 45, LOW_GAS: 10, NOISE: 1.5, KILL: 0.75, SHOW: 4, R: 0.42, MOUNT_R: 1.7, BOOST: 1.8, ALIGN: 0.32 };
+const bikeMax = () => CFG.SPRINT * BCFG.SPEED;   // 2.5x running speed
+let BIKE = null;
+let BIKE_MATS = null;
+function buildBikeMesh() {
+  if (!BIKE_MATS) {
+    const m = (c, r, mt) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: mt });
+    BIKE_MATS = { body: m(0x7d1717, 0.32, 0.35), frame: m(0x1c1d20, 0.5, 0.5), chrome: m(0xb7bac0, 0.22, 0.9), tire: m(0x151515, 0.92, 0), seat: m(0x241c17, 0.75, 0),
+      lamp: new THREE.MeshStandardMaterial({ color: 0xfff3d6, emissive: 0xfff0c8, emissiveIntensity: 1 }), tail: new THREE.MeshStandardMaterial({ color: 0x5a0a0a, emissive: 0xff2a1a, emissiveIntensity: 0.7 }) };
+  }
+  const M = BIKE_MATS, B = geo('box'), CYL = geo('cyl', () => new THREE.CylinderGeometry(1, 1, 1, 10)), TIRE = geo('bikeTire', () => new THREE.TorusGeometry(0.25, 0.075, 8, 20));
+  const g = new THREE.Group(), lean = new THREE.Group(); g.add(lean);
+  const wheels = [];
+  for (const z of [0.68, -0.66]) {   // spoked wheels that spin with the speed
+    const w = new THREE.Group(); w.position.set(0, 0.325, z); lean.add(w);
+    addMesh(w, TIRE, M.tire, [0, 0, 0], [1, 1, 1], [0, Math.PI / 2, 0]);
+    addMesh(w, CYL, M.chrome, [0, 0, 0], [0.06, 0.12, 0.06], [0, 0, Math.PI / 2]);
+    for (let k = 0; k < 3; k++) addMesh(w, B, M.chrome, [0, 0, 0], [0.016, 0.44, 0.016], [k * Math.PI / 3, 0, 0], false);
+    wheels.push(w);
+  }
+  for (const sx of [-1, 1]) {
+    addMesh(lean, CYL, M.chrome, [0.075 * sx, 0.66, 0.59], [0.024, 0.7, 0.024], [-0.27, 0, 0]);   // front fork
+    addMesh(lean, B, M.frame, [0.1 * sx, 0.35, -0.36], [0.03, 0.045, 0.6]);                       // swingarm
+    addMesh(lean, B, M.chrome, [0.17 * sx, 0.36, -0.04], [0.1, 0.02, 0.03]);                       // footpegs
+    addMesh(lean, B, M.frame, [0.3 * sx, 1.0, 0.47], [0.08, 0.04, 0.04]);                          // grips
+    addMesh(lean, CYL, M.chrome, [0.22 * sx, 1.1, 0.44], [0.008, 0.14, 0.008], [0, 0, 0.3 * sx]);   // mirror stalks
+    addMesh(lean, SPH, M.chrome, [0.26 * sx, 1.17, 0.44], [0.04, 0.028, 0.012]);
+  }
+  addMesh(lean, B, M.chrome, [0, 1.0, 0.47], [0.54, 0.026, 0.026]);    // handlebar
+  addMesh(lean, CYL, M.frame, [0, 0.88, 0.6], [0.09, 0.07, 0.09], [Math.PI / 2, 0, 0]);   // headlight
+  addMesh(lean, CYL, M.lamp, [0, 0.88, 0.64], [0.075, 0.012, 0.075], [Math.PI / 2, 0, 0], false);
+  addMesh(lean, B, M.body, [0, 0.4, 0.68], [0.1, 0.03, 0.34], [-0.35, 0, 0]);   // front fender
+  addMesh(lean, B, M.frame, [0, 0.66, 0.34], [0.06, 0.62, 0.06], [-0.5, 0, 0]);   // down tube
+  addMesh(lean, B, M.frame, [0, 0.8, -0.05], [0.06, 0.06, 0.82], [0.08, 0, 0]);    // backbone
+  addMesh(lean, B, M.body, [0, 0.84, 0.2], [0.28, 0.18, 0.42], [0.1, 0, 0]);       // tank
+  addMesh(lean, SPH, M.body, [0, 0.92, 0.2], [0.15, 0.08, 0.22]);
+  addMesh(lean, B, M.chrome, [0, 0.96, 0.24], [0.06, 0.012, 0.06]);              // fuel cap
+  addMesh(lean, B, M.seat, [0, 0.78, -0.24], [0.26, 0.08, 0.5], [-0.06, 0, 0]);   // seat
+  addMesh(lean, B, M.body, [0, 0.72, -0.62], [0.2, 0.04, 0.32], [0.3, 0, 0]);     // rear fender
+  addMesh(lean, B, M.tail, [0, 0.69, -0.79], [0.1, 0.04, 0.025], null, false);    // tail light
+  addMesh(lean, B, M.frame, [0, 0.47, 0.04], [0.24, 0.26, 0.36]);                 // engine
+  for (const [z, r] of [[0.14, 0.5], [-0.06, -0.5]]) addMesh(lean, CYL, M.chrome, [0, 0.64, z], [0.07, 0.16, 0.07], [r, 0, 0]);   // the twin cylinders
+  addMesh(lean, CYL, M.chrome, [0.16, 0.36, -0.38], [0.04, 0.62, 0.04], [Math.PI / 2 - 0.08, 0, 0]);   // exhaust
+  addMesh(lean, CYL, M.frame, [0.16, 0.38, -0.7], [0.046, 0.04, 0.046], [Math.PI / 2, 0, 0]);
+  return { g, body: lean, wheels, spin: 0 };
+}
+// pick a straight stretch of corridor far from the start, facing along it
+function spawnBike() {
+  if (BIKE) { engineKill(BIKE.eng); scene.remove(BIKE.lamp); scene.remove(BIKE.lamp.target); }
+  BIKE = null;
+  if (!hasPerk('theomoto')) return;
+  const N = W.N, sd = W.startDist, straight = i => { const o = openDirs(i); return (o.includes(0) && o.includes(1)) || (o.includes(2) && o.includes(3)); };
+  let cands = W.floors.filter(i => !W.avoid[i] && !W.used[i] && straight(i) && (!sd || sd[i] >= 9));
+  if (!cands.length) cands = W.floors.filter(i => !W.avoid[i] && (!sd || sd[i] >= 6));
+  const i = cands.length ? pick(cands) : pick(W.floors), run = k => { let n = 0; const [dx, dz] = DIRS[k]; while (n < 40 && !isWallTile(i % N + dx * (n + 1), ((i / N) | 0) + dz * (n + 1))) n++; return n; };
+  const od = openDirs(i), d = DIRS[od.length ? od.reduce((a, k) => run(k) > run(a) ? k : a, od[0]) : 0];   // facing down the longer way
+  const mesh = buildBikeMesh(), B = { x: center(i % N), z: center((i / N) | 0), h: camYawFor(d[0], d[1]), vx: 0, vz: 0, vf: 0, steer: 0, lean: 0, gas: BCFG.GAS, drift: 0, driftT: 0,
+    q: [], inp: { t: 0, b: 0, s: 0 }, noiseT: 0, smokeT: 0, bumpCD: 0, lowMsg: false, used: false, told: false, eng: null, ...mesh };
+  B.g.position.set(B.x, 0, B.z); B.g.rotation.y = B.h + Math.PI; W.group.add(B.g);
+  B.ol = addOutline(B.g, []);
+  B.lamp = new THREE.SpotLight(0xfff0d0, 0, 28, 0.5, 0.55, 1.2); B.lamp.castShadow = false; scene.add(B.lamp); scene.add(B.lamp.target);   // the headlight (made now, so turning it on later doesn't stall the game)
+  BIKE = B; player.bikeShowT = BCFG.SHOW;
+}
+// a rider sits on the seat and leans with the motorcycle
+function seatRider(root, B) {
+  const fx = -Math.sin(B.h), fz = -Math.cos(B.h);
+  root.position.set(B.g.position.x - fx * 0.12, 0, B.g.position.z - fz * 0.12);
+  root.rotation.order = 'YXZ'; root.rotation.set(0, B.h + Math.PI, B.lean * 0.9);
+}
+function placeBike(B, dt, v) {
+  B.g.position.set(B.x, 0, B.z); B.g.rotation.y = B.h + Math.PI; B.body.rotation.z = B.lean;
+  B.spin += v * dt / 0.325; for (const w of B.wheels) w.rotation.x = B.spin;
+}
+function bikeInput() {
+  const jx = touch.jx || 0, jy = touch.jy || 0;
+  let t = keys.KeyW || keys.KeyF || touch.gas ? 1 : 0, b = keys.KeyS || keys.KeyC || keys.ControlLeft || keys.ControlRight || touch.brake ? 1 : 0, st = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+  if (!st && Math.abs(jx) > 0.12) st = clamp(jx * 1.3, -1, 1);   // the stick steers; pushed forward it's gas, pulled back it's the brake
+  if (!t && jy < -0.3) t = clamp(-jy * 1.25, 0, 1);
+  if (!b && jy > 0.5) b = 1;
+  return { t, b, s: st };
+}
+function mountBike() {
+  const P = player, B = BIKE; if (!B || P.riding || B.gas <= 0 || P.trapped || P.pinned) return;
+  if (P.searching) cancelSearch();
+  P.crouch = false; P.riding = true; P.bikeShowT = 0; P.x = B.x; P.z = B.z; P.vx = P.vz = 0; P.yaw = B.h; lookT = 0;
+  Object.assign(B, { vx: 0, vz: 0, vf: 0, steer: 0, drift: 0, q: [], inp: { t: 0, b: 0, s: 0 }, used: true });
+  touch.gas = touch.brake = false; touch.run = false;
+  if (!B.eng) B.eng = engineMake(false);
+  bikeKick();
+  if (!B.told) { B.told = true; toast(isMobile() ? 'Gas and Brake are where Light and Crouch were, and the stick steers. Brake while turning hard to drift. Use gets you off.' : 'W or F: gas. S or C: brake. A and D: steer. Brake while turning hard to drift. E: get off.', false, 5); }
+}
+function dismountBike(forced) {
+  const P = player, B = BIKE; if (!P.riding) return;
+  P.riding = false; CAM.dist = 2.8; touch.gas = touch.brake = false;
+  const rx = Math.cos(B.h), rz = -Math.sin(B.h), fx = -Math.sin(B.h), fz = -Math.cos(B.h);
+  for (const [ox, oz] of [[rx * 0.85, rz * 0.85], [-rx * 0.85, -rz * 0.85], [-fx * 1.2, -fz * 1.2], [fx * 1.2, fz * 1.2], [0, 0]]) {   // step off to the side, wherever there's room
+    const x = B.x + ox, z = B.z + oz; if (!isWallAt(x, z) && !wallsBetween(B.x, B.z, x, z)) { P.x = x; P.z = z; break; }
+  }
+  const t = { x: P.x, z: P.z }; collide(t, CFG.PLAYER_R); P.x = t.x; P.z = t.z;
+  P.vx = P.vz = 0; P.speedNow = 0; P.face = B.h + Math.PI;
+  B.vx = B.vz = B.vf = 0; B.drift = 0; B.lean = 0; placeBike(B, 0, 0); B.lamp.intensity = 0;
+  DUSTY.root.rotation.order = 'XYZ';
+  if (!forced) AU.click();
+}
+function rideBike(dt) {
+  const P = player, B = BIKE, MAX = bikeMax();
+  if (!B || P.trapped || P.pinned || P.diveLookT > 0 || P.alive === false || P.hidden) { dismountBike(true); return; }
+  // every input lands a split second late
+  B.q.push({ at: gameTime + BCFG.DELAY, ...bikeInput() });
+  while (B.q.length && B.q[0].at <= gameTime) B.inp = B.q.shift();
+  const I = B.inp, fuel = B.gas > 0, thr = fuel ? I.t : 0;
+  const fx = -Math.sin(B.h), fz = -Math.cos(B.h), rx = Math.cos(B.h), rz = -Math.sin(B.h);
+  let vf = B.vx * fx + B.vz * fz, vl = B.vx * rx + B.vz * rz;
+  // drift: brake while turning hard at speed; it lasts while you keep turning that way, and a long one ends with a little kick
+  if (!B.drift && I.b > 0 && Math.abs(I.s) > 0.45 && vf > MAX * 0.4) { B.drift = Math.sign(I.s); B.driftT = 0; }
+  if (B.drift && (Math.sign(I.s) !== B.drift || Math.abs(I.s) < 0.2 || vf < MAX * 0.22)) { if (B.driftT > 0.7 && fuel && vf > MAX * 0.3) vf = Math.min(MAX, vf + BCFG.BOOST); B.drift = 0; }
+  if (B.drift) B.driftT += dt;
+  // gas, brake, reverse, rolling to a stop
+  if (thr > 0 && vf >= -0.3) vf += BCFG.ACCEL * thr * clamp((MAX - vf) / (MAX * 0.3), 0, 1) * dt;
+  else if (thr > 0) vf = Math.min(0, vf + BCFG.BRAKE * dt);
+  if (I.b > 0) {
+    if (vf > 0.3) vf = Math.max(0, vf - BCFG.BRAKE * (B.drift ? BCFG.DRIFT_BRAKE : 1) * dt);
+    else if (!thr && fuel) vf = Math.max(-BCFG.REVERSE, vf - BCFG.REV_ACCEL * dt);
+  }
+  if (!thr && !(I.b > 0)) vf -= Math.sign(vf) * Math.min(Math.abs(vf), BCFG.COAST * dt);
+  // grip: the sideways slide bleeds off, mostly back into forward speed (less of it while drifting)
+  const keep = Math.exp(-(B.drift ? BCFG.DRIFT_GRIP : BCFG.GRIP) * dt), lost = Math.abs(vl) * (1 - keep);
+  vl *= keep; if (Math.abs(vf) > 0.5) vf += lost * (B.drift ? 0.55 : 0.9) * Math.sign(vf);
+  vf = Math.min(vf, MAX);
+  B.vx = fx * vf + rx * vl; B.vz = fz * vf + rz * vl;
+  // steering needs a little speed, is gentler flat out and sharper in a drift
+  const h0 = B.h, sp = Math.abs(vf);
+  B.steer += (I.s - B.steer) * (1 - Math.exp(-dt * 10));
+  B.h -= B.steer * BCFG.STEER * clamp(sp / 2.5, 0, 1) * (1 - 0.4 * clamp(sp / MAX, 0, 1)) * (B.drift ? BCFG.DRIFT_TURN : 1) * Math.sign(vf || 1) * dt;
+  if (Math.abs(I.s) < 0.1 && sp > 2 && !B.drift) { const a = Math.round(B.h / (Math.PI / 2)) * (Math.PI / 2), d = angDiff(B.h, a); if (Math.abs(d) < BCFG.ALIGN) B.h += d * Math.min(1, dt * 2.4); }   // lines itself up with the corridor
+  // move in small steps and slide along walls instead of stopping dead
+  const ox = B.x, oz = B.z, body = { x: B.x, z: B.z }, subs = Math.max(1, Math.ceil(Math.hypot(B.vx, B.vz) * dt / 0.15));
+  for (let k = 0; k < subs; k++) { body.x += B.vx * dt / subs; collide(body, BCFG.R); body.z += B.vz * dt / subs; collide(body, BCFG.R); }
+  const avx = (body.x - ox) / Math.max(dt, 1e-4), avz = (body.z - oz) / Math.max(dt, 1e-4), hit = Math.hypot(B.vx - avx, B.vz - avz);
+  B.bumpCD -= dt;
+  if (hit > 0.4) {
+    B.vx = avx; B.vz = avz;
+    const as = Math.hypot(avx, avz); if (as > 1 && vf > 0) B.h += angDiff(B.h, Math.atan2(-avx, -avz)) * Math.min(1, dt * 5);   // scraping a wall turns you along it
+    if (hit > 4 && B.bumpCD <= 0) { B.bumpCD = 0.4; bikeBump(body.x, body.z, clamp(hit / MAX, 0.2, 1)); shakeAmt = Math.max(shakeAmt, 0.015 * clamp(hit / 5, 0.5, 2.2)); if (hit > 7) gooseHear(body.x, body.z, CFG.NOISE_SPRINT, { kind: 'run', pri: 3, player: true, exact: true }); }
+  }
+  B.x = body.x; B.z = body.z; B.vf = B.vx * fx + B.vz * fz;
+  const speed = Math.hypot(avx, avz);
+  P.x = B.x; P.z = B.z; P.vx = avx; P.vz = avz; P.speedNow = speed; P.crouch = false;
+  // gas: burns while you're moving or on the throttle
+  if (fuel && (thr > 0 || speed > 0.5)) {
+    B.gas = Math.max(0, B.gas - dt);
+    if (B.gas <= BCFG.LOW_GAS && !B.lowMsg) { B.lowMsg = true; toast(`Low on gas: ${BCFG.LOW_GAS} seconds left.`, true, 2.5); }
+    if (B.gas <= 0) { toast("Theo's motorcycle is out of gas.", true, 3); bikeSputter(); B.drift = 0; }
+  }
+  // The Voice hears it 1.5x as far away as running
+  if ((B.noiseT -= dt) <= 0) { B.noiseT = 0.45; if (speed > 1 && B.gas > 0) gooseHear(B.x, B.z, CFG.NOISE_SPRINT * BCFG.NOISE, { kind: 'run', pri: 3, player: true, exact: true }); }
+  // run a surveillance goose down at 75% of top speed or more: gone for good
+  if (speed >= MAX * BCFG.KILL && W.sgeese) for (const S of W.sgeese) {
+    if (!S.dead && S.rig.root.visible && Math.hypot(S.x - B.x, S.z - B.z) < 1.0) { if (MP.inGame && !MP.host) netClient({ t: 'sgkill', i: S.id }); wreckSG(S); shakeAmt = Math.max(shakeAmt, 0.04); }
+  }
+  // lean into turns, spin the wheels, smoke from the back tyre while drifting or braking hard
+  const yawRate = angDiff(h0, B.h) / Math.max(dt, 1e-4);
+  B.lean += (clamp(-yawRate * speed * 0.035, -0.55, 0.55) - B.lean) * (1 - Math.exp(-dt * 8));
+  placeBike(B, dt, B.vf);
+  B.lamp.intensity = 3; B.lamp.position.set(B.x + fx * 0.7, 0.9, B.z + fz * 0.7); B.lamp.target.position.set(B.x + fx * 9, 0.2, B.z + fz * 9);   // the headlight: lights the way, costs no battery
+  const skid = B.drift ? 1 : I.b > 0 && vf > MAX * 0.3 ? 0.6 : 0;
+  if (skid && (B.smokeT -= dt) <= 0) { B.smokeT = 0.05; tireSmoke(B.x - fx * 0.66, B.z - fz * 0.66); }
+  const frac = clamp(speed / MAX, 0, 1), gear = Math.min(3, Math.floor(frac * 4)), rpm = B.gas > 0 ? clamp(0.14 + 0.62 * (frac * 4 - gear) * (gear ? 0.75 : 1) + 0.12 * gear + 0.12 * thr + (B.drift ? 0.15 : 0), 0.1, 1) : 0;
+  engineSet(B.eng, rpm, B.gas > 0 ? 0.1 + 0.16 * frac + 0.05 * thr : 0, skid * clamp(frac * 1.6, 0, 1) * 0.09);
+  // the camera swings back behind you a moment after you stop turning it
+  if (performance.now() - lookT > 900 && speed > 1) P.yaw += angDiff(P.yaw, B.h) * (1 - Math.exp(-dt * 3.2));
+  CAM.dist = 3.2 + 1.0 * frac;
+}
+// someone else's motorcycle: parked where they left it, or under them while they ride
+function updateRemoteBike(R, dt, vis) {
+  const b = R.bk;
+  if (!b) { if (R.bike) R.bike.g.visible = false; if (R.eng) engineSet(R.eng, 0.1, 0, 0); return false; }
+  if (!R.bike) { R.bike = buildBikeMesh(); R.bike.lean = 0; R.bike.h = b.h; R.bike.x = b.x; R.bike.z = b.z; scene.add(R.bike.g); R.bike.ol = addOutline(R.bike.g, []); }
+  const B = R.bike, ride = b.ride && R.alive, k = 1 - Math.exp(-dt * 12);
+  if (ride) { B.x = R.x; B.z = R.z; } else { B.x += (b.x - B.x) * k; B.z += (b.z - B.z) * k; }
+  B.h += angDiff(B.h, b.h) * k; B.lean += (b.lean - B.lean) * k; B.vf = b.v;
+  placeBike(B, dt, ride ? b.v : 0);
+  B.g.visible = !(ride && !vis);   // flying, The Voice doesn't see the rider or the bike
+  if (R.bikeSsT > 0) R.bikeSsT -= dt;
+  setOutline(B.ol, R.bikeSsT > 0 && !ride);
+  // their engine, from where they are
+  if (ride && b.gas) {
+    if (!R.eng) R.eng = engineMake(true);
+    const d = Math.hypot(B.x - EAR.x, B.z - EAR.z), att = Math.max(0, 1 - d / 55) ** 2 * (wallsBetween(B.x, B.z, EAR.x, EAR.z) ? 0.55 : 1), frac = clamp(Math.abs(b.v) / bikeMax(), 0, 1);
+    engineSet(R.eng, clamp(0.16 + 0.75 * frac, 0.1, 1), att * (0.3 + 0.4 * frac), b.drift ? att * 0.12 : 0, B.x, B.z);
+    if (b.drift && (R.bikeSmokeT = (R.bikeSmokeT || 0) - dt) <= 0) { R.bikeSmokeT = 0.06; tireSmoke(B.x + Math.sin(B.h) * 0.66, B.z + Math.cos(B.h) * 0.66); }
+  } else if (R.eng) engineSet(R.eng, 0.1, 0, 0);
+  return ride;
+}
+function tireSmoke(x, z) {
+  const q = SMOKE.find(o => o.life <= 0); if (!q) return;
+  q.s.position.set(x + rr(-0.12, 0.12), rr(0.15, 0.35), z + rr(-0.12, 0.12));
+  q.vx = rr(-0.3, 0.3); q.vz = rr(-0.3, 0.3); q.vy = rr(0.05, 0.25);
+  q.max = q.life = rr(0.9, 1.5); q.s0 = rr(0.2, 0.35); q.s.visible = true; q.rise = true; q.s.material.color.setHex(0xcfcac4);
+}
+// engine sound: a low sawtooth rumble with a putt-putt, rising with the revs, and a tyre squeal for drifts
+function engineMake(spatial) {
+  const c = AU.ctx; if (!c) return null;
+  const out = AU.gain(0), lvl = AU.gain(0.65), lp = AU.filt('lowpass', 400, 2), srcs = [];
+  let p = null;
+  if (spatial) { p = c.createPanner(); p.panningModel = 'equalpower'; p.distanceModel = 'linear'; p.rolloffFactor = 0; p.refDistance = 1; p.maxDistance = 10000; out.connect(p); p.connect(AU.sfx); }
+  else out.connect(AU.sfx);
+  lp.connect(lvl); lvl.connect(out);
+  const osc = (type, v) => { const o = c.createOscillator(), g = AU.gain(v); o.type = type; o.connect(g); g.connect(lp); o.start(); srcs.push(o); return o; };
+  const o1 = osc('sawtooth', 0.5), o2 = osc('square', 0.3), o3 = osc('sawtooth', 0.18);
+  const am = c.createOscillator(), amg = AU.gain(0.35); am.type = 'square'; am.connect(amg); amg.connect(lvl.gain); am.start(); srcs.push(am);
+  const n = c.createBufferSource(); n.buffer = AU.noiseBuf; n.loop = true; const ng = AU.gain(0.35); AU.chain(n, AU.filt('bandpass', 160, 1.2), ng, lp); n.start(0, Math.random()); srcs.push(n);
+  const n2 = c.createBufferSource(); n2.buffer = AU.noiseBuf; n2.loop = true; const sg = AU.gain(0); AU.chain(n2, AU.filt('bandpass', 2300, 6), sg, out); n2.start(0, Math.random()); srcs.push(n2);
+  const E = { out, p, lp, o1, o2, o3, am, sg, srcs, vol: -1 };
+  engineSet(E, 0.12, 0, 0); return E;
+}
+function engineSet(E, rpm, vol, skid, x, z) {
+  if (!E || !AU.ctx) return;
+  if (vol <= 0 && E.vol === 0) return;
+  const t = AU.t, f = 28 + 64 * rpm;
+  E.o1.frequency.setTargetAtTime(f, t, 0.05); E.o2.frequency.setTargetAtTime(f * 0.5, t, 0.05); E.o3.frequency.setTargetAtTime(f * 2.01, t, 0.05);
+  E.am.frequency.setTargetAtTime(f * 0.5, t, 0.05); E.lp.frequency.setTargetAtTime(260 + 1500 * rpm, t, 0.07);
+  E.out.gain.setTargetAtTime(Math.max(0, vol), t, vol > 0 ? 0.06 : 0.12); E.sg.gain.setTargetAtTime(skid, t, 0.05); E.vol = vol > 0 ? vol : 0;
+  if (E.p && x !== undefined) { if (E.p.positionX) { E.p.positionX.value = x; E.p.positionY.value = 0.6; E.p.positionZ.value = z; } else E.p.setPosition(x, 0.6, z); }
+}
+function engineKill(E) { if (!E) return; for (const s2 of E.srcs) { try { s2.stop(); } catch (e) { /* already stopped */ } } try { E.out.disconnect(); } catch (e) { /* ignore */ } }
+function bikeKick() {   // the starter and a rev
+  const out = AU.direct(0.35); if (!out) return; const t = AU.t;
+  const o = AU.osc('sawtooth', 30, t, 0.9); o.frequency.linearRampToValueAtTime(70, t + 0.35); o.frequency.exponentialRampToValueAtTime(34, t + 0.85);
+  const g = AU.gain(); AU.env(g, t, 0.04, 0.4, 0.4, 0.6); AU.chain(o, AU.filt('lowpass', 700, 2), g, out);
+  const n = AU.gain(); AU.env(n, t, 0.005, 0.12, 0.1, 0.4); AU.chain(AU.noise(t, 0.3), AU.filt('bandpass', 900, 2), n, out);
+}
+function bikeBump(x, z, k) {   // metal on concrete
+  const out = AU.direct(0.4 * k); if (!out) return; const t = AU.t;
+  const g = AU.gain(); AU.env(g, t, 0.002, 0.03, 0.22, 0.9); AU.chain(AU.noise(t, 0.3), AU.filt('bandpass', 420, 1.4), g, out);
+  const o = AU.osc('triangle', 180, t, 0.3); o.frequency.exponentialRampToValueAtTime(70, t + 0.25); const og = AU.gain(); AU.env(og, t, 0.002, 0.02, 0.2, 0.5); AU.chain(o, og, out);
+}
+function bikeSputter() {   // out of gas: a few coughs and it dies
+  const out = AU.direct(0.35); if (!out) return; const t = AU.t;
+  for (let k = 0; k < 4; k++) { const g = AU.gain(); AU.env(g, t + k * 0.22, 0.01, 0.05, 0.12, 0.6 - k * 0.12); AU.chain(AU.noise(t + k * 0.22, 0.25), AU.filt('lowpass', 500, 1.5), g, out); }
+}
+
+/* ---------- Shared Sight: whatever shows through walls for you shows for your teammates, for 30% as long ---------- */
+const SSE = new Map();   // what's outlined for me right now (from my own perks), and since when
+function ssSend(k, i, d) {
+  if (!MP.inGame || d < 0.3) return; d = Math.round(d * 10) / 10;
+  if (MP.host) netHost({ t: 'ss', by: MP.id, k, i, d }); else netClient({ t: 'ss', k, i, d });
+}
+// timed reveals are shared the moment they start; ones with no set length (standing near something, cooling down) when they end
+function ssEdge(k, i, on, exp) {
+  const key = k + i, e = SSE.get(key);
+  if (on) {
+    if (!e) { SSE.set(key, { t0: gameTime, end: exp > 0 ? gameTime + exp : 0 }); if (exp > 0) ssSend(k, i, exp * CFG.SS_SHARE); }
+    else if (exp > 0 && gameTime + exp > e.end + 1) { e.end = gameTime + exp; ssSend(k, i, exp * CFG.SS_SHARE); }   // it got longer
+  } else if (e) { SSE.delete(key); if (!e.end) ssSend(k, i, (gameTime - e.t0) * CFG.SS_SHARE); }
+}
+function ssApply(by, k, i, d) {
+  if (!by || by === MP.id || VP.mine || !W) return;
+  const up = o => { if (o) o.ssT = Math.max(o.ssT || 0, d); };
+  if (k === 'v') player.ssVoiceT = Math.max(player.ssVoiceT || 0, d);
+  else if (k === 's') up(W.sgeese[i]);
+  else if (k === 'f') up(W.fridges[i]);
+  else if (k === 'p') up(W.pickups[i]);
+  else if (k === 'b') { const R = MP.remotes.get(by); if (R) R.bikeSsT = Math.max(R.bikeSsT || 0, d); }
 }
 const PART_GLOW = (() => { const c = mkCanvas(32, 32), g = c.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(200,255,210,.9)'); gr.addColorStop(0.35, 'rgba(80,255,140,.35)'); gr.addColorStop(1, 'rgba(0,120,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })();
 const partsDone = () => !!(W.parts && W.parts.length && W.parts.every(p => p.taken));
@@ -8577,6 +8998,7 @@ function frame(now) {
   else if (state === 'collapse') updateCollapse(dt);
   else if (state === 'pinned') updatePinScene(dt);
   AU.listener();
+  if (BIKE && BIKE.eng && !(player.riding && (state === 'playing' || mpSimulating()))) engineSet(BIKE.eng, 0.1, 0, 0);
   renderer.render(scene, camera);
 }
 applySettings();
@@ -8605,7 +9027,7 @@ window.__gooseflesh = {
   interact: () => interact(), blindVoice: () => blindGoose(W.goose), sgDetects: S => sgDetects(S),
   start: beginNewRun, caught: () => caught(), win: () => { player.tapes = CFG.TAPES; win(); },
   goose: () => W && W.goose, step: (n = 60, dt = 1 / 60) => { for (let i = 0; i < n; i++) { if (state === 'caught' && JS.strike && !MP.inGame) { updateJumpscare(dt); continue; } if (state === 'pinned' && !MP.inGame) { updatePinScene(dt); continue; } if (!(state === 'playing' || mpSimulating())) break; simStep(dt); if (state === 'caught') updateJumpscare(dt); else if (state === 'collapse') updateCollapse(dt); else if (state === 'pinned') updatePinScene(dt); } },
-  mp: MP, MLOOK, DIFF, BUILD, TEX, QTE, PIN, HANDS, VP, VCFG, CHAR, setCharacter: id => setCharacter(id), get dusty() { return DUSTY; }, HELPERS, PORTALS, SCRATCH, useBox: () => useBox(), firePortal: () => firePortal(), startBuild: () => startBuild(), hostPortalVoice: () => hostPortalVoice(), hostBox: (x, z) => hostBox(x, z), skillCheck: (o, cb) => skillCheck(o, cb), charPreview: id => charPreview(id), springTrap: (c, f) => springTrap(c, f || (() => {})), clearTrap: () => clearTrap(), TRAP, EATQ, hardPunch: () => hardPunch(), hardTarget: () => hardTarget(), eatFood: () => eatFood(), itemDown: k => itemDown(k), itemUp: k => itemUp(k), nowhereToHide: () => nowhereToHide(), vperk: id => vperk(id), brightCount: () => brightCount(), voiceSilent: () => voiceSilent(), FAKE, hostMuffin: (x, z, b, w) => hostMuffin(x, z, b, w), hostBoxBy: (x, z, w) => hostBox(x, z, w), playVfx: (k, a) => playVfx(k, a), hushed: (k, a) => hushed(k, a), setGameTime: t => { gameTime = t; }, get gameTime() { return gameTime; }, updateOutlines: dt => updateOutlines(dt), setVoiceRole: (a, b, c, d, e) => setVoiceRole(a, b, c, d, e), perkSide: v => perkSide(v), finishSearch: c => finishSearch(c), trapHonk: (x, z) => trapHonk(x, z), sgHonking: () => sgHonking(), voicePerkSpeed: () => voicePerkSpeed(), disableSG: (S, t) => disableSG(S, t), buildCharacter: id => buildCharacter(id), animateCharacter: (C, dt, o) => animateCharacter(C, dt, o), takePart: p => takePart(p), playerHold: () => playerHold(), beginVoiceRun: () => beginVoiceRun(), voiceBite: () => voiceBite(), voiceHonk: () => voiceHonk(), voiceFly: () => voiceFly(), voiceSearch: () => voiceSearch(), voiceTaunt: k => voiceTaunt(k), hostVoiceAct: (a, m) => hostVoiceAct(a, m || {}), botCaught: R => botCaught(R), voiceEnd: w => voiceEnd(w), addPing: (x, z, k) => addPing(x, z, k), restartRun: () => restartRun(), NM, NM_LOOK, setRunMode: n => setRunMode(n), BASE_CFG, recordingOf: n => recordingOf(n), alertMainGoose: (x, z) => alertMainGoose(x, z), smellsThrough: P => smellsThrough(P), SCOTO, ambient, yell: () => yell(), yellReady: () => yellReady(), grantScotopia: t => grantScotopia(t), canStrikeNow: () => canStrikeNow(), renderRoom: () => renderRoom(), shareLoadout: () => shareLoadout(), tempFloor: () => tempFloor(), toggleCrouch: () => toggleCrouch(), startTakeoff: () => startTakeoff(W.goose), startDive: v => startDive(W.goose, v || player), qteInput: t => qteInput(t), PERK_USE, looseCannon: () => looseCannon(), wreckSG: S => wreckSG(S), SPARKS, strike: () => strike(), JS, FIST, renderer, scene, showerUse, aimedKnob, exitSpot: () => exitSpot(), enterSpot: s => enterSpot(s), mpLeave: () => mpLeave(), hostStart: () => hostStart(), specCycle: d => specCycle(d), applyDifficulty, difficultyText,
+  mp: MP, MLOOK, DIFF, BUILD, TEX, QTE, PIN, HANDS, VP, VCFG, CHAR, setCharacter: id => setCharacter(id), get dusty() { return DUSTY; }, get bike() { return BIKE; }, mountBike: () => mountBike(), dismountBike: f => dismountBike(f), BCFG, bikeMax: () => bikeMax(), SSE, ssApply: (...a) => ssApply(...a), balkanRage: () => balkanRage(), interact2: () => { player.target = findInteract(); interact(); }, HELPERS, PORTALS, SCRATCH, useBox: () => useBox(), firePortal: () => firePortal(), startBuild: () => startBuild(), hostPortalVoice: () => hostPortalVoice(), hostBox: (x, z) => hostBox(x, z), skillCheck: (o, cb) => skillCheck(o, cb), charPreview: id => charPreview(id), springTrap: (c, f) => springTrap(c, f || (() => {})), clearTrap: () => clearTrap(), TRAP, EATQ, hardPunch: () => hardPunch(), hardTarget: () => hardTarget(), eatFood: () => eatFood(), itemDown: k => itemDown(k), itemUp: k => itemUp(k), nowhereToHide: () => nowhereToHide(), vperk: id => vperk(id), brightCount: () => brightCount(), voiceSilent: () => voiceSilent(), FAKE, hostMuffin: (x, z, b, w) => hostMuffin(x, z, b, w), hostBoxBy: (x, z, w) => hostBox(x, z, w), playVfx: (k, a) => playVfx(k, a), hushed: (k, a) => hushed(k, a), setGameTime: t => { gameTime = t; }, get gameTime() { return gameTime; }, updateOutlines: dt => updateOutlines(dt), setVoiceRole: (a, b, c, d, e) => setVoiceRole(a, b, c, d, e), perkSide: v => perkSide(v), finishSearch: c => finishSearch(c), trapHonk: (x, z) => trapHonk(x, z), sgHonking: () => sgHonking(), voicePerkSpeed: () => voicePerkSpeed(), disableSG: (S, t) => disableSG(S, t), buildCharacter: id => buildCharacter(id), animateCharacter: (C, dt, o) => animateCharacter(C, dt, o), takePart: p => takePart(p), playerHold: () => playerHold(), beginVoiceRun: () => beginVoiceRun(), voiceBite: () => voiceBite(), voiceHonk: () => voiceHonk(), voiceFly: () => voiceFly(), voiceSearch: () => voiceSearch(), voiceTaunt: k => voiceTaunt(k), hostVoiceAct: (a, m) => hostVoiceAct(a, m || {}), botCaught: R => botCaught(R), voiceEnd: w => voiceEnd(w), addPing: (x, z, k) => addPing(x, z, k), restartRun: () => restartRun(), NM, NM_LOOK, setRunMode: n => setRunMode(n), BASE_CFG, recordingOf: n => recordingOf(n), alertMainGoose: (x, z) => alertMainGoose(x, z), smellsThrough: P => smellsThrough(P), SCOTO, ambient, yell: () => yell(), yellReady: () => yellReady(), grantScotopia: t => grantScotopia(t), canStrikeNow: () => canStrikeNow(), renderRoom: () => renderRoom(), shareLoadout: () => shareLoadout(), tempFloor: () => tempFloor(), toggleCrouch: () => toggleCrouch(), startTakeoff: () => startTakeoff(W.goose), startDive: v => startDive(W.goose, v || player), qteInput: t => qteInput(t), PERK_USE, looseCannon: () => looseCannon(), wreckSG: S => wreckSG(S), SPARKS, strike: () => strike(), JS, FIST, renderer, scene, showerUse, aimedKnob, exitSpot: () => exitSpot(), enterSpot: s => enterSpot(s), mpLeave: () => mpLeave(), hostStart: () => hostStart(), specCycle: d => specCycle(d), applyDifficulty, difficultyText,
 };
 })();
 </script>
